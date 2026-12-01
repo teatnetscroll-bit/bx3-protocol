@@ -135,6 +135,20 @@ function httpsUrl(s, max = 2000) {
   }
 }
 
+// v29: codice del file su Google Drive/Docs (…/d/CODICE/… oppure ?id=CODICE), "" se non è un link di Google.
+// Serve a impedire che l'anteprima pubblica sia lo stesso file venduto: chiunque potrebbe scaricarlo gratis.
+function driveFileId(href) {
+  try {
+    const u = new URL(href);
+    if (!/(^|\.)google\.com$/i.test(u.hostname)) return '';
+    const m = /\/d\/([A-Za-z0-9_-]{10,})/.exec(u.pathname);
+    const id = (m && m[1]) || u.searchParams.get('id') || '';
+    return /^[A-Za-z0-9_-]{10,}$/.test(id) ? id : '';
+  } catch {
+    return '';
+  }
+}
+
 // `seed`: il client lo usa per creare l'account dell'escrow a un indirizzo legato a questo file.
 function publicDeal(d) {
   return {
@@ -243,6 +257,7 @@ export default async function handler(req, res) {
       if (Number(amt.toFixed(2)) > max) throw priceTooHigh(max);
       if (isBlocked({ wallet: body.w })) throw httpError(403, 'blocked');
       if (prev !== NO_PREVIEW && !previewAllowed(prev)) throw httpError(400, 'preview host');
+      if (prev !== NO_PREVIEW && driveFileId(prev) && driveFileId(prev) === driveFileId(u)) throw httpError(400, 'preview same');
       // v20: chi crea il link deve aver accettato le condizioni firmando col wallet che incassa (vedi _lib/terms.js).
       // Si controlla PRIMA di leggere il file: senza firma valida non si spende tempo né si tocca Drive.
       const acceptance = verifyAcceptance(body);
@@ -333,7 +348,8 @@ export default async function handler(req, res) {
       await assertFileUnchanged(src.u, src.x && src.x.h);
       // Il file passa dal nostro server: il link di Drive non arriva mai al browser.
       const fileToken = issueToken({
-        secretUrl: src.u, escrowState: src.es, label: src.wm, ttlSec: 180, purpose: 'fdl', extra: src.x
+        // v29: 10 minuti, così dal browser di Phantom (che non scarica file) si fa in tempo ad aprirlo in Chrome/Safari
+        secretUrl: src.u, escrowState: src.es, label: src.wm, ttlSec: 600, purpose: 'fdl', extra: src.x
       });
       return res.status(200).json({ ok: true, downloadUrl: '/api/download?t=' + encodeURIComponent(fileToken), fileName: src.x.fn });
     }

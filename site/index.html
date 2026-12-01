@@ -506,7 +506,7 @@
   </main>
 
   <footer class="text-center text-[11px] mono text-zinc-600 py-3 border-t border-zinc-900">
-    <span id="footer-ver">BEEXTREE • v28 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
+    <span id="footer-ver">BEEXTREE • v29 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
     <div class="mt-2 flex items-center justify-center gap-4">
       <a href="https://t.me/BeextreeBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a>
       <a href="https://github.com/teatnetscroll-bit/bx3-protocol" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>GitHub</a>
@@ -551,7 +551,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v28";
+  const APP_VERSION = "v29";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
@@ -4169,6 +4169,223 @@
       prevApply2(lang);
       tidySellerForm();
       renderNet();
+    };
+  })();
+
+  // ===========================================================================
+  // v29: (1) nell'app Phantom (telefono) i file non si possono scaricare ("File downloads are not supported"):
+  //          niente download automatico; si apre il browser del telefono (Chrome/Safari) oppure si copia il link,
+  //          che vale 10 minuti (il file passa sempre dal nostro server, mai il link di Drive);
+  //      (2) i messaggi di stato del pagamento nella lingua scelta;
+  //      (3) l'anteprima pubblica non può essere lo stesso file di Drive del file venduto (lo controlla anche il server).
+  // ===========================================================================
+  const V29 = {
+    en: {"dl_phantom": "Phantom's built-in browser can't download files. Open the download in your phone's browser:", "dl_open_chrome": "Open in Chrome and download →", "dl_open_safari": "Open in Safari and download →", "dl_copy": "Copy the download link", "dl_copied": "✓ Link copied: paste it into Chrome or Safari.", "dl_copy_fail": "Could not copy: select the link below and copy it.", "dl_hint": "The link works for 10 minutes. If it expires, reload this page and tap “{rec}”. You can also open the same payment link on a computer with Phantom.", "err_same": "The public preview cannot be the original file: anyone could download it for free. Put only a sample in the preview."},
+    it: {"dl_phantom": "Il browser di Phantom non può scaricare file. Apri il download nel browser del telefono:", "dl_open_chrome": "Apri in Chrome e scarica →", "dl_open_safari": "Apri in Safari e scarica →", "dl_copy": "Copia il link di download", "dl_copied": "✓ Link copiato: incollalo in Chrome o Safari.", "dl_copy_fail": "Copia non riuscita: seleziona il link qui sotto e copialo.", "dl_hint": "Il link vale 10 minuti. Se scade, ricarica questa pagina e tocca «{rec}». Puoi anche aprire lo stesso link di pagamento da un computer con Phantom.", "err_same": "L'anteprima pubblica non può essere il file originale: chiunque potrebbe scaricarlo gratis. Nell'anteprima metti solo un estratto."},
+    es: {"dl_phantom": "El navegador de Phantom no puede descargar archivos. Abre la descarga en el navegador del móvil:", "dl_open_chrome": "Abrir en Chrome y descargar →", "dl_open_safari": "Abrir en Safari y descargar →", "dl_copy": "Copiar el enlace de descarga", "dl_copied": "✓ Enlace copiado: pégalo en Chrome o Safari.", "dl_copy_fail": "No se pudo copiar: selecciona el enlace de abajo y cópialo.", "dl_hint": "El enlace vale 10 minutos. Si caduca, recarga esta página y toca «{rec}». También puedes abrir el mismo enlace de pago en un ordenador con Phantom.", "err_same": "La vista previa pública no puede ser el archivo original: cualquiera podría descargarlo gratis. Pon solo un extracto en la vista previa."},
+    fr: {"dl_phantom": "Le navigateur de Phantom ne peut pas télécharger de fichiers. Ouvrez le téléchargement dans le navigateur du téléphone :", "dl_open_chrome": "Ouvrir dans Chrome et télécharger →", "dl_open_safari": "Ouvrir dans Safari et télécharger →", "dl_copy": "Copier le lien de téléchargement", "dl_copied": "✓ Lien copié : collez-le dans Chrome ou Safari.", "dl_copy_fail": "Copie impossible : sélectionnez le lien ci-dessous et copiez-le.", "dl_hint": "Le lien est valable 10 minutes. S'il expire, rechargez cette page et appuyez sur « {rec} ». Vous pouvez aussi ouvrir le même lien de paiement sur un ordinateur avec Phantom.", "err_same": "L'aperçu public ne peut pas être le fichier original : n'importe qui pourrait le télécharger gratuitement. Mettez seulement un extrait dans l'aperçu."},
+    de: {"dl_phantom": "Der Browser in Phantom kann keine Dateien herunterladen. Öffnen Sie den Download im Browser Ihres Handys:", "dl_open_chrome": "In Chrome öffnen und herunterladen →", "dl_open_safari": "In Safari öffnen und herunterladen →", "dl_copy": "Download-Link kopieren", "dl_copied": "✓ Link kopiert: Fügen Sie ihn in Chrome oder Safari ein.", "dl_copy_fail": "Kopieren fehlgeschlagen: Markieren Sie den Link unten und kopieren Sie ihn.", "dl_hint": "Der Link gilt 10 Minuten. Wenn er abläuft, laden Sie diese Seite neu und tippen Sie auf „{rec}“. Sie können denselben Zahlungslink auch an einem Computer mit Phantom öffnen.", "err_same": "Die öffentliche Vorschau darf nicht die Originaldatei sein: Jeder könnte sie kostenlos herunterladen. Verwenden Sie für die Vorschau nur einen Auszug."},
+    pt: {"dl_phantom": "O navegador do Phantom não consegue baixar arquivos. Abra o download no navegador do celular:", "dl_open_chrome": "Abrir no Chrome e baixar →", "dl_open_safari": "Abrir no Safari e baixar →", "dl_copy": "Copiar o link de download", "dl_copied": "✓ Link copiado: cole-o no Chrome ou no Safari.", "dl_copy_fail": "Não foi possível copiar: selecione o link abaixo e copie-o.", "dl_hint": "O link vale 10 minutos. Se expirar, recarregue esta página e toque em “{rec}”. Você também pode abrir o mesmo link de pagamento em um computador com o Phantom.", "err_same": "A pré-visualização pública não pode ser o arquivo original: qualquer pessoa poderia baixá-lo de graça. Coloque na pré-visualização apenas um trecho."},
+    ru: {"dl_phantom": "Встроенный браузер Phantom не умеет скачивать файлы. Откройте скачивание в браузере телефона:", "dl_open_chrome": "Открыть в Chrome и скачать →", "dl_open_safari": "Открыть в Safari и скачать →", "dl_copy": "Скопировать ссылку для скачивания", "dl_copied": "✓ Ссылка скопирована: вставьте её в Chrome или Safari.", "dl_copy_fail": "Не удалось скопировать: выделите ссылку ниже и скопируйте её.", "dl_hint": "Ссылка действует 10 минут. Если она истечёт, обновите эту страницу и нажмите «{rec}». Можно также открыть ту же ссылку на оплату на компьютере с Phantom.", "err_same": "Публичный предпросмотр не может быть оригинальным файлом: любой сможет скачать его бесплатно. Для предпросмотра укажите только фрагмент."},
+    zh: {"dl_phantom": "Phantom 内置浏览器无法下载文件。请在手机浏览器中打开下载：", "dl_open_chrome": "在 Chrome 中打开并下载 →", "dl_open_safari": "在 Safari 中打开并下载 →", "dl_copy": "复制下载链接", "dl_copied": "✓ 链接已复制：请粘贴到 Chrome 或 Safari 中。", "dl_copy_fail": "复制失败：请选中下方链接并复制。", "dl_hint": "链接有效期为 10 分钟。若已过期，请刷新本页并点击“{rec}”。也可以在装有 Phantom 的电脑上打开同一个付款链接。", "err_same": "公开预览不能是原始文件：任何人都可以免费下载。预览中请只放一个片段。"},
+    ja: {"dl_phantom": "Phantom の内蔵ブラウザではファイルをダウンロードできません。スマホのブラウザでダウンロードを開いてください：", "dl_open_chrome": "Chrome で開いてダウンロード →", "dl_open_safari": "Safari で開いてダウンロード →", "dl_copy": "ダウンロードリンクをコピー", "dl_copied": "✓ リンクをコピーしました。Chrome または Safari に貼り付けてください。", "dl_copy_fail": "コピーできませんでした。下のリンクを選択してコピーしてください。", "dl_hint": "リンクの有効期限は10分です。期限が切れたら、このページを再読み込みして「{rec}」を押してください。Phantom を入れたパソコンで同じ支払いリンクを開くこともできます。", "err_same": "公開プレビューに元のファイルは使えません。誰でも無料でダウンロードできてしまいます。プレビューには抜粋だけを入れてください。"},
+    ar: {"dl_phantom": "متصفح Phantom المدمج لا يمكنه تنزيل الملفات. افتح التنزيل في متصفح الهاتف:", "dl_open_chrome": "افتح في Chrome ونزّل الملف ←", "dl_open_safari": "افتح في Safari ونزّل الملف ←", "dl_copy": "انسخ رابط التنزيل", "dl_copied": "✓ تم نسخ الرابط: الصقه في Chrome أو Safari.", "dl_copy_fail": "تعذّر النسخ: حدّد الرابط أدناه وانسخه.", "dl_hint": "الرابط صالح لمدة 10 دقائق. إذا انتهت صلاحيته، أعد تحميل هذه الصفحة واضغط «{rec}». يمكنك أيضاً فتح رابط الدفع نفسه على كمبيوتر مثبّت عليه Phantom.", "err_same": "لا يمكن أن تكون المعاينة العامة هي الملف الأصلي: يمكن لأي شخص تنزيله مجاناً. ضع في المعاينة مقتطفاً فقط."}
+  };
+  const CL = {
+    en: {"connecting": "Connecting to Phantom Wallet...", "opening": "Opening Phantom Wallet app...", "checking_chain": "Checking the blockchain...", "building": "Building Smart Contract PDA Vault on Solana...", "approve": "Approve transaction in Phantom Wallet...", "confirming_lock": "Confirming escrow lock on Solana...", "need_funds": "Make sure Phantom is on Solana Mainnet, with a little SOL for network fees and enough {tok}.", "verifying_lock": "Verifying token lock with B*3 security vault...", "preview_err": "Preview unavailable ({why}). You can still refund within 60s.", "excerpt_prep": "Preparing a 30s low-quality excerpt...", "excerpt_err": "Audio excerpt unavailable. You can still refund within 60s.", "stream_err": "Preview unavailable or session expired.", "checking_file": "Checking the file is unchanged before releasing the payment...", "releasing": "Releasing tokens on-chain...", "release_ok": "Release confirmed on Solana. Unlocking download...", "settled": "Escrow settled on Solana! Rent SOL returned.", "release_err": "Release error: ", "refunding": "Processing immediate on-chain refund (price minus 0.01 fee)...", "found": "Payment found on Solana. Your download is ready."},
+    it: {"connecting": "Collegamento a Phantom…", "opening": "Apertura dell'app Phantom…", "checking_chain": "Controllo sulla blockchain…", "building": "Preparo il deposito sicuro (escrow) su Solana…", "approve": "Approva la transazione in Phantom…", "confirming_lock": "Conferma del blocco dei fondi su Solana…", "need_funds": "Controlla che Phantom sia su Solana Mainnet, con un po' di SOL per le commissioni di rete e abbastanza {tok}.", "verifying_lock": "Verifica del blocco dei fondi con il server B*3…", "preview_err": "Anteprima non disponibile ({why}). Puoi ancora chiedere il rimborso entro 60 secondi.", "excerpt_prep": "Preparo un estratto audio di 30 secondi a bassa qualità…", "excerpt_err": "Estratto audio non disponibile. Puoi ancora chiedere il rimborso entro 60 secondi.", "stream_err": "Anteprima non disponibile o sessione scaduta.", "checking_file": "Controllo che il file non sia cambiato prima di rilasciare il pagamento…", "releasing": "Rilascio dei fondi su Solana…", "release_ok": "Rilascio confermato su Solana. Sblocco il download…", "settled": "Pagamento concluso su Solana! Il piccolo deposito in SOL ti è stato restituito.", "release_err": "Errore nel rilascio: ", "refunding": "Rimborso immediato in corso su Solana (prezzo meno la commissione di 0,01)…", "found": "Pagamento trovato su Solana. Il download è pronto."},
+    es: {"connecting": "Conectando con Phantom…", "opening": "Abriendo la app Phantom…", "checking_chain": "Comprobando la blockchain…", "building": "Preparando el depósito seguro (escrow) en Solana…", "approve": "Aprueba la transacción en Phantom…", "confirming_lock": "Confirmando el bloqueo de fondos en Solana…", "need_funds": "Comprueba que Phantom esté en Solana Mainnet, con un poco de SOL para las comisiones de red y suficiente {tok}.", "verifying_lock": "Verificando el bloqueo de fondos con el servidor B*3…", "preview_err": "Vista previa no disponible ({why}). Aún puedes pedir el reembolso en 60 segundos.", "excerpt_prep": "Preparando un extracto de audio de 30 segundos en baja calidad…", "excerpt_err": "Extracto de audio no disponible. Aún puedes pedir el reembolso en 60 segundos.", "stream_err": "Vista previa no disponible o sesión caducada.", "checking_file": "Comprobando que el archivo no ha cambiado antes de liberar el pago…", "releasing": "Liberando los fondos en Solana…", "release_ok": "Liberación confirmada en Solana. Desbloqueando la descarga…", "settled": "¡Pago completado en Solana! Se te ha devuelto el pequeño depósito en SOL.", "release_err": "Error en la liberación: ", "refunding": "Reembolso inmediato en curso en Solana (precio menos la comisión de 0,01)…", "found": "Pago encontrado en Solana. La descarga está lista."},
+    fr: {"connecting": "Connexion à Phantom…", "opening": "Ouverture de l'app Phantom…", "checking_chain": "Vérification sur la blockchain…", "building": "Préparation du dépôt sécurisé (escrow) sur Solana…", "approve": "Approuvez la transaction dans Phantom…", "confirming_lock": "Confirmation du blocage des fonds sur Solana…", "need_funds": "Vérifiez que Phantom est sur Solana Mainnet, avec un peu de SOL pour les frais de réseau et assez de {tok}.", "verifying_lock": "Vérification du blocage des fonds avec le serveur B*3…", "preview_err": "Aperçu indisponible ({why}). Vous pouvez encore demander le remboursement dans les 60 secondes.", "excerpt_prep": "Préparation d'un extrait audio de 30 secondes en basse qualité…", "excerpt_err": "Extrait audio indisponible. Vous pouvez encore demander le remboursement dans les 60 secondes.", "stream_err": "Aperçu indisponible ou session expirée.", "checking_file": "Vérification que le fichier n'a pas changé avant de libérer le paiement…", "releasing": "Libération des fonds sur Solana…", "release_ok": "Libération confirmée sur Solana. Déblocage du téléchargement…", "settled": "Paiement terminé sur Solana ! Le petit dépôt en SOL vous a été restitué.", "release_err": "Erreur de libération : ", "refunding": "Remboursement immédiat en cours sur Solana (prix moins les frais de 0,01)…", "found": "Paiement trouvé sur Solana. Le téléchargement est prêt."},
+    de: {"connecting": "Verbindung mit Phantom…", "opening": "Phantom-App wird geöffnet…", "checking_chain": "Prüfung auf der Blockchain…", "building": "Sicheres Depot (Escrow) auf Solana wird vorbereitet…", "approve": "Bestätigen Sie die Transaktion in Phantom…", "confirming_lock": "Sperre der Mittel auf Solana wird bestätigt…", "need_funds": "Prüfen Sie, ob Phantom auf Solana Mainnet ist, mit etwas SOL für die Netzwerkgebühren und genug {tok}.", "verifying_lock": "Sperre der Mittel wird mit dem B*3-Server geprüft…", "preview_err": "Vorschau nicht verfügbar ({why}). Sie können innerhalb von 60 Sekunden noch eine Rückerstattung anfordern.", "excerpt_prep": "30-Sekunden-Audioausschnitt in niedriger Qualität wird vorbereitet…", "excerpt_err": "Audioausschnitt nicht verfügbar. Sie können innerhalb von 60 Sekunden noch eine Rückerstattung anfordern.", "stream_err": "Vorschau nicht verfügbar oder Sitzung abgelaufen.", "checking_file": "Es wird geprüft, ob die Datei unverändert ist, bevor die Zahlung freigegeben wird…", "releasing": "Mittel werden auf Solana freigegeben…", "release_ok": "Freigabe auf Solana bestätigt. Download wird entsperrt…", "settled": "Zahlung auf Solana abgeschlossen! Die kleine SOL-Kaution wurde Ihnen zurückerstattet.", "release_err": "Fehler bei der Freigabe: ", "refunding": "Sofortige Rückerstattung auf Solana läuft (Preis abzüglich der Gebühr von 0,01)…", "found": "Zahlung auf Solana gefunden. Der Download ist bereit."},
+    pt: {"connecting": "Conectando ao Phantom…", "opening": "Abrindo o app Phantom…", "checking_chain": "Verificando a blockchain…", "building": "Preparando o depósito seguro (escrow) na Solana…", "approve": "Aprove a transação no Phantom…", "confirming_lock": "Confirmando o bloqueio dos fundos na Solana…", "need_funds": "Verifique se o Phantom está na Solana Mainnet, com um pouco de SOL para as taxas de rede e {tok} suficiente.", "verifying_lock": "Verificando o bloqueio dos fundos com o servidor B*3…", "preview_err": "Pré-visualização indisponível ({why}). Você ainda pode pedir o reembolso em até 60 segundos.", "excerpt_prep": "Preparando um trecho de áudio de 30 segundos em baixa qualidade…", "excerpt_err": "Trecho de áudio indisponível. Você ainda pode pedir o reembolso em até 60 segundos.", "stream_err": "Pré-visualização indisponível ou sessão expirada.", "checking_file": "Verificando se o arquivo não mudou antes de liberar o pagamento…", "releasing": "Liberando os fundos na Solana…", "release_ok": "Liberação confirmada na Solana. Desbloqueando o download…", "settled": "Pagamento concluído na Solana! O pequeno depósito em SOL foi devolvido a você.", "release_err": "Erro na liberação: ", "refunding": "Reembolso imediato em andamento na Solana (preço menos a taxa de 0,01)…", "found": "Pagamento encontrado na Solana. O download está pronto."},
+    ru: {"connecting": "Подключение к Phantom…", "opening": "Открываем приложение Phantom…", "checking_chain": "Проверка в блокчейне…", "building": "Подготовка защищённого депозита (эскроу) в Solana…", "approve": "Подтвердите транзакцию в Phantom…", "confirming_lock": "Подтверждение блокировки средств в Solana…", "need_funds": "Убедитесь, что Phantom работает в Solana Mainnet, есть немного SOL на комиссии сети и достаточно {tok}.", "verifying_lock": "Проверка блокировки средств на сервере B*3…", "preview_err": "Предпросмотр недоступен ({why}). Вы ещё можете запросить возврат в течение 60 секунд.", "excerpt_prep": "Готовим 30-секундный аудиофрагмент низкого качества…", "excerpt_err": "Аудиофрагмент недоступен. Вы ещё можете запросить возврат в течение 60 секунд.", "stream_err": "Предпросмотр недоступен или сессия истекла.", "checking_file": "Проверяем, что файл не изменился, прежде чем выпустить платёж…", "releasing": "Выпуск средств в Solana…", "release_ok": "Выпуск подтверждён в Solana. Открываем скачивание…", "settled": "Оплата в Solana завершена! Небольшой депозит в SOL возвращён вам.", "release_err": "Ошибка выпуска: ", "refunding": "Мгновенный возврат в Solana (цена минус комиссия 0,01)…", "found": "Оплата найдена в Solana. Скачивание готово."},
+    zh: {"connecting": "正在连接 Phantom…", "opening": "正在打开 Phantom 应用…", "checking_chain": "正在检查区块链…", "building": "正在 Solana 上准备安全托管…", "approve": "请在 Phantom 中批准交易…", "confirming_lock": "正在确认 Solana 上的资金锁定…", "need_funds": "请确认 Phantom 处于 Solana Mainnet，并有少量 SOL 支付网络费用以及足够的 {tok}。", "verifying_lock": "正在通过 B*3 服务器验证资金锁定…", "preview_err": "预览不可用（{why}）。你仍可在 60 秒内申请退款。", "excerpt_prep": "正在准备 30 秒低音质音频片段…", "excerpt_err": "音频片段不可用。你仍可在 60 秒内申请退款。", "stream_err": "预览不可用或会话已过期。", "checking_file": "放款前正在检查文件是否未被更改…", "releasing": "正在 Solana 上放款…", "release_ok": "Solana 已确认放款，正在解锁下载…", "settled": "Solana 上的付款已完成！少量 SOL 押金已退还给你。", "release_err": "放款错误：", "refunding": "正在 Solana 上立即退款（价格减去 0.01 手续费）…", "found": "已在 Solana 上找到付款。下载已就绪。"},
+    ja: {"connecting": "Phantom に接続しています…", "opening": "Phantom アプリを開いています…", "checking_chain": "ブロックチェーンを確認しています…", "building": "Solana 上に安全なエスクローを準備しています…", "approve": "Phantom で取引を承認してください…", "confirming_lock": "Solana 上の資金ロックを確認しています…", "need_funds": "Phantom が Solana Mainnet になっていて、ネットワーク手数料用の少額の SOL と十分な {tok} があるか確認してください。", "verifying_lock": "B*3 サーバーで資金ロックを確認しています…", "preview_err": "プレビューを表示できません（{why}）。60秒以内なら返金を申請できます。", "excerpt_prep": "30秒の低音質の音声抜粋を準備しています…", "excerpt_err": "音声の抜粋を表示できません。60秒以内なら返金を申請できます。", "stream_err": "プレビューを表示できないか、セッションの有効期限が切れました。", "checking_file": "支払いを解放する前に、ファイルが変更されていないか確認しています…", "releasing": "Solana 上で資金を解放しています…", "release_ok": "Solana で解放が確認されました。ダウンロードを解除しています…", "settled": "Solana での支払いが完了しました！少額の SOL デポジットが返却されました。", "release_err": "解放エラー：", "refunding": "Solana で即時返金を処理しています（価格から手数料0.01を差し引き）…", "found": "Solana で支払いが見つかりました。ダウンロードの準備ができました。"},
+    ar: {"connecting": "جارٍ الاتصال بـ Phantom…", "opening": "جارٍ فتح تطبيق Phantom…", "checking_chain": "جارٍ التحقق على البلوكشين…", "building": "جارٍ تجهيز الضمان الآمن على سولانا…", "approve": "وافق على المعاملة في Phantom…", "confirming_lock": "جارٍ تأكيد قفل الأموال على سولانا…", "need_funds": "تأكد من أن Phantom على شبكة Solana Mainnet، ولديك قليل من SOL لرسوم الشبكة وما يكفي من {tok}.", "verifying_lock": "جارٍ التحقق من قفل الأموال عبر خادم B*3…", "preview_err": "المعاينة غير متاحة ({why}). لا يزال بإمكانك طلب الاسترداد خلال 60 ثانية.", "excerpt_prep": "جارٍ تجهيز مقتطف صوتي مدته 30 ثانية بجودة منخفضة…", "excerpt_err": "المقتطف الصوتي غير متاح. لا يزال بإمكانك طلب الاسترداد خلال 60 ثانية.", "stream_err": "المعاينة غير متاحة أو انتهت الجلسة.", "checking_file": "جارٍ التحقق من أن الملف لم يتغير قبل تحرير الدفعة…", "releasing": "جارٍ تحرير الأموال على سولانا…", "release_ok": "تم تأكيد التحرير على سولانا. جارٍ فتح التنزيل…", "settled": "اكتمل الدفع على سولانا! أُعيد إليك مبلغ التأمين الصغير بعملة SOL.", "release_err": "خطأ في التحرير: ", "refunding": "جارٍ الاسترداد الفوري على سولانا (السعر ناقص رسوم 0.01)…", "found": "تم العثور على الدفعة على سولانا. التنزيل جاهز."}
+  };
+  const CHAIN_KEYS = {
+      "Connecting to Phantom Wallet...": "connecting",
+      "Opening Phantom Wallet app...": "opening",
+      "Checking the blockchain...": "checking_chain",
+      "Building Smart Contract PDA Vault on Solana...": "building",
+      "Approve transaction in Phantom Wallet...": "approve",
+      "Confirming escrow lock on Solana...": "confirming_lock",
+      "Verifying token lock with B*3 security vault...": "verifying_lock",
+      "Preparing a 30s low-quality excerpt...": "excerpt_prep",
+      "Audio excerpt unavailable. You can still refund within 60s.": "excerpt_err",
+      "Streaming unavailable (only PDF files can be previewed) or session expired.": "stream_err",
+      "Checking the file is unchanged before releasing the payment...": "checking_file",
+      "Releasing tokens on-chain...": "releasing",
+      "Release confirmed on Solana. Unlocking download...": "release_ok",
+      "Escrow settled on Solana! Rent SOL returned.": "settled",
+      "Processing immediate on-chain refund (price minus 0.01 fee)...": "refunding",
+      "Payment found on Solana. Your download is ready.": "found"
+  };
+
+  function trChain(msg) {
+    const L = CL[currentLang] || CL.en;
+    const pick = (k) => L[k] || CL.en[k];
+    const k = CHAIN_KEYS[msg];
+    if (k) return pick(k);
+    let m = /^Make sure Phantom is on Solana Mainnet, with a little SOL for network fees and enough (.+)\.$/.exec(msg);
+    if (m) return pick("need_funds").replace("{tok}", m[1]);
+    m = /^Preview unavailable \((.*)\)\. You can still refund within 60s\.$/.exec(msg);
+    if (m) return pick("preview_err").replace("{why}", m[1]);
+    if (msg.indexOf("Release error: ") === 0) return pick("release_err") + msg.slice(15);
+    return msg;
+  }
+  const setChainLog28 = setChainLog;
+  setChainLog = function (msg, isError) {
+    return setChainLog28(typeof msg === "string" ? trChain(msg) : msg, isError);
+  };
+
+  // ---------------------------------------------------------------- download dentro l'app Phantom
+  function inPhantomApp() {
+    const prov = (window.phantom && window.phantom.solana) ? window.phantom.solana : window.solana;
+    const ua = navigator.userAgent || "";
+    const mobile = (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1) || /Android|iPhone|iPad|iPod/i.test(ua);
+    return !!(prov && prov.isPhantom) && mobile;
+  }
+  function isAppleMobile() {
+    const ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  }
+  // Indirizzo che chiede al telefono di aprire il browser vero, fuori da Phantom.
+  const outsideUrl = (abs) => (isAppleMobile() ? "x-safari-" + abs : "googlechrome://navigate?url=" + encodeURIComponent(abs));
+
+  async function copyText(s) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(s);
+        return true;
+      }
+    } catch (e) {
+      // si prova il metodo vecchio
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = s;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, s.length);
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  let outsideAbs = "";
+  function renderOutside() {
+    const box = document.getElementById("dl-outside");
+    if (!box || !outsideAbs) return;
+    const V = V29[currentLang] || V29.en;
+    const rec = (T[currentLang] && T[currentLang].rec_btn) || T.en.rec_btn || "";
+    box.querySelector("#dl-msg").textContent = V.dl_phantom;
+    box.querySelector("#dl-open").textContent = isAppleMobile() ? V.dl_open_safari : V.dl_open_chrome;
+    const cp = box.querySelector("#dl-copy");
+    if (!cp.dataset.done) cp.textContent = V.dl_copy;
+    box.querySelector("#dl-hint").textContent = V.dl_hint.replace("{rec}", rec);
+  }
+
+  function showOutside(url) {
+    outsideAbs = new URL(url, window.location.origin).href;
+    const ext = outsideUrl(outsideAbs);
+    // anche il pulsante grande e il nome del file aprono il browser: dentro Phantom scaricare non funziona
+    [unlockedSecretLink, unlockedRawUrl].forEach((a) => {
+      if (!a) return;
+      a.href = ext;
+      a.removeAttribute("download");
+      a.removeAttribute("target");
+    });
+    let box = document.getElementById("dl-outside");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "dl-outside";
+      box.style.cssText = "margin-top:10px;border:1px solid #f59e0b;padding:10px 12px;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;color:#fcd34d;";
+      const msg = document.createElement("div");
+      msg.id = "dl-msg";
+      const open = document.createElement("a");
+      open.id = "dl-open";
+      open.style.cssText = "display:block;text-align:center;margin-top:8px;padding:10px;background:#f59e0b;color:#000;font-weight:800;text-decoration:none;font-family:Inter,Arial,sans-serif;font-size:13px;";
+      const field = document.createElement("input");
+      field.id = "dl-field";
+      field.readOnly = true;
+      field.style.cssText = "display:none;width:100%;margin-top:6px;padding:6px;background:#09090b;border:1px solid #3f3f46;color:#e4e4e7;font-size:10px;";
+      const copy = document.createElement("button");
+      copy.id = "dl-copy";
+      copy.type = "button";
+      copy.style.cssText = "display:block;width:100%;margin-top:6px;padding:9px;border:1px solid #f59e0b;background:transparent;color:#fcd34d;font-family:inherit;font-size:12px;cursor:pointer;";
+      copy.addEventListener("click", async () => {
+        const ok = await copyText(outsideAbs);
+        const V = V29[currentLang] || V29.en;
+        copy.dataset.done = "1";
+        copy.textContent = ok ? V.dl_copied : V.dl_copy_fail;
+        if (!ok) {
+          field.style.display = "block";
+          try { field.focus(); field.select(); } catch (e) {}
+        }
+      });
+      const hint = document.createElement("div");
+      hint.id = "dl-hint";
+      hint.style.cssText = "margin-top:8px;color:#a1a1aa;";
+      [msg, open, copy, field, hint].forEach((el) => box.appendChild(el));
+      if (unlockedSecretLink && unlockedSecretLink.parentElement) unlockedSecretLink.insertAdjacentElement("afterend", box);
+      else unlockedFileContainer.appendChild(box);
+    }
+    box.querySelector("#dl-open").href = ext;
+    box.querySelector("#dl-field").value = outsideAbs;
+    delete box.querySelector("#dl-copy").dataset.done;
+    renderOutside();
+  }
+
+  const triggerInstantAutoDownload28 = triggerInstantAutoDownload;
+  triggerInstantAutoDownload = function (rawUrl) {
+    if (inPhantomApp()) {
+      showOutside(rawUrl); // niente download automatico: Phantom lo bloccherebbe
+      return;
+    }
+    return triggerInstantAutoDownload28(rawUrl);
+  };
+
+  // ---------------------------------------------------------------- l'anteprima pubblica non è il file venduto
+  function driveIdOf(href) {
+    try {
+      const u = new URL(href);
+      if (!/(^|\.)google\.com$/i.test(u.hostname)) return "";
+      const m = /\/d\/([A-Za-z0-9_-]{10,})/.exec(u.pathname);
+      const id = (m && m[1]) || u.searchParams.get("id") || "";
+      return /^[A-Za-z0-9_-]{10,}$/.test(id) ? id : "";
+    } catch (e) {
+      return "";
+    }
+  }
+  Object.keys(V27).forEach((L) => {
+    V27[L].err_same = (V29[L] || V29.en).err_same;
+  });
+  const sellerFields28 = sellerFields;
+  sellerFields = function () {
+    const r = sellerFields28();
+    if (r && r.f && r.f.prev) {
+      const a = driveIdOf(r.f.prev);
+      if (a && a === driveIdOf(r.f.secret)) return { err: "err_same" };
+    }
+    return r;
+  };
+  const sealErrorText28 = sealErrorText;
+  sealErrorText = function (code, max) {
+    if (code === "preview same") return (V29[currentLang] || V29.en).err_same;
+    return sealErrorText28(code, max);
+  };
+
+  (function () {
+    const prevApply3 = applyLanguage;
+    applyLanguage = function (lang) {
+      prevApply3(lang);
+      renderOutside();
     };
   })();
 </script>
