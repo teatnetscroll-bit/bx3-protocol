@@ -1,4 +1,11 @@
-// Testi legali per chi crea un link: condizioni d'uso + informativa privacy.
+// Testi legali per chi crea un link (v20): condizioni d'uso + informativa privacy.
+//
+// Testi approvati dal legale (comunicato dal titolare il 29 novembre 2026). Rispetto al testo provvisorio della v20: tolti i
+// segnalini provvisori, i segnaposto (titolare, e-mail, foro, verifiche) e la frase sull'e-mail dei diritti; "10 anni" resta.
+// Poi, su richiesta del titolare (non visti dal legale): il fornitore del database è AWS e, dalla v23 (1 dicembre 2026), il punto 7
+// dice che si usa la mainnet con token reali. Questi testi vanno riletti dal legale.
+// Versione 2026-12-01-2: nell'informativa (italiano e inglese) aggiunta la riga sulle statistiche di visita anonime
+// (Vercel Web Analytics, senza cookie), testo comunicato come approvato dal titolare il 1 dicembre 2026.
 //
 // Regola d'oro: se cambi anche una sola parola, cambia TERMS_VERSION. La versione e l'impronta (hash) di questi
 // testi finiscono nel messaggio che il venditore firma con il wallet e nel registro delle accettazioni: serve a
@@ -7,7 +14,7 @@
 // Il testo di riferimento è l'italiano; l'inglese è una traduzione di cortesia. L'impronta copre tutti i testi.
 import crypto from 'node:crypto';
 
-export const TERMS_VERSION = '2026-12-01-1';
+export const TERMS_VERSION = '2026-12-01-2';
 export const LEGAL_LANGS = ['it', 'en'];
 
 // Rete in cui gira il sito (scritta anche nel messaggio firmato).
@@ -48,6 +55,7 @@ Quali dati trattiamo
 - Indirizzo pubblico del wallet del Venditore e, per ogni link creato, la firma di accettazione, la data e l'ora, la versione e l'impronta (hash) dei testi accettati e l'impronta dei dati del link.
 - Il pacchetto del link (descrizione, importo, wallet, indirizzo del file), conservato in forma cifrata dentro il link e, se si usa il link corto, nel database.
 - Dati tecnici (indirizzo IP, orari, errori) nei registri dei server, per sicurezza e funzionamento.
+- Statistiche di visita anonime (pagine viste, sito di provenienza, paese, tipo di dispositivo), raccolte da Vercel Web Analytics senza cookie, per capire come viene usato il sito (art. 6.1.f GDPR).
 - Le operazioni sulla blockchain Solana sono pubbliche e non dipendono da BEEXTREE.
 Non chiediamo nome, documenti o e-mail a chi usa il servizio.
 
@@ -109,6 +117,7 @@ What data we process
 - The public wallet address of the Seller and, for each link created, the acceptance signature, date and time, version and hash of the accepted texts and the hash of the link data.
 - The link package (description, amount, wallet, file address), kept in encrypted form inside the link and, if the short link is used, in the database.
 - Technical data (IP address, times, errors) in the server logs, for security and operation.
+- Anonymous visit statistics (pages viewed, referring site, country, device type), collected by Vercel Web Analytics without cookies, to understand how the site is used (Art. 6.1.f GDPR).
 - Operations on the Solana blockchain are public and do not depend on BEEXTREE.
 We do not ask users for their name, documents or e-mail.
 
