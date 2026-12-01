@@ -19,6 +19,8 @@ const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 // Il valore è dentro il pacchetto cifrato: nessuno può allungarlo.
 const TTL_CHOICES = new Set([3600, 86400, 604800, 2592000, 0]);
 const DEFAULT_TTL = 604800; // 7 giorni
+// v27: link senza anteprima pubblica (facoltativa). Nel pacchetto resta questo segno; al compratore arriva "".
+const NO_PREVIEW = '-';
 
 // Tetto al prezzo di un singolo link (nella valuta del token: EURC ≈ euro, USDC ≈ dollari). Limita il danno
 // massimo se un giorno si scoprisse un difetto. Vale per i link NUOVI: quelli già creati non cambiano.
@@ -136,7 +138,7 @@ function httpsUrl(s, max = 2000) {
 // `seed`: il client lo usa per creare l'account dell'escrow a un indirizzo legato a questo file.
 function publicDeal(d) {
   return {
-    id: d.id, w: d.w, amt: d.amt, tok: d.tok, desc: d.desc, prev: d.prev, k: d.k, sz: d.sz, fp: !!d.fp,
+    id: d.id, w: d.w, amt: d.amt, tok: d.tok, desc: d.desc, prev: d.prev === NO_PREVIEW ? '' : d.prev, k: d.k, sz: d.sz, fp: !!d.fp,
     fl: Array.isArray(d.fl) ? d.fl : [], exp: d.exp || 0, seed: dealSeed(d)
   };
 }
@@ -224,13 +226,14 @@ export default async function handler(req, res) {
 
     if (action === 'seal') {
       const amt = Number(body.amt);
-      const prev = httpsUrl(body.prev);
+      // v27: descrizione e anteprima pubblica sono facoltative (stringa vuota). Senza descrizione si usa il nome del file.
+      const prev = typeof body.prev === 'string' && body.prev.trim() === '' ? NO_PREVIEW : httpsUrl(body.prev);
       const u = httpsUrl(body.secret);
       const ok =
         B58.test(String(body.w || '')) &&
         Number.isFinite(amt) && amt >= 0.1 &&
         (body.tok === 'EURC' || body.tok === 'USDC') &&
-        typeof body.desc === 'string' && body.desc.trim().length > 0 && body.desc.length <= 120 &&
+        typeof body.desc === 'string' && body.desc.length <= 120 &&
         prev && u && /^https:\/\/(drive|docs)\.google\.com\//.test(u);
       if (!ok) throw httpError(400, 'invalid fields');
       const ttl = body.ttl === undefined ? DEFAULT_TTL : typeof body.ttl === 'number' ? body.ttl : NaN;
@@ -239,7 +242,7 @@ export default async function handler(req, res) {
       const max = maxPrice();
       if (Number(amt.toFixed(2)) > max) throw priceTooHigh(max);
       if (isBlocked({ wallet: body.w })) throw httpError(403, 'blocked');
-      if (!previewAllowed(prev)) throw httpError(400, 'preview host');
+      if (prev !== NO_PREVIEW && !previewAllowed(prev)) throw httpError(400, 'preview host');
       // v20: chi crea il link deve aver accettato le condizioni firmando col wallet che incassa (vedi _lib/terms.js).
       // Si controlla PRIMA di leggere il file: senza firma valida non si spende tempo né si tocca Drive.
       const acceptance = verifyAcceptance(body);
@@ -265,7 +268,7 @@ export default async function handler(req, res) {
       // Anteprima completa dell'audio: solo se il venditore la sceglie esplicitamente.
       const fullPreview = body.fullPreview === true && f.kind === 'audio';
       const bx3 = sealDeal({
-        id, w: body.w, amt: amt.toFixed(2), tok: body.tok, desc: body.desc.trim(), prev, u,
+        id, w: body.w, amt: amt.toFixed(2), tok: body.tok, desc: body.desc.trim() || sanitizeName(f.name).slice(0, 120), prev, u,
         h: f.sha256, sz: f.size, k: f.kind, mime: f.mime, fn: sanitizeName(f.name), fp: fullPreview, fl: scan.flags,
         iat: nowSec(), exp: ttl ? nowSec() + ttl : 0
       });

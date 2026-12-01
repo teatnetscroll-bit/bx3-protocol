@@ -158,9 +158,9 @@
 <div class="min-h-screen flex flex-col justify-between p-4 bg-black text-white">
   <!-- TOP BAR -->
   <div class="max-w-xl w-full mx-auto flex justify-between items-center pb-2.5 border-b border-zinc-900">
-    <div class="flex items-center gap-2 text-[11px] mono px-2.5 py-1 border border-zinc-800 bg-zinc-950 select-none">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span class="text-emerald-400 font-semibold">MAINNET • SOLANA</span>
+    <div id="net-badge" class="flex items-center gap-2 text-[11px] mono px-2.5 py-1 border border-zinc-800 bg-zinc-950 select-none">
+      <span id="net-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span id="net-text" class="text-emerald-400 font-semibold">MAINNET • SOLANA</span>
     </div>
 
     <select id="lang-sel" aria-label="Language selector" class="bg-zinc-950 border border-zinc-700 text-xs mono text-white px-2.5 py-1 outline-none cursor-pointer hover:border-zinc-500 transition">
@@ -506,7 +506,7 @@
   </main>
 
   <footer class="text-center text-[11px] mono text-zinc-600 py-3 border-t border-zinc-900">
-    <span id="footer-ver">BEEXTREE • v26 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
+    <span id="footer-ver">BEEXTREE • v27 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
     <div class="mt-2 flex items-center justify-center gap-4">
       <a href="https://t.me/BeextreeBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a>
       <a href="https://github.com/teatnetscroll-bit/bx3-protocol" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>GitHub</a>
@@ -551,7 +551,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v26";
+  const APP_VERSION = "v27";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
@@ -2305,8 +2305,10 @@
     });
 
     applyLanguage(langSel.value || "en");
-    checkUrlParams();
+    const booted = checkUrlParams();
     restoreDraft();
+    restoreIntent(booted);
+    startNet();
   });
 
   // ============================================================================
@@ -2416,11 +2418,14 @@
 
       const d = result.deal;
       renderBuyerSummary(d.w, d.amt, d.tok, d.desc, d.id, normalizeUrl(d.prev));
+      unlockedPreviewLink.parentElement.style.display = d.prev ? "" : "none"; // v27: anteprima pubblica facoltativa
       renderFlags(d.fl);
       renderValidity(d.exp);
       if (result.intact === false) {
         setChainLog(T[currentLang].warn_changed, true);
         payBtn.disabled = true;
+      } else {
+        setupBuyerGo(String(d.id));
       }
     } catch (e) {
       showTamperAlertScreen();
@@ -2441,21 +2446,42 @@
   });
 
   // v20: "Genera link" controlla i campi e apre la finestra con le condizioni. Il link nasce solo dopo la firma (createLink).
+  // v27: un solo passaggio. Servono solo il link del file e il prezzo (+ la casella delle condizioni):
+  // il wallet che incassa è quello che firma; descrizione e anteprima pubblica sono facoltative.
+  function sellerFields() {
+    const val = parseFloat(netAmount.value);
+    const prevRaw = previewLink.value.trim();
+    const link = normalizeUrl(secretLink.value);
+    if (isNaN(val) || val <= 0 || link === "#") return { err: "err_need" };
+    if (!termsCheck.checked) return { err: "err_terms" };
+    return { f: { w: sellerWallet.value.trim(), amt: val.toFixed(2), tok: selectedToken, desc: itemDesc.value.trim(), prev: prevRaw ? normalizeUrl(prevRaw) : "", secret: link } };
+  }
+
+  function showSellerMsg(key, info) {
+    const V = V27[currentLang] || V27.en;
+    sellerError.textContent = V[key] || T[currentLang][key] || T.en[key] || "";
+    sellerError.style.color = info ? "#34d399" : "";
+    sellerError.style.borderColor = info ? "#065f46" : "";
+    sellerError.style.background = info ? "transparent" : "";
+    sellerError.classList.remove("hidden");
+  }
+
+  function startSign(f) {
+    if (termsBusy) return;
+    termsPending = { fields: f, onDone: createLink };
+    termsError.classList.add("hidden");
+    termsSign.disabled = false;
+    termsSign.click();
+  }
+
   genBtn.addEventListener("click", () => {
     sellerError.classList.add("hidden");
-    const w = sellerWallet.value.trim();
-    const val = parseFloat(netAmount.value);
-    const desc = itemDesc.value.trim();
-    const prev = normalizeUrl(previewLink.value);
-    const link = normalizeUrl(secretLink.value);
-
-    if (!w || isNaN(val) || val <= 0 || !desc || prev === "#" || link === "#") {
-      sellerError.textContent = T[currentLang].err_fields;
-      sellerError.classList.remove("hidden");
+    const r = sellerFields();
+    if (r.err) {
+      showSellerMsg(r.err);
       return;
     }
-
-    openTermsModal({ w: w, amt: val.toFixed(2), tok: selectedToken, desc: desc, prev: prev, secret: link }, createLink);
+    startSign(r.f);
   });
 
   async function createLink(f, terms) {
@@ -2493,12 +2519,14 @@
       shareUrl.dataset.long = longUrl;
       copyLongBtn.classList.add("hidden");
       generatedBox.classList.add("hidden");
-      const sh = await callLinkApi({ action: "put", bx3: res.bx3 }, 4500);
+      let sh = await callLinkApi({ action: "put", bx3: res.bx3 }, 9000);
+      if (!(sh.ok && typeof sh.code === "string" && sh.code.length === 12)) sh = await callLinkApi({ action: "put", bx3: res.bx3 }, 9000); // v27: un secondo tentativo
       if (sh.ok && typeof sh.code === "string" && sh.code.length === 12) {
         shareUrl.value = window.location.origin + "/p/" + sh.code;
         copyLongBtn.classList.remove("hidden");
       }
       generatedBox.classList.remove("hidden");
+      showShare(shareUrl.value, f.w);
     } catch (err) {
       sellerError.textContent = sealErrorText(sealErr, sealMax ? sealMax + " " + selectedToken : "");
       sellerError.classList.remove("hidden");
@@ -2547,6 +2575,7 @@
 
   function closeTerms() {
     termsModal.classList.add("hidden");
+    termsWait.classList.add("hidden"); // v27: l'attesa sta nel modulo
     termsPending = null;
     termsBusy = false;
   }
@@ -2610,7 +2639,9 @@
         return;
       }
       const pk = provider.publicKey && provider.publicKey.toString ? provider.publicKey.toString() : "";
-      if (!pk || pk !== f.w) throw termsFail("terms_err_mismatch");
+      if (!pk) throw termsFail("terms_err_generic");
+      f.w = pk; // v27: il wallet di incasso è quello con cui si firma (niente indirizzo da copiare)
+      sellerWallet.value = pk;
       // 3) messaggio e firma (gratis, nessuna transazione)
       const digest = await sha256Hex(JSON.stringify(["BX3-LINK", f.w, f.amt, f.tok, f.desc, f.prev]));
       const ts = serverNow();
@@ -2857,6 +2888,14 @@
     const ttlSel = document.getElementById("link-ttl");
     if (Array.from(ttlSel.options).some((o) => o.value === String(data.ttl))) ttlSel.value = String(data.ttl);
     try { genBtn.scrollIntoView({ block: "center" }); } catch (e) {}
+    if (data.go === "sign" && data.accepted === true) {
+      // v27: si arriva qui dal pulsante "Accetta e firma": la firma in Phantom parte da sola
+      termsCheck.checked = true;
+      try { history.replaceState(null, "", window.location.pathname); } catch (e) {}
+      phToast((V27[currentLang] || V27.en).auto_sign, true);
+      setTimeout(() => genBtn.click(), 500);
+      return;
+    }
     phToast((PH_DRAFT[currentLang] || PH_DRAFT.en)[3], true);
   }
 
@@ -3742,6 +3781,394 @@
       prevApply(lang);
       renderTtlOptions();
       renderValidity(currentDealExp);
+    };
+  })();
+
+  // ===========================================================================
+  // v27: UN SOLO PASSAGGIO
+  // Venditore: link Drive, prezzo, durata, casella delle condizioni, un pulsante. Il wallet è quello che firma.
+  // Da telefono fuori da Phantom: i dati si salvano cifrati mentre si compila (bozza AWS, sostituita a ogni modifica)
+  // e il pulsante è un vero link a Phantom: un tocco, Phantom si apre col modulo pieno e la firma parte da sola.
+  // Compratore da telefono: "Blocca fondi" apre Phantom e il pagamento parte da solo (codice usa-e-getta, 15 minuti).
+  // ===========================================================================
+  const V27 = {
+    en: {"opt_more": "More options (optional)", "desc_hint": "Optional: if empty we use the file name.", "terms_points": "Read the key points of the terms", "err_need": "Enter the Google Drive link of the file and the price.", "err_terms": "Tick “I have read and accept the terms” to continue.", "go_wait": "One moment: saving your details for Phantom…", "go_ready": "Ready: tap the button again to open Phantom.", "go_fail": "Could not save your details: check your connection and try again.", "auto_sign": "✓ Details recovered: confirm in Phantom (connect the wallet and sign, it is free).", "auto_pay": "Confirm the payment in the Phantom window.", "share": "Send on WhatsApp", "share_any": "Share the link", "payout": "Payout to:", "wallet_auto": "The wallet that receives the money is the one you sign with in Phantom."},
+    it: {"opt_more": "Altre opzioni (facoltative)", "desc_hint": "Facoltativa: se la lasci vuota usiamo il nome del file.", "terms_points": "Leggi i punti principali delle condizioni", "err_need": "Inserisci il link del file su Google Drive e il prezzo.", "err_terms": "Spunta «Ho letto e accetto le condizioni» per continuare.", "go_wait": "Un attimo: salvo i dati per Phantom…", "go_ready": "Pronto: tocca di nuovo il pulsante per aprire Phantom.", "go_fail": "Non riesco a salvare i dati: controlla la connessione e riprova.", "auto_sign": "✓ Dati recuperati: conferma in Phantom (collega il wallet e firma, è gratis).", "auto_pay": "Conferma il pagamento nella finestra di Phantom.", "share": "Invia su WhatsApp", "share_any": "Condividi il link", "payout": "Incasso su:", "wallet_auto": "Il wallet che riceve i soldi è quello con cui firmi in Phantom."},
+    es: {"opt_more": "Más opciones (opcionales)", "desc_hint": "Opcional: si la dejas vacía usamos el nombre del archivo.", "terms_points": "Lee los puntos principales de las condiciones", "err_need": "Introduce el enlace de Google Drive del archivo y el precio.", "err_terms": "Marca «He leído y acepto las condiciones» para continuar.", "go_wait": "Un momento: guardando tus datos para Phantom…", "go_ready": "Listo: toca de nuevo el botón para abrir Phantom.", "go_fail": "No se pudieron guardar los datos: revisa la conexión e inténtalo de nuevo.", "auto_sign": "✓ Datos recuperados: confirma en Phantom (conecta la wallet y firma, es gratis).", "auto_pay": "Confirma el pago en la ventana de Phantom.", "share": "Enviar por WhatsApp", "share_any": "Compartir el enlace", "payout": "Cobro en:", "wallet_auto": "La wallet que recibe el dinero es con la que firmas en Phantom."},
+    fr: {"opt_more": "Plus d'options (facultatives)", "desc_hint": "Facultative : si elle est vide, nous utilisons le nom du fichier.", "terms_points": "Lire les points principaux des conditions", "err_need": "Saisissez le lien Google Drive du fichier et le prix.", "err_terms": "Cochez « J'ai lu et j'accepte les conditions » pour continuer.", "go_wait": "Un instant : enregistrement de vos données pour Phantom…", "go_ready": "Prêt : touchez à nouveau le bouton pour ouvrir Phantom.", "go_fail": "Impossible d'enregistrer vos données : vérifiez la connexion et réessayez.", "auto_sign": "✓ Données récupérées : confirmez dans Phantom (connectez le wallet et signez, c'est gratuit).", "auto_pay": "Confirmez le paiement dans la fenêtre de Phantom.", "share": "Envoyer sur WhatsApp", "share_any": "Partager le lien", "payout": "Paiement sur :", "wallet_auto": "Le wallet qui reçoit l'argent est celui avec lequel vous signez dans Phantom."},
+    de: {"opt_more": "Weitere Optionen (freiwillig)", "desc_hint": "Freiwillig: Wenn leer, verwenden wir den Dateinamen.", "terms_points": "Die wichtigsten Punkte der Bedingungen lesen", "err_need": "Gib den Google-Drive-Link der Datei und den Preis ein.", "err_terms": "Setze den Haken bei „Ich habe die Bedingungen gelesen und akzeptiere sie“, um fortzufahren.", "go_wait": "Einen Moment: deine Daten werden für Phantom gespeichert…", "go_ready": "Bereit: Tippe erneut auf den Button, um Phantom zu öffnen.", "go_fail": "Daten konnten nicht gespeichert werden: Prüfe die Verbindung und versuche es erneut.", "auto_sign": "✓ Daten wiederhergestellt: Bestätige in Phantom (Wallet verbinden und signieren, kostenlos).", "auto_pay": "Bestätige die Zahlung im Phantom-Fenster.", "share": "Per WhatsApp senden", "share_any": "Link teilen", "payout": "Auszahlung an:", "wallet_auto": "Das Wallet, das das Geld erhält, ist das, mit dem du in Phantom signierst."},
+    pt: {"opt_more": "Mais opções (opcionais)", "desc_hint": "Opcional: se ficar vazia, usamos o nome do arquivo.", "terms_points": "Leia os pontos principais das condições", "err_need": "Insira o link do Google Drive do arquivo e o preço.", "err_terms": "Marque “Li e aceito as condições” para continuar.", "go_wait": "Um momento: salvando seus dados para o Phantom…", "go_ready": "Pronto: toque de novo no botão para abrir o Phantom.", "go_fail": "Não foi possível salvar os dados: verifique a conexão e tente de novo.", "auto_sign": "✓ Dados recuperados: confirme no Phantom (conecte a carteira e assine, é grátis).", "auto_pay": "Confirme o pagamento na janela do Phantom.", "share": "Enviar pelo WhatsApp", "share_any": "Compartilhar o link", "payout": "Recebimento em:", "wallet_auto": "A carteira que recebe o dinheiro é aquela com que você assina no Phantom."},
+    ru: {"opt_more": "Дополнительные параметры (необязательно)", "desc_hint": "Необязательно: если оставить пустым, используем имя файла.", "terms_points": "Прочитать основные пункты условий", "err_need": "Укажите ссылку Google Drive на файл и цену.", "err_terms": "Отметьте «Я прочитал(а) и принимаю условия», чтобы продолжить.", "go_wait": "Секунду: сохраняем данные для Phantom…", "go_ready": "Готово: нажмите кнопку ещё раз, чтобы открыть Phantom.", "go_fail": "Не удалось сохранить данные: проверьте подключение и попробуйте снова.", "auto_sign": "✓ Данные восстановлены: подтвердите в Phantom (подключите кошелёк и подпишите, бесплатно).", "auto_pay": "Подтвердите платёж в окне Phantom.", "share": "Отправить в WhatsApp", "share_any": "Поделиться ссылкой", "payout": "Выплата на:", "wallet_auto": "Деньги получает кошелёк, которым вы подписываете в Phantom."},
+    zh: {"opt_more": "更多选项（可选）", "desc_hint": "可选：留空则使用文件名。", "terms_points": "阅读条款要点", "err_need": "请输入文件的 Google Drive 链接和价格。", "err_terms": "请勾选“我已阅读并接受条款”以继续。", "go_wait": "请稍候：正在为 Phantom 保存数据…", "go_ready": "已就绪：再次点击按钮打开 Phantom。", "go_fail": "无法保存数据：请检查网络后重试。", "auto_sign": "✓ 数据已恢复：请在 Phantom 中确认（连接钱包并签名，免费）。", "auto_pay": "请在 Phantom 窗口中确认付款。", "share": "通过 WhatsApp 发送", "share_any": "分享链接", "payout": "收款钱包：", "wallet_auto": "收款钱包就是你在 Phantom 中签名所用的钱包。"},
+    ja: {"opt_more": "その他のオプション（任意）", "desc_hint": "任意：空欄の場合はファイル名を使います。", "terms_points": "利用条件の要点を読む", "err_need": "ファイルの Google ドライブのリンクと価格を入力してください。", "err_terms": "続けるには「利用条件を読み、同意します」にチェックしてください。", "go_wait": "少々お待ちください：Phantom 用にデータを保存しています…", "go_ready": "準備完了：もう一度ボタンを押して Phantom を開いてください。", "go_fail": "データを保存できませんでした：接続を確認して再試行してください。", "auto_sign": "✓ データを復元しました：Phantom で確認してください（ウォレットを接続して署名、無料）。", "auto_pay": "Phantom のウィンドウで支払いを確認してください。", "share": "WhatsApp で送る", "share_any": "リンクを共有", "payout": "受取先：", "wallet_auto": "代金を受け取るウォレットは、Phantom で署名するウォレットです。"},
+    ar: {"opt_more": "خيارات إضافية (اختيارية)", "desc_hint": "اختياري: إذا تركته فارغاً نستخدم اسم الملف.", "terms_points": "اقرأ أهم بنود الشروط", "err_need": "أدخل رابط الملف على Google Drive والسعر.", "err_terms": "ضع علامة على «قرأت الشروط وأوافق عليها» للمتابعة.", "go_wait": "لحظة: جارٍ حفظ بياناتك لـ Phantom…", "go_ready": "جاهز: اضغط الزر مرة أخرى لفتح Phantom.", "go_fail": "تعذّر حفظ البيانات: تحقق من الاتصال وحاول مرة أخرى.", "auto_sign": "✓ تمت استعادة البيانات: أكّد في Phantom (اربط المحفظة ووقّع، مجاناً).", "auto_pay": "أكّد الدفع في نافذة Phantom.", "share": "إرسال عبر WhatsApp", "share_any": "مشاركة الرابط", "payout": "الاستلام على:", "wallet_auto": "المحفظة التي تستلم المال هي التي توقّع بها في Phantom."}
+  };
+
+  function isMobileNoPhantom() {
+    const prov = (window.phantom && window.phantom.solana) ? window.phantom.solana : window.solana;
+    if (prov && prov.isPhantom) return false;
+    const ua = navigator.userAgent || "";
+    return (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1) || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  }
+  const deepLinkFor = (u) => "https://phantom.app/ul/browse/" + encodeURIComponent(u) + "?ref=" + encodeURIComponent(window.location.origin);
+
+  // Cifra obj nel browser (chiave nuova, che non lascia mai il telefono se non nel link per Phantom) e lo salva su AWS.
+  async function saveBlob(obj, replaceId) {
+    const c = window.crypto;
+    if (!(c && c.subtle && c.getRandomValues)) throw new Error("no crypto");
+    const key = c.getRandomValues(new Uint8Array(32));
+    const iv = c.getRandomValues(new Uint8Array(12));
+    const k = await c.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt"]);
+    const ct = await c.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(JSON.stringify(obj)));
+    const body = { iv: b64uEnc(iv), ct: b64uEnc(ct) };
+    if (replaceId) body.replace = replaceId;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    let r = null;
+    try {
+      const resp = await fetch("/api/draft", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store", signal: ctrl.signal });
+      r = await resp.json();
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!r || !r.ok || typeof r.id !== "string" || !/^[A-Za-z0-9_-]{22}$/.test(r.id)) throw new Error("not saved");
+    return { id: r.id, key: b64uEnc(key) };
+  }
+
+  // ---------------------------------------------------------------- modulo del venditore, più semplice
+  function simplifySellerForm() {
+    const walletBlock = sellerWallet.parentElement;
+    const tokenBlock = btnEurc.parentElement && btnEurc.parentElement.parentElement;
+    const amountBlock = netAmount.parentElement;
+    const descBlock = itemDesc.parentElement;
+    const grid = amountBlock && amountBlock.parentElement;
+    const previewBlock = previewLink.parentElement;
+    const secretBlock = secretLink.parentElement;
+    const fullLabel = document.getElementById("full-preview").closest("label");
+    const ttlBlock = document.getElementById("link-ttl").parentElement;
+    const host = secretBlock && secretBlock.parentElement;
+    if (!host || !walletBlock || !tokenBlock || !grid || !fullLabel || !ttlBlock || host.contains(document.getElementById("opt-box"))) return;
+    walletBlock.style.display = "none";
+
+    const opt = document.createElement("details");
+    opt.id = "opt-box";
+    opt.style.cssText = "border:1px solid #27272a;padding:10px 12px;";
+    const sum = document.createElement("summary");
+    sum.id = "opt-sum";
+    sum.style.cssText = "cursor:pointer;font-size:11px;color:#a1a1aa;font-family:ui-monospace,monospace;";
+    opt.appendChild(sum);
+    const inner = document.createElement("div");
+    inner.className = "space-y-3";
+    inner.style.marginTop = "10px";
+    const hint = document.createElement("span");
+    hint.id = "desc-hint";
+    hint.className = "text-[10px] text-zinc-500 mt-1 block";
+    descBlock.appendChild(hint);
+    inner.appendChild(descBlock);
+    inner.appendChild(previewBlock);
+    inner.appendChild(fullLabel);
+    opt.appendChild(inner);
+
+    const terms = document.createElement("div");
+    terms.id = "terms-inline";
+    terms.style.cssText = "border:1px solid #27272a;padding:10px 12px;";
+    const list = termsModal.querySelector("ul");
+    if (list) {
+      const det = document.createElement("details");
+      det.style.marginBottom = "8px";
+      const s2 = document.createElement("summary");
+      s2.id = "terms-sum";
+      s2.style.cssText = "cursor:pointer;font-size:11px;color:#a1a1aa;font-family:ui-monospace,monospace;";
+      det.appendChild(s2);
+      list.style.marginTop = "8px";
+      det.appendChild(list);
+      terms.appendChild(det);
+    }
+    const links = document.getElementById("terms-link-full").parentElement;
+    if (links) terms.appendChild(links);
+    const checkLabel = termsCheck.closest("label");
+    if (checkLabel) {
+      checkLabel.style.marginBottom = "0";
+      terms.appendChild(checkLabel);
+    }
+    const info = document.createElement("div");
+    info.id = "wallet-auto";
+    info.className = "text-[10px] mono text-zinc-500";
+
+    [secretBlock, tokenBlock, amountBlock, ttlBlock, opt, terms, info].forEach((el) => host.insertBefore(el, sellerError));
+    host.insertBefore(termsError, genBtn);
+    host.insertBefore(termsWait, genBtn);
+    if (!grid.children.length) grid.remove();
+    genBtn.setAttribute("data-t", "terms_sign");
+    sellerError.removeAttribute("data-t"); // il testo lo scrive showSellerMsg
+  }
+
+  function tidySellerForm() {
+    const V = V27[currentLang] || V27.en;
+    ["lbl_amount", "lbl_desc", "lbl_preview", "lbl_secret"].forEach((k) => {
+      const el = document.querySelector('label[data-t="' + k + '"]');
+      if (el) el.textContent = el.textContent.replace(/^\s*\d+\.\s*/, "");
+    });
+    const set = (id, txt) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    };
+    set("opt-sum", V.opt_more);
+    set("desc-hint", V.desc_hint);
+    set("terms-sum", V.terms_points);
+    set("wallet-auto", V.wallet_auto);
+    const l = currentLang === "it" ? "it" : "en";
+    document.getElementById("terms-link-full").setAttribute("href", "/legal/?lang=" + l + "#terms");
+    document.getElementById("terms-link-privacy").setAttribute("href", "/legal/?lang=" + l + "#privacy");
+  }
+
+  // ---------------------------------------------------------------- telefono: un tocco e si apre Phantom
+  let sellerGo = null;
+  let draftId = "";
+  let draftTimer = 0;
+  let draftSeq = 0;
+  let draftReady = false;
+  let goPending = false;
+
+  function setGoReady(ok) {
+    draftReady = ok;
+    if (!sellerGo) return;
+    sellerGo.style.opacity = ok ? "" : ".55";
+    if (!ok) sellerGo.setAttribute("href", "#");
+  }
+
+  function scheduleDraft(ms) {
+    if (!sellerGo) return;
+    setGoReady(false);
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveSellerDraft, ms);
+  }
+
+  async function saveSellerDraft() {
+    const r = sellerFields();
+    if (r.err) return; // modulo incompleto: il pulsante aspetta
+    const d = collectDraft();
+    if (!d) return;
+    d.go = "sign";
+    d.accepted = true;
+    const seq = ++draftSeq;
+    try {
+      const res = await saveBlob(d, draftId);
+      if (seq !== draftSeq) return; // nel frattempo è cambiato qualcosa: vale il salvataggio successivo
+      draftId = res.id;
+      sellerGo.setAttribute("href", deepLinkFor(window.location.origin + "/#bx3d=" + res.id + "." + res.key));
+      setGoReady(true);
+      if (goPending) showSellerMsg("go_ready", true);
+      else sellerError.classList.add("hidden");
+      goPending = false;
+    } catch (e) {
+      if (seq === draftSeq) showSellerMsg("go_fail");
+    }
+  }
+
+  function setupSellerGo() {
+    if (sellerGo || !isMobileNoPhantom()) return;
+    sellerGo = document.createElement("a");
+    sellerGo.id = "seller-go";
+    sellerGo.className = genBtn.className;
+    sellerGo.setAttribute("data-t", "terms_sign");
+    sellerGo.textContent = genBtn.textContent;
+    sellerGo.style.display = "block";
+    sellerGo.style.textAlign = "center";
+    sellerGo.style.textDecoration = "none";
+    genBtn.insertAdjacentElement("afterend", sellerGo);
+    genBtn.style.display = "none";
+    sellerGo.addEventListener("click", (e) => {
+      if (draftReady) return; // link pronto: il telefono passa all'app Phantom
+      e.preventDefault();
+      const r = sellerFields();
+      if (r.err) {
+        showSellerMsg(r.err);
+        return;
+      }
+      goPending = true;
+      showSellerMsg("go_wait", true);
+      scheduleDraft(0);
+    });
+    const form = secretLink.closest(".space-y-3") || document.body;
+    form.addEventListener("input", () => scheduleDraft(700));
+    form.addEventListener("change", () => scheduleDraft(300));
+    btnEurc.addEventListener("click", () => scheduleDraft(300));
+    btnUsdc.addEventListener("click", () => scheduleDraft(300));
+    termsCheck.addEventListener("change", () => scheduleDraft(0));
+    setGoReady(false);
+  }
+
+  // ---------------------------------------------------------------- compratore: "Blocca fondi" con un tocco
+  let buyerGo = null;
+  async function setupBuyerGo(dealId) {
+    if (buyerGo || !isMobileNoPhantom()) return;
+    buyerGo = document.createElement("a");
+    buyerGo.id = "buyer-go";
+    buyerGo.className = payBtn.className;
+    buyerGo.setAttribute("data-t", "b_btn_pay");
+    buyerGo.textContent = payBtn.textContent;
+    buyerGo.setAttribute("href", "#");
+    buyerGo.style.cssText = "display:block;text-align:center;text-decoration:none;opacity:.55;";
+    payBtn.insertAdjacentElement("afterend", buyerGo);
+    payBtn.style.display = "none";
+    let ready = false;
+    buyerGo.addEventListener("click", (e) => {
+      if (ready) return;
+      e.preventDefault();
+      setChainLog((V27[currentLang] || V27.en).go_wait);
+    });
+    const base = window.location.href.split("#")[0];
+    try {
+      const res = await saveBlob({ v: 1, go: "lock", deal: dealId, t: Date.now() }, "");
+      buyerGo.setAttribute("href", deepLinkFor(base + "#bx3i=" + res.id + "." + res.key));
+    } catch (e) {
+      buyerGo.setAttribute("href", deepLinkFor(base)); // senza codice: si apre Phantom sulla stessa pagina, si preme lì
+    }
+    ready = true;
+    buyerGo.style.opacity = "";
+  }
+
+  // Nel browser di Phantom: il compratore arriva da "Blocca fondi" -> il pagamento parte da solo.
+  async function restoreIntent(booted) {
+    const m = /^#bx3i=([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(window.location.hash || "");
+    if (!m) return;
+    try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+    try { await booted; } catch (e) {}
+    if (buyerView.classList.contains("hidden") || payBtn.disabled) return;
+    let data = null;
+    try {
+      const r = await fetch("/api/draft?id=" + m[1], { cache: "no-store" }).then((x) => x.json());
+      if (r && r.ok && typeof r.iv === "string" && typeof r.ct === "string") {
+        const k = await window.crypto.subtle.importKey("raw", b64uDec(m[2]), "AES-GCM", false, ["decrypt"]);
+        const pt = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv: b64uDec(r.iv) }, k, b64uDec(r.ct));
+        data = JSON.parse(new TextDecoder().decode(pt));
+      }
+    } catch (e) {
+      data = null;
+    }
+    if (!data || data.v !== 1 || data.go !== "lock" || String(data.deal) !== String(bId.textContent) || !(Date.now() - Number(data.t) < 15 * 60 * 1000)) return;
+    phToast((V27[currentLang] || V27.en).auto_pay, true);
+    setTimeout(() => payBtn.click(), 600);
+  }
+
+  // ---------------------------------------------------------------- dopo la creazione: condividi
+  function showShare(url, wallet) {
+    let box = document.getElementById("share-box");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "share-box";
+      box.style.marginTop = "10px";
+      generatedBox.appendChild(box);
+    }
+    box.textContent = "";
+    const V = V27[currentLang] || V27.en;
+    const a = document.createElement("a");
+    a.id = "share-go";
+    a.href = "https://wa.me/?text=" + encodeURIComponent(url);
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = navigator.share ? V.share_any : V.share;
+    a.style.cssText = "display:block;text-align:center;background:#25d366;color:#000;font-weight:800;padding:12px;text-decoration:none;font-family:Inter,Arial,sans-serif;font-size:14px;";
+    if (navigator.share) {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        navigator.share({ title: "BEEXTREE", url: url }).catch(() => {});
+      });
+    }
+    box.appendChild(a);
+    if (wallet) {
+      const p = document.createElement("div");
+      p.id = "share-payout";
+      p.style.cssText = "margin-top:6px;font-size:11px;color:#a1a1aa;font-family:ui-monospace,monospace;";
+      p.textContent = V.payout + " " + wallet.slice(0, 4) + "…" + wallet.slice(-4);
+      box.appendChild(p);
+    }
+  }
+
+  // ---------------------------------------------------------------- pallino: stato della rete Solana
+  const NET_LABEL = {
+    en: { ok: "MAINNET • SOLANA OK", slow: "SOLANA SLOW", down: "SOLANA DOWN", maintenance: "SOLANA MAINTENANCE", unknown: "MAINNET • SOLANA" },
+    it: { ok: "MAINNET • SOLANA OK", slow: "SOLANA RALLENTATA", down: "SOLANA FERMA", maintenance: "SOLANA IN MANUTENZIONE", unknown: "MAINNET • SOLANA" },
+    es: { ok: "MAINNET • SOLANA OK", slow: "SOLANA LENTA", down: "SOLANA CAÍDA", maintenance: "SOLANA EN MANTENIMIENTO", unknown: "MAINNET • SOLANA" },
+    fr: { ok: "MAINNET • SOLANA OK", slow: "SOLANA RALENTIE", down: "SOLANA EN PANNE", maintenance: "SOLANA EN MAINTENANCE", unknown: "MAINNET • SOLANA" },
+    de: { ok: "MAINNET • SOLANA OK", slow: "SOLANA LANGSAM", down: "SOLANA AUSGEFALLEN", maintenance: "SOLANA WARTUNG", unknown: "MAINNET • SOLANA" },
+    pt: { ok: "MAINNET • SOLANA OK", slow: "SOLANA LENTA", down: "SOLANA FORA DO AR", maintenance: "SOLANA EM MANUTENÇÃO", unknown: "MAINNET • SOLANA" },
+    ru: { ok: "MAINNET • SOLANA OK", slow: "SOLANA ЗАМЕДЛЕНА", down: "SOLANA НЕ РАБОТАЕТ", maintenance: "SOLANA: ТЕХРАБОТЫ", unknown: "MAINNET • SOLANA" },
+    zh: { ok: "MAINNET • SOLANA OK", slow: "SOLANA 变慢", down: "SOLANA 中断", maintenance: "SOLANA 维护中", unknown: "MAINNET • SOLANA" },
+    ja: { ok: "MAINNET • SOLANA OK", slow: "SOLANA 遅延中", down: "SOLANA 停止中", maintenance: "SOLANA メンテナンス中", unknown: "MAINNET • SOLANA" },
+    ar: { ok: "MAINNET • SOLANA OK", slow: "SOLANA بطيئة", down: "SOLANA متوقفة", maintenance: "SOLANA قيد الصيانة", unknown: "MAINNET • SOLANA" }
+  };
+  const NET_COLOR = { ok: "#34d399", slow: "#fbbf24", maintenance: "#f87171", down: "#f87171", unknown: "#71717a" };
+  let netState = "unknown";
+  let netInfo = null;
+  let netTimer = 0;
+
+  function renderNet() {
+    const dot = document.getElementById("net-dot");
+    const txt = document.getElementById("net-text");
+    const badge = document.getElementById("net-badge");
+    if (!dot || !txt) return;
+    const L = NET_LABEL[currentLang] || NET_LABEL.en;
+    const c = NET_COLOR[netState] || NET_COLOR.unknown;
+    dot.style.backgroundColor = c;
+    txt.style.color = c;
+    txt.textContent = L[netState] || L.unknown;
+    dot.classList.toggle("animate-pulse", netState === "ok");
+    if (badge && netInfo) {
+      const parts = [];
+      if (Number.isFinite(netInfo.lagSec)) parts.push("⏱ " + netInfo.lagSec + " s");
+      if (Number.isFinite(netInfo.slotMs)) parts.push(netInfo.slotMs + " ms/slot");
+      if (Number.isFinite(netInfo.tps)) parts.push(netInfo.tps + " tx/s");
+      badge.title = parts.join(" · ");
+    }
+  }
+
+  async function refreshNet() {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 8000);
+      const r = await fetch("/api/status", { signal: ctrl.signal }).then((x) => x.json());
+      clearTimeout(t);
+      if (r && r.ok && NET_COLOR[r.state]) {
+        netState = r.state;
+        netInfo = r;
+      }
+    } catch (e) {
+      // si resta sull'ultimo stato noto
+    }
+    renderNet();
+  }
+
+  function startNet() {
+    refreshNet();
+    clearInterval(netTimer);
+    netTimer = setInterval(() => {
+      if (document.visibilityState === "visible") refreshNet();
+    }, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") refreshNet();
+    });
+  }
+
+  // v27: all'apertura la lingua è quella del telefono o del computer (si può sempre cambiare dal menù)
+  (function () {
+    try {
+      const want = String((navigator.languages && navigator.languages[0]) || navigator.language || "").slice(0, 2).toLowerCase();
+      if (want && T[want] && Array.from(langSel.options).some((o) => o.value === want)) langSel.value = want;
+    } catch (e) {
+      // resta l'inglese
+    }
+  })();
+
+  simplifySellerForm();
+  setupSellerGo();
+  (function () {
+    const prevApply2 = applyLanguage;
+    applyLanguage = function (lang) {
+      prevApply2(lang);
+      tidySellerForm();
+      renderNet();
     };
   })();
 </script>
