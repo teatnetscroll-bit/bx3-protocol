@@ -506,7 +506,7 @@
   </main>
 
   <footer class="text-center text-[11px] mono text-zinc-600 py-3 border-t border-zinc-900">
-    <span id="footer-ver">BEEXTREE • v25 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
+    <span id="footer-ver">BEEXTREE • v26 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
     <div class="mt-2 flex items-center justify-center gap-4">
       <a href="https://t.me/BeextreeBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a>
       <a href="https://github.com/teatnetscroll-bit/bx3-protocol" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>GitHub</a>
@@ -551,7 +551,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v25";
+  const APP_VERSION = "v26";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
@@ -2306,8 +2306,7 @@
 
     applyLanguage(langSel.value || "en");
     checkUrlParams();
-    setTimeout(showPhantomBanner, 900);
-    langSel.addEventListener("change", () => { if (document.getElementById("ph-banner")) showPhantomBanner(); });
+    restoreDraft();
   });
 
   // ============================================================================
@@ -2604,7 +2603,12 @@
         throw termsFail("terms_err_nophantom");
       }
       if (!alive()) return;
-      if (!provider) return; // su telefono si apre l'app Phantom: la pagina viene sostituita
+      if (!provider) { // v26: su telefono compare "Apri in Phantom"; la finestra delle condizioni torna usabile
+        termsWait.classList.add("hidden");
+        termsBusy = false;
+        termsSign.disabled = !termsCheck.checked;
+        return;
+      }
       const pk = provider.publicKey && provider.publicKey.toString ? provider.publicKey.toString() : "";
       if (!pk || pk !== f.w) throw termsFail("terms_err_mismatch");
       // 3) messaggio e firma (gratis, nessuna transazione)
@@ -2734,13 +2738,136 @@
     ja: ["Phantomで開く", "署名するには、このページをPhantomアプリ内で開いてください。", "Phantomで開く", "リンクをコピー", "コピーしました ✓", "Phantomのウェブサイトが開いた場合：Phantomアプリを開き、ブラウザアイコン（🌐）をタップしてリンクを貼り付けて開いてください。", "閉じる"],
     ar: ["افتح في Phantom", "للتوقيع، يجب فتح هذه الصفحة داخل تطبيق Phantom.", "افتح في Phantom", "نسخ الرابط", "تم نسخ الرابط ✓", "إذا فُتح موقع Phantom بدلاً من ذلك: افتح تطبيق Phantom، واضغط على أيقونة المتصفح (🌐)، والصق الرابط وافتحه.", "إغلاق"]
   };
+  // v26: bozza cifrata. I dati del modulo si cifrano QUI nel browser (AES-256-GCM, chiave casuale nuova ogni volta).
+  // Al server (database AWS) va solo il testo cifrato, per 15 minuti e da leggere una volta sola.
+  // La chiave viaggia solo nel pezzo del link dopo "#", che il browser non manda mai al server.
+  const PH_DRAFT = {
+    en: ["Saving what you typed…", "✓ Saved: in Phantom the form will already be filled in.", "Could not save what you typed: in Phantom you will have to fill in the form again.", "✓ Your details are back: check them and press the button again.", "This draft has expired or was already used: please fill in the form again."],
+    it: ["Salvo i dati inseriti…", "✓ Dati salvati: in Phantom ritrovi il modulo già compilato.", "Non è stato possibile salvare i dati: in Phantom dovrai ricompilare il modulo.", "✓ Dati recuperati: controllali e premi di nuovo il pulsante.", "Bozza scaduta o già usata: ricompila il modulo."],
+    es: ["Guardando los datos…", "✓ Datos guardados: en Phantom encontrarás el formulario ya rellenado.", "No se pudieron guardar los datos: en Phantom tendrás que rellenar el formulario de nuevo.", "✓ Datos recuperados: revísalos y pulsa de nuevo el botón.", "Borrador caducado o ya usado: rellena el formulario de nuevo."],
+    fr: ["Enregistrement des données…", "✓ Données enregistrées : dans Phantom, le formulaire sera déjà rempli.", "Impossible d'enregistrer les données : dans Phantom, il faudra remplir le formulaire à nouveau.", "✓ Données récupérées : vérifiez-les et appuyez à nouveau sur le bouton.", "Brouillon expiré ou déjà utilisé : remplissez à nouveau le formulaire."],
+    de: ["Daten werden gespeichert…", "✓ Gespeichert: In Phantom ist das Formular schon ausgefüllt.", "Daten konnten nicht gespeichert werden: In Phantom musst du das Formular neu ausfüllen.", "✓ Daten wiederhergestellt: Prüfe sie und tippe erneut auf den Button.", "Entwurf abgelaufen oder schon verwendet: Bitte fülle das Formular neu aus."],
+    pt: ["Salvando os dados…", "✓ Dados salvos: no Phantom o formulário já estará preenchido.", "Não foi possível salvar os dados: no Phantom você terá que preencher o formulário de novo.", "✓ Dados recuperados: confira e toque de novo no botão.", "Rascunho expirado ou já usado: preencha o formulário de novo."],
+    ru: ["Сохраняем данные…", "✓ Данные сохранены: в Phantom форма уже будет заполнена.", "Не удалось сохранить данные: в Phantom придётся заполнить форму заново.", "✓ Данные восстановлены: проверьте их и нажмите кнопку ещё раз.", "Черновик истёк или уже использован: заполните форму заново."],
+    zh: ["正在保存已填写的内容…", "✓ 已保存：在 Phantom 中表单会自动填好。", "无法保存内容：在 Phantom 中需要重新填写表单。", "✓ 内容已恢复：请检查后再次点击按钮。", "草稿已过期或已使用：请重新填写表单。"],
+    ja: ["入力内容を保存しています…", "✓ 保存しました：Phantomではフォームが入力済みになります。", "入力内容を保存できませんでした：Phantomでもう一度入力してください。", "✓ 入力内容を復元しました：確認してもう一度ボタンを押してください。", "下書きの期限が切れたか、すでに使用されています：もう一度入力してください。"],
+    ar: ["جارٍ حفظ البيانات…", "✓ تم الحفظ: في Phantom سيكون النموذج معبأً مسبقاً.", "تعذّر حفظ البيانات: في Phantom ستحتاج إلى تعبئة النموذج من جديد.", "✓ تمت استعادة البيانات: تحقق منها واضغط الزر مرة أخرى.", "انتهت صلاحية المسودة أو استُخدمت: يرجى تعبئة النموذج من جديد."]
+  };
+  const b64uEnc = (buf) => {
+    let s = "";
+    new Uint8Array(buf).forEach((x) => { s += String.fromCharCode(x); });
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  };
+  const b64uDec = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+
+  // I dati scritti nel modulo del venditore (null se il modulo non è in vista o è vuoto).
+  function collectDraft() {
+    if (!creatorView || creatorView.classList.contains("hidden")) return null;
+    const d = {
+      v: 1,
+      w: sellerWallet.value,
+      amt: netAmount.value,
+      desc: itemDesc.value,
+      prev: previewLink.value,
+      secret: secretLink.value,
+      tok: selectedToken,
+      full: document.getElementById("full-preview").checked,
+      ttl: document.getElementById("link-ttl").value,
+      lang: currentLang
+    };
+    if (!(d.w.trim() || d.amt || d.desc.trim() || d.prev.trim() || d.secret.trim())) return null;
+    return d;
+  }
+
+  // Cifra, salva la bozza e restituisce il link che la riapre: https://.../#bx3d=CODICE.CHIAVE
+  async function saveDraft(d) {
+    const c = window.crypto;
+    if (!(c && c.subtle && c.getRandomValues)) throw new Error("no crypto");
+    const key = c.getRandomValues(new Uint8Array(32));
+    const iv = c.getRandomValues(new Uint8Array(12));
+    const k = await c.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt"]);
+    const ct = await c.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(JSON.stringify(d)));
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 8000);
+    let r = null;
+    try {
+      const resp = await fetch("/api/draft", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ iv: b64uEnc(iv), ct: b64uEnc(ct) }), cache: "no-store", signal: ctrl.signal });
+      r = await resp.json();
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!r || !r.ok || typeof r.id !== "string" || !/^[A-Za-z0-9_-]{22}$/.test(r.id)) throw new Error("draft not saved");
+    return window.location.origin + "/#bx3d=" + r.id + "." + b64uEnc(key);
+  }
+
+  function phToast(msg, good) {
+    const old = document.getElementById("ph-toast");
+    if (old) old.remove();
+    const t = document.createElement("div");
+    t.id = "ph-toast";
+    t.setAttribute("role", "status");
+    if (currentLang === "ar") t.dir = "rtl";
+    t.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483001;width:max-content;max-width:min(92vw,440px);background:#0a0a0a;border:2px solid " + (good ? "#34d399" : "#f87171") + ";color:#fff;padding:12px 16px;font:600 14px/1.4 Inter,Arial,sans-serif;text-align:center;";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 7000);
+  }
+
+  // Nel browser di Phantom: se il link porta una bozza, il modulo si riempie da solo.
+  async function restoreDraft() {
+    const m = /^#bx3d=([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})$/.exec(window.location.hash || "");
+    if (!m || window.location.search || (window.location.pathname !== "/" && window.location.pathname !== "/index.html")) return;
+    const id = m[1];
+    let data = null;
+    try {
+      const s = sessionStorage.getItem("bx3d:" + id); // la stessa scheda ricaricata: niente seconda lettura dal server
+      if (s) data = JSON.parse(s);
+    } catch (e) {
+      data = null;
+    }
+    if (!data) {
+      try {
+        const r = await fetch("/api/draft?id=" + id, { cache: "no-store" }).then((x) => x.json());
+        if (r && r.ok && typeof r.iv === "string" && typeof r.ct === "string") {
+          const k = await window.crypto.subtle.importKey("raw", b64uDec(m[2]), "AES-GCM", false, ["decrypt"]);
+          const pt = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv: b64uDec(r.iv) }, k, b64uDec(r.ct));
+          data = JSON.parse(new TextDecoder().decode(pt));
+          try { sessionStorage.setItem("bx3d:" + id, JSON.stringify(data)); } catch (e) {}
+        }
+      } catch (e) {
+        data = null;
+      }
+    }
+    if (!data || data.v !== 1) {
+      phToast((PH_DRAFT[currentLang] || PH_DRAFT.en)[4], false);
+      return;
+    }
+    const str = (x, n) => (typeof x === "string" ? x.slice(0, n) : "");
+    if (typeof data.lang === "string" && T[data.lang] && Array.from(langSel.options).some((o) => o.value === data.lang)) {
+      langSel.value = data.lang;
+      applyLanguage(data.lang);
+    }
+    sellerWallet.value = str(data.w, 200);
+    netAmount.value = str(data.amt, 32);
+    itemDesc.value = str(data.desc, 1000);
+    previewLink.value = str(data.prev, 4000);
+    secretLink.value = str(data.secret, 4000);
+    (data.tok === "USDC" ? btnUsdc : btnEurc).click();
+    document.getElementById("full-preview").checked = data.full === true;
+    const ttlSel = document.getElementById("link-ttl");
+    if (Array.from(ttlSel.options).some((o) => o.value === String(data.ttl))) ttlSel.value = String(data.ttl);
+    try { genBtn.scrollIntoView({ block: "center" }); } catch (e) {}
+    phToast((PH_DRAFT[currentLang] || PH_DRAFT.en)[3], true);
+  }
+
   function showPhantomHelp() {
     const old = document.getElementById("ph-help");
     if (old) old.remove();
     const lang = (typeof currentLang === "string" && PH_HELP[currentLang]) ? currentLang : "en";
     const L = PH_HELP[lang];
-    const pageUrl = window.location.href;
-    const deepLink = "https://phantom.app/ul/browse/" + encodeURIComponent(pageUrl) + "?ref=" + encodeURIComponent(window.location.origin);
+    let pageUrl = window.location.href;
+    const deepFor = (u) => "https://phantom.app/ul/browse/" + encodeURIComponent(u) + "?ref=" + encodeURIComponent(window.location.origin);
+    const deepLink = deepFor(pageUrl);
     const el = (tag, css, text) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (text) n.textContent = text; return n; };
     const wrap = el("div", "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;");
     wrap.id = "ph-help";
@@ -2776,57 +2903,33 @@
     close.id = "ph-help-close";
     close.addEventListener("click", () => wrap.remove());
     box.appendChild(close);
+    // v26: se nel modulo del venditore ci sono dati, si salvano cifrati e il link per Phantom li porta con sé
+    const draft = collectDraft();
+    if (draft) {
+      const DT = PH_DRAFT[lang] || PH_DRAFT.en;
+      const st = el("div", "font-size:13px;color:#a1a1aa;margin:0 0 12px;line-height:1.4;", DT[0]);
+      st.id = "ph-help-draft";
+      box.insertBefore(st, open);
+      open.style.opacity = ".45";
+      open.style.pointerEvents = "none";
+      copy.disabled = true;
+      saveDraft(draft).then((u) => {
+        pageUrl = u;
+        open.href = deepFor(u);
+        input.value = u;
+        st.textContent = DT[1];
+        st.style.color = "#34d399";
+      }).catch(() => {
+        st.textContent = DT[2];
+        st.style.color = "#f87171";
+      }).finally(() => {
+        open.style.opacity = "";
+        open.style.pointerEvents = "";
+        copy.disabled = false;
+      });
+    }
     wrap.appendChild(box);
     document.body.appendChild(wrap);
-  }
-
-  // v25: barra in alto su telefono/tablet fuori da Phantom, prima di compilare (i dati scritti fuori da Phantom non passano all'app)
-  const PH_BANNER = {
-    en: "On a phone or tablet? Open this page in the Phantom app before you start, so you don't lose what you type.",
-    it: "Sei su telefono o tablet? Apri questa pagina nell'app Phantom prima di iniziare, così non perdi i dati inseriti.",
-    es: "¿Estás en un móvil o tablet? Abre esta página en la app Phantom antes de empezar, así no pierdes los datos.",
-    fr: "Sur téléphone ou tablette ? Ouvrez cette page dans l'application Phantom avant de commencer, pour ne pas perdre vos données.",
-    de: "Auf Handy oder Tablet? Öffne diese Seite vor dem Start in der Phantom-App, damit deine Eingaben nicht verloren gehen.",
-    pt: "Está no celular ou tablet? Abra esta página no app Phantom antes de começar, para não perder os dados.",
-    ru: "Вы на телефоне или планшете? Откройте эту страницу в приложении Phantom до начала, чтобы не потерять введённые данные.",
-    zh: "在手机或平板上？请先在 Phantom 应用中打开此页面再开始，以免丢失已填写的内容。",
-    ja: "スマホやタブレットの場合は、入力を始める前にこのページをPhantomアプリで開いてください。入力内容が失われません。",
-    ar: "على هاتف أو جهاز لوحي؟ افتح هذه الصفحة في تطبيق Phantom قبل البدء حتى لا تفقد ما أدخلته."
-  };
-  function showPhantomBanner() {
-    const prov = (window.phantom && window.phantom.solana) ? window.phantom.solana : window.solana;
-    if (prov && prov.isPhantom) return;
-    const ua = navigator.userAgent || "";
-    const isIPadOS = /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
-    if (!(isIPadOS || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua))) return;
-    const old = document.getElementById("ph-banner");
-    if (old) old.remove();
-    const lang = (typeof currentLang === "string" && PH_HELP[currentLang]) ? currentLang : "en";
-    const L = PH_HELP[lang];
-    const el = (tag, css, text) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (text) n.textContent = text; return n; };
-    const bar = el("div", "position:sticky;top:0;z-index:2147482000;background:#ab9ff2;color:#000;padding:10px 12px;font-family:Inter,Arial,sans-serif;font-size:14px;line-height:1.35;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;text-align:center;");
-    bar.id = "ph-banner";
-    if (lang === "ar") bar.dir = "rtl";
-    bar.appendChild(el("span", "flex:1 1 100%;font-weight:600;", PH_BANNER[lang] || PH_BANNER.en));
-    const open = el("a", "background:#000;color:#fff;font-weight:800;padding:10px 14px;text-decoration:none;", "👻 " + L[2]);
-    open.id = "ph-banner-open";
-    open.href = "#";
-    open.addEventListener("click", () => {
-      open.href = "https://phantom.app/ul/browse/" + encodeURIComponent(window.location.href) + "?ref=" + encodeURIComponent(window.location.origin);
-    });
-    bar.appendChild(open);
-    const copy = el("button", "background:#fff;color:#000;font-weight:700;padding:10px 14px;border:0;cursor:pointer;font-size:14px;", "📋 " + L[3]);
-    copy.type = "button";
-    copy.id = "ph-banner-copy";
-    copy.addEventListener("click", async () => {
-      const u = window.location.href;
-      let ok = false;
-      try { await navigator.clipboard.writeText(u); ok = true; } catch (e) {}
-      if (!ok) { try { const t = document.createElement("textarea"); t.value = u; t.style.cssText = "position:fixed;opacity:0;"; document.body.appendChild(t); t.select(); ok = document.execCommand("copy"); t.remove(); } catch (e) {} }
-      copy.textContent = ok ? L[4] : u;
-    });
-    bar.appendChild(copy);
-    document.body.prepend(bar);
   }
 
   async function connectPhantom() {

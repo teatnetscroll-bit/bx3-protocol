@@ -3,6 +3,7 @@
     "api/cleanup.js": { "maxDuration": 30 },
     "api/decrypt.js": { "maxDuration": 60, "memory": 1024 },
     "api/download.js": { "maxDuration": 60 },
+    "api/draft.js": { "maxDuration": 15 },
     "api/link.js": { "maxDuration": 15 },
     "api/rpc.js": { "maxDuration": 15 },
     "api/terms.js": { "maxDuration": 15 },
