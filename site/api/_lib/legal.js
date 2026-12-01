@@ -7,7 +7,7 @@
 // Il testo di riferimento è l'italiano; l'inglese è una traduzione di cortesia. L'impronta copre tutti i testi.
 import crypto from 'node:crypto';
 
-export const TERMS_VERSION = '2026-11-29-1';
+export const TERMS_VERSION = '2026-12-01-1';
 export const LEGAL_LANGS = ['it', 'en'];
 
 // Rete in cui gira il sito (scritta anche nel messaggio firmato).
@@ -33,8 +33,8 @@ Il Venditore tiene indenne BEEXTREE da richieste, danni e spese che derivino da 
 6. Contenuti vietati e blocchi
 È vietato vendere file illeciti, che violano diritti altrui, che contengono virus o codice dannoso o che sfruttano minori. BEEXTREE può bloccare link, file o wallet dopo una segnalazione o un controllo di sicurezza e può comunicare dati alle autorità quando la legge lo richiede.
 
-7. Rete di test
-Il servizio funziona sulla rete di test di Solana (devnet): i token non hanno valore.
+7. Rete
+Il servizio funziona sulla rete principale di Solana (mainnet): i pagamenti usano token reali (EURC o USDC) e sono definitivi.
 
 8. Firma e registro
 Collegando il wallet e firmando il messaggio, il Venditore dichiara di aver letto e di accettare queste condizioni. La firma è gratuita: non sposta fondi e non è un pagamento. BEEXTREE registra l'accettazione per poterla dimostrare: indirizzo del wallet, firma, data e ora, versione e impronta (hash) di questi testi, impronta dei dati del link (vedi l'Informativa privacy).
@@ -92,8 +92,8 @@ The Seller holds BEEXTREE harmless from claims, damages and costs arising from c
 6. Prohibited contents and blocking
 It is forbidden to sell unlawful files, files that infringe the rights of others, files containing viruses or harmful code, or material that exploits minors. BEEXTREE may block links, files or wallets after a report or a security check and may disclose data to the authorities when the law requires it.
 
-7. Test network
-The service runs on the Solana test network (devnet): tokens have no value.
+7. Network
+The service runs on the Solana main network (mainnet): payments use real tokens (EURC or USDC) and are final.
 
 8. Signature and register
 By connecting the wallet and signing the message, the Seller declares to have read and to accept these terms. The signature is free: it does not move funds and is not a payment. BEEXTREE records the acceptance in order to prove it: wallet address, signature, date and time, version and hash of these texts, hash of the link data (see the Privacy notice).

@@ -42,7 +42,7 @@ entrypoint!(process_instruction);
 // ============================================================================
 
 /// false = devnet (USDC di test), true = MAINNET. CAMBIA A true SOLO per la pubblicazione su mainnet.
-const MAINNET: bool = false;
+const MAINNET: bool = true;
 
 const PROTOCOL_FEE_WALLET: &str = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 /// 0.01 EURC / USDC (6 decimali)

@@ -5,8 +5,7 @@
 
 🌐 [bx3.space](https://www.bx3.space) · 🤖 [@BeextreeBot](https://t.me/BeextreeBot) · 📣 [t.me/beextree](https://t.me/beextree)
 
-> 🧪 **Status:** running on the Solana **devnet** (test network: test tokens have no value).
-> Mainnet launch is in preparation.
+> ✅ **Status:** live on Solana **mainnet** (real EURC / USDC payments).
 
 ---
 
@@ -38,12 +37,12 @@ BEEXTREE never holds the funds: the rules live in the contract and nobody can ch
 
 | | |
 |---|---|
-| Network | Solana devnet |
+| Network | Solana mainnet |
 | Program ID | `8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz` |
 | Accepted tokens | EURC, USDC (SPL Token, 6 decimals) |
 | Protocol fee wallet | `GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG` |
 
-The mainnet Program ID will be published here when the contract goes live.
+The same Program ID is also deployed on devnet for testing.
 
 ## Repository
 
