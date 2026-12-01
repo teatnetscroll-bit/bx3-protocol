@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BEEXTREE (B*3) — Decentralized P2P File Escrow Protocol on Solana</title>
   <link rel="canonical" href="https://www.bx3.space/">
-  <meta name="description" content="Generate non-custodial P2P crypto payment links on Solana for e-books, game mods, 3D assets, audio, and digital files. 60-second Armored Glass read-only streaming inspection, instant EURC/USDC settlement, 0.01 flat fee, no KYC.">
+  <meta name="description" content="Sell digital files with a payment link. Buyers pay EURC or USDC into a Solana escrow smart contract and the file unlocks. 0.01 fee, no KYC.">
   <meta name="keywords" content="beextree, bx3, bx3.space, p2p file escrow solana, sell digital files usdc no kyc, crypto payment link generator, sell game mods crypto, p2p 3d assets escrow, sell ebooks pdf epub solana, non custodial escrow eurc usdc, solana smart contract escrow">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="theme-color" content="#000000">
@@ -16,11 +16,17 @@
 
   <!-- OpenGraph / Social Preview (Telegram, Discord, X, WhatsApp) -->
   <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.bx3.space/og-home.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BEEXTREE — P2P file escrow on Solana">
   <meta property="og:url" content="https://www.bx3.space/">
   <meta property="og:site_name" content="BEEXTREE (B*3)">
   <meta property="og:title" content="BEEXTREE — Decentralized P2P Protocol for Digital Files on Solana">
   <meta property="og:description" content="Generate, share, collect. Direct P2P escrow for e-books, game mods, audio, and 3D assets with 60-second Armored Glass read-only streaming verification. 0.01 EURC/USDC flat fee.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.bx3.space/og-home.png">
   <meta name="twitter:url" content="https://www.bx3.space/">
   <meta name="twitter:title" content="BEEXTREE (B*3) — P2P File Escrow Protocol on Solana">
   <meta name="twitter:description" content="Non-custodial P2P payment links for digital files on Solana. 60s read-only Armored Glass inspection + 0.01 EURC/USDC flat fee.">
@@ -500,7 +506,7 @@
   </main>
 
   <footer class="text-center text-[11px] mono text-zinc-600 py-3 border-t border-zinc-900">
-    <span id="footer-ver">BEEXTREE • v23 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
+    <span id="footer-ver">BEEXTREE • v24 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
     <div class="mt-2 flex items-center justify-center gap-4">
       <a href="https://t.me/BeextreeBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a>
       <a href="https://github.com/teatnetscroll-bit/bx3-protocol" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>GitHub</a>
@@ -545,7 +551,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v23";
+  const APP_VERSION = "v24";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
@@ -2713,6 +2719,65 @@
   }
 
   // Connessione Phantom con Deep Link automatico per Smartphone (iOS / Android)
+  // v24: finestra "Apri in Phantom" (solo testo, niente HTML esterno)
+  const PH_HELP = {
+    en: ["Open in Phantom", "To sign, this page has to be opened inside the Phantom app.", "Open in Phantom", "Copy link", "Link copied ✓", "If the Phantom website opens instead: open the Phantom app, tap the browser icon (🌐), paste the link and open it.", "Close"],
+    it: ["Apri in Phantom", "Per firmare, questa pagina va aperta dentro l'app Phantom.", "Apri in Phantom", "Copia link", "Link copiato ✓", "Se invece si apre il sito di Phantom: apri l'app Phantom, tocca l'icona del browser (🌐), incolla il link e aprilo.", "Chiudi"],
+    es: ["Abrir en Phantom", "Para firmar, esta página debe abrirse dentro de la app Phantom.", "Abrir en Phantom", "Copiar enlace", "Enlace copiado ✓", "Si se abre la web de Phantom: abre la app Phantom, toca el icono del navegador (🌐), pega el enlace y ábrelo.", "Cerrar"],
+    fr: ["Ouvrir dans Phantom", "Pour signer, cette page doit être ouverte dans l'application Phantom.", "Ouvrir dans Phantom", "Copier le lien", "Lien copié ✓", "Si le site de Phantom s'ouvre à la place : ouvrez l'application Phantom, touchez l'icône du navigateur (🌐), collez le lien et ouvrez-le.", "Fermer"],
+    de: ["In Phantom öffnen", "Zum Signieren muss diese Seite in der Phantom-App geöffnet werden.", "In Phantom öffnen", "Link kopieren", "Link kopiert ✓", "Falls stattdessen die Phantom-Website öffnet: Öffne die Phantom-App, tippe auf das Browser-Symbol (🌐), füge den Link ein und öffne ihn.", "Schließen"],
+    pt: ["Abrir no Phantom", "Para assinar, esta página precisa ser aberta dentro do app Phantom.", "Abrir no Phantom", "Copiar link", "Link copiado ✓", "Se abrir o site do Phantom: abra o app Phantom, toque no ícone do navegador (🌐), cole o link e abra.", "Fechar"],
+    ru: ["Открыть в Phantom", "Чтобы подписать, откройте эту страницу в приложении Phantom.", "Открыть в Phantom", "Скопировать ссылку", "Ссылка скопирована ✓", "Если открылся сайт Phantom: откройте приложение Phantom, нажмите значок браузера (🌐), вставьте ссылку и откройте её.", "Закрыть"],
+    zh: ["在 Phantom 中打开", "要签名，请在 Phantom 应用内打开此页面。", "在 Phantom 中打开", "复制链接", "链接已复制 ✓", "如果打开的是 Phantom 网站：请打开 Phantom 应用，点击浏览器图标（🌐），粘贴链接并打开。", "关闭"],
+    ja: ["Phantomで開く", "署名するには、このページをPhantomアプリ内で開いてください。", "Phantomで開く", "リンクをコピー", "コピーしました ✓", "Phantomのウェブサイトが開いた場合：Phantomアプリを開き、ブラウザアイコン（🌐）をタップしてリンクを貼り付けて開いてください。", "閉じる"],
+    ar: ["افتح في Phantom", "للتوقيع، يجب فتح هذه الصفحة داخل تطبيق Phantom.", "افتح في Phantom", "نسخ الرابط", "تم نسخ الرابط ✓", "إذا فُتح موقع Phantom بدلاً من ذلك: افتح تطبيق Phantom، واضغط على أيقونة المتصفح (🌐)، والصق الرابط وافتحه.", "إغلاق"]
+  };
+  function showPhantomHelp() {
+    const old = document.getElementById("ph-help");
+    if (old) old.remove();
+    const lang = (typeof currentLang === "string" && PH_HELP[currentLang]) ? currentLang : "en";
+    const L = PH_HELP[lang];
+    const pageUrl = window.location.href;
+    const deepLink = "https://phantom.app/ul/browse/" + encodeURIComponent(pageUrl) + "?ref=" + encodeURIComponent(window.location.origin);
+    const el = (tag, css, text) => { const n = document.createElement(tag); if (css) n.style.cssText = css; if (text) n.textContent = text; return n; };
+    const wrap = el("div", "position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:16px;");
+    wrap.id = "ph-help";
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    if (lang === "ar") wrap.dir = "rtl";
+    const box = el("div", "background:#0a0a0a;border:2px solid #fff;max-width:420px;width:100%;padding:20px;color:#fff;font-family:Inter,Arial,sans-serif;text-align:center;");
+    box.appendChild(el("div", "font-weight:800;font-size:20px;margin-bottom:8px;", L[0]));
+    box.appendChild(el("div", "font-size:14px;color:#d4d4d8;margin-bottom:16px;line-height:1.4;", L[1]));
+    const open = el("a", "display:block;background:#ab9ff2;color:#000;font-weight:800;font-size:17px;padding:14px;text-decoration:none;margin-bottom:10px;", "👻 " + L[2]);
+    open.href = deepLink;
+    open.id = "ph-help-open";
+    box.appendChild(open);
+    const input = el("input", "width:100%;box-sizing:border-box;background:#18181b;color:#a1a1aa;border:1px solid #3f3f46;padding:8px;font-size:12px;margin-bottom:8px;");
+    input.readOnly = true;
+    input.value = pageUrl;
+    input.id = "ph-help-url";
+    box.appendChild(input);
+    const copy = el("button", "display:block;width:100%;background:#fff;color:#000;font-weight:700;font-size:15px;padding:12px;border:0;margin-bottom:12px;cursor:pointer;", "📋 " + L[3]);
+    copy.type = "button";
+    copy.id = "ph-help-copy";
+    copy.addEventListener("click", async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(pageUrl); ok = true; } catch (e) {}
+      if (!ok) { try { input.focus(); input.select(); ok = document.execCommand("copy"); } catch (e) {} }
+      if (ok) copy.textContent = L[4];
+      else { input.focus(); input.select(); }
+    });
+    box.appendChild(copy);
+    box.appendChild(el("div", "font-size:12px;color:#a1a1aa;margin-bottom:14px;line-height:1.4;", L[5]));
+    const close = el("button", "background:transparent;color:#a1a1aa;border:1px solid #3f3f46;padding:8px 16px;font-size:13px;cursor:pointer;", L[6]);
+    close.type = "button";
+    close.id = "ph-help-close";
+    close.addEventListener("click", () => wrap.remove());
+    box.appendChild(close);
+    wrap.appendChild(box);
+    document.body.appendChild(wrap);
+  }
+
   async function connectPhantom() {
     const provider = (window.phantom && window.phantom.solana) ? window.phantom.solana : window.solana;
     if (provider && provider.isPhantom) {
@@ -2720,11 +2785,13 @@
       return provider;
     }
 
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    // v24: su telefono/tablet (anche iPad, che si presenta come Mac) la pagina va aperta DENTRO l'app Phantom.
+    // Il browser interno di WhatsApp/Telegram non passa il link all'app, quindi mostriamo un aiuto con pulsante e "copia link".
+    const ua = navigator.userAgent || "";
+    const isIPadOS = /Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1;
+    const isMobile = isIPadOS || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
     if (isMobile) {
-      const targetUrl = encodeURIComponent(window.location.href);
-      const refOrigin = encodeURIComponent(window.location.origin);
-      window.location.href = `https://phantom.app/ul/browse/${targetUrl}?ref=${refOrigin}`;
+      showPhantomHelp();
       return null;
     }
 
