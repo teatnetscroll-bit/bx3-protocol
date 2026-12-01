@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/telegram.js": { "maxDuration": 15 },
+    "api/post.js": { "maxDuration": 15 },
+    "api/setup.js": { "maxDuration": 15 }
+  },
+  "crons": [
+    { "path": "/api/post", "schedule": "37 8 * * *" }
+  ]
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BEEXTREE - Condizioni e privacy</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: #d4d4d8; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 56px; }
+  h1 { font-size: 15px; letter-spacing: 0.06em; color: #fff; margin: 14px 0 4px; }
+  h2 { font-size: 13px; letter-spacing: 0.06em; color: #fff; margin: 28px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #27272a; }
+  a { color: #67e8f9; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+  .bar button { background: #18181b; color: #d4d4d8; border: 1px solid #3f3f46; padding: 6px 14px; font: inherit; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #fff; color: #000; border-color: #fff; }
+  .meta { color: #71717a; font-size: 11px; word-break: break-all; margin: 10px 0 0; }
+  .err { color: #f87171; }
+  pre { white-space: pre-wrap; word-wrap: break-word; font: inherit; background: #09090b; border: 1px solid #27272a; padding: 14px; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <a id="back" href="/">← BEEXTREE</a>
+  <h1 id="h-title">Condizioni e privacy</h1>
+  <div class="bar">
+    <button id="b-it" type="button" aria-pressed="true">Italiano</button>
+    <button id="b-en" type="button" aria-pressed="false">English</button>
+  </div>
+  <h2 id="terms">Condizioni d'uso per chi crea un link</h2>
+  <pre id="t-terms">…</pre>
+  <h2 id="privacy">Informativa privacy</h2>
+  <pre id="t-privacy">…</pre>
+  <p class="meta" id="meta"></p>
+  <noscript><p class="err">JavaScript is required to show the texts. / Serve JavaScript per mostrare i testi.</p></noscript>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var UI = {
+    it: {
+      title: "Condizioni e privacy",
+      terms: "Condizioni d'uso per chi crea un link",
+      privacy: "Informativa privacy",
+      back: "← Torna a BEEXTREE",
+      version: "Versione dei testi: ",
+      hash: "Impronta SHA-256: ",
+      error: "Non è stato possibile caricare i testi. Riprova tra poco."
+    },
+    en: {
+      title: "Terms and privacy",
+      terms: "Terms of use for whoever creates a link",
+      privacy: "Privacy notice",
+      back: "← Back to BEEXTREE",
+      version: "Version of the texts: ",
+      hash: "SHA-256 fingerprint: ",
+      error: "The texts could not be loaded. Please try again in a moment."
+    }
+  };
+  var lang = String(navigator.language || "en").slice(0, 2).toLowerCase() === "it" ? "it" : "en";
+  var asked = new URLSearchParams(location.search).get("lang");
+  if (asked === "it" || asked === "en") lang = asked;
+  var token = 0;
+
+  function paint(l, j) {
+    var u = UI[l];
+    document.documentElement.lang = l;
+    $("h-title").textContent = u.title;
+    $("terms").textContent = u.terms;
+    $("privacy").textContent = u.privacy;
+    $("back").textContent = u.back;
+    $("b-it").setAttribute("aria-pressed", l === "it" ? "true" : "false");
+    $("b-en").setAttribute("aria-pressed", l === "en" ? "true" : "false");
+    if (j) {
+      $("t-terms").textContent = j.terms;
+      $("t-privacy").textContent = j.privacy;
+      $("meta").textContent = u.version + j.version + " | " + u.hash + j.hash + " | " + j.net;
+    }
+  }
+
+  function show(l) {
+    lang = l;
+    var mine = ++token;
+    paint(l, null);
+    $("t-terms").textContent = "…";
+    $("t-privacy").textContent = "…";
+    $("meta").textContent = "";
+    fetch("/api/terms?lang=" + l, { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (mine !== token) return;
+        if (!j || !j.ok || typeof j.terms !== "string") throw new Error("bad");
+        paint(l, j);
+        var h = location.hash ? location.hash.slice(1) : "";
+        var el = h ? document.getElementById(h) : null;
+        if (el && el.scrollIntoView) el.scrollIntoView();
+      })
+      .catch(function () {
+        if (mine !== token) return;
+        $("t-terms").textContent = UI[l].error;
+        $("t-privacy").textContent = UI[l].error;
+      });
+  }
+
+  $("b-it").addEventListener("click", function () { show("it"); });
+  $("b-en").addEventListener("click", function () { show("en"); });
+  show(lang);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "bx3-progetto",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "dependencies": {
+    "@aws-sdk/dsql-signer": "3.1179.0",
+    "@napi-rs/canvas": "^0.1.65",
+    "@vercel/oidc-aws-credentials-provider": "3.3.22",
+    "ffmpeg-static": "^5.2.0",
+    "pdfjs-dist": "6.2.108",
+    "pg": "8.23.1"
+  }
+}
