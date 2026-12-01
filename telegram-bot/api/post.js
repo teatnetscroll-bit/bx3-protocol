@@ -2,6 +2,7 @@
 // Sceglie il post del giorno a rotazione e lo pubblica nel canale TELEGRAM_CHANNEL (per esempio @beextree).
 // Per una prova a mano: /api/post?key=<CRON_SECRET>&i=3  (pubblica il post numero 3).
 import { POSTS, SITE, postFooter } from '../lib/texts.js';
+import { X_URL } from '../lib/social.js';
 import { tg, same } from '../lib/tg.js';
 
 export const postText = (i) => {
@@ -28,7 +29,7 @@ export default async function handler(req, res) {
     text: postText(i),
     parse_mode: 'HTML',
     disable_web_page_preview: true,
-    reply_markup: { inline_keyboard: [[{ text: '🚀 bx3.space', url: SITE }]] }
+    reply_markup: { inline_keyboard: [[{ text: '🚀 bx3.space', url: SITE }, { text: '📣 X @beextree', url: X_URL }]] }
   });
   console.log('[post] post', i % POSTS.length, r.ok ? 'pubblicato' : 'NON pubblicato');
   return res.status(r.ok ? 200 : 502).json({ ok: !!r.ok, post: i % POSTS.length });

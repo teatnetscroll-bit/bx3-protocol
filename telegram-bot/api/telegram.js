@@ -1,6 +1,7 @@
 // Webhook del bot: Telegram chiama questo indirizzo ogni volta che qualcuno scrive al bot o preme un pulsante.
 // Risponde sempre 200 (altrimenti Telegram ripete l'invio) e accetta solo chiamate con il segreto giusto.
 import { T, SITE } from '../lib/texts.js';
+import { X_URL, X_BTN } from '../lib/social.js';
 import { tg, same, webhookSecret } from '../lib/tg.js';
 
 const SECTIONS = ['welcome', 'how', 'who', 'guide', 'faq'];
@@ -13,7 +14,7 @@ function keyboard(lang, current) {
   const row = (ids) => ids.filter((id) => id !== current).map((id) => ({ text: b[id], callback_data: lang + ':' + id }));
   const rows = [row(['how', 'who']), row(['guide', 'faq'])].filter((r) => r.length);
   if (current !== 'welcome') rows.push([{ text: b.menu, callback_data: lang + ':welcome' }]);
-  rows.push([{ text: b.site, url: SITE }]);
+  rows.push([{ text: b.site, url: SITE }, { text: X_BTN[lang], url: X_URL }]);
   rows.push([{ text: b.lang, callback_data: other + ':' + (current || 'welcome') }]);
   return { inline_keyboard: rows };
 }
