@@ -32,8 +32,14 @@ function secrets(currentName, prevName) {
   return list;
 }
 
+// v28: le versioni di prova (rete di prova "devnet": anteprime su Vercel, prove) ricavano chiavi DIVERSE da quelle
+// del sito vero, anche se su Vercel i segreti sono gli stessi. Così una versione di prova, dove i soldi sono finti,
+// non può aprire i link veri né i loro gettoni. Sul sito vero (NETWORK=mainnet) le chiavi sono identiche a prima:
+// i link già creati si aprono come sempre.
+const netTag = () => (process.env.NETWORK === 'mainnet' ? '' : 'devnet:');
+
 export const vaultKeys = () =>
-  secrets('VAULT_SECRET', 'VAULT_SECRET_PREV').map((s) => crypto.createHash('sha256').update('bx3-vault:' + s).digest());
+  secrets('VAULT_SECRET', 'VAULT_SECRET_PREV').map((s) => crypto.createHash('sha256').update('bx3-vault:' + netTag() + s).digest());
 
 export const streamKeys = () =>
-  secrets('STREAM_SECRET', 'STREAM_SECRET_PREV').map((s) => crypto.createHash('sha256').update(s).digest());
+  secrets('STREAM_SECRET', 'STREAM_SECRET_PREV').map((s) => crypto.createHash('sha256').update(netTag() + s).digest());
