@@ -18,16 +18,16 @@ export const T = {
       '🐝 <b>Benvenuto in BEEXTREE</b>\n\n' +
       'Vendi i tuoi file digitali con un <b>link</b> e fatti pagare in modo <b>sicuro</b>, senza piattaforme che trattengono il 30%.\n\n' +
       '• Il compratore paga → il file si sblocca <b>solo dopo il pagamento</b>\n' +
-      '• Commissione fissa: <b>0,01</b> a scambio\n' +
+      '• Commissione fissa di <b>0,01</b>, la paga chi compra\n' +
       '• Niente account, niente registrazione: basta un wallet\n\n' +
       'Scegli cosa vuoi sapere 👇' + testNote.it(),
     how: () =>
       '⚙️ <b>Come funziona</b>\n\n' +
-      '1️⃣ Il venditore crea un link: file su Google Drive, prezzo in <b>EURC o USDC</b>, anteprima.\n' +
-      '2️⃣ Condivide il link dove vuole: chat, social, sito.\n' +
-      '3️⃣ Il compratore apre il link e paga con <b>Phantom</b>. I soldi vanno in una <b>cassaforte automatica</b> (uno smart contract su Solana), non a noi.\n' +
-      '4️⃣ Il file si sblocca subito e il compratore lo scarica.\n' +
-      '5️⃣ Il compratore ha <b>90 secondi</b> per annullare. Poi il pagamento va al venditore quando il compratore conferma, o comunque dopo <b>15 minuti</b>.\n\n' +
+      '1️⃣ Chi vende incolla il link del file su Google Drive, sceglie <b>EURC o USDC</b>, il prezzo e quanto dura il link, accetta le condizioni e firma con <b>Phantom</b>. Il link è pronto.\n' +
+      '2️⃣ Lo condivide dove vuole: chat, social, sito.\n' +
+      '3️⃣ Chi compra apre il link e con Phantom blocca il pagamento (prezzo + 0,01 di commissione) in una <b>cassaforte automatica</b>: uno smart contract su Solana, non noi.\n' +
+      '4️⃣ Per <b>60 secondi</b> guarda il file senza poterlo scaricare: pagine del PDF, estratto audio, elenco dei file di uno ZIP. Se non va, chiede il rimborso e riavrà il prezzo (la commissione di 0,01 resta).\n' +
+      '5️⃣ Se va bene, conferma: chi vende incassa il prezzo pieno e chi compra scarica il file. Senza conferma, dopo <b>15 minuti</b> chi vende può incassare lo stesso dal sito.\n\n' +
       '🔐 BEEXTREE non tocca mai i soldi: le regole sono scritte nel contratto e nessuno le può cambiare a metà scambio.' + testNote.it(),
     who: () =>
       '🎯 <b>Per chi è</b>\n\n' +
@@ -37,17 +37,17 @@ export const T = {
     guide: () =>
       '🧭 <b>Guida in 5 passi</b>\n\n' +
       '1. Installa <b>Phantom</b> (app o estensione) e crea un wallet.\n' +
-      '2. Carica il file su <b>Google Drive</b> e copia il link di condivisione.\n' +
-      '3. Vai su <a href="' + SITE + '">bx3.space</a>, inserisci link del file, prezzo e descrizione.\n' +
-      '4. Premi <b>Genera link</b>, leggi e accetta le condizioni, firma con Phantom (gratis, non sposta soldi).\n' +
-      '5. Condividi il link: quando qualcuno paga, i soldi arrivano sul tuo wallet.\n\n' +
-      'Per comprare: apri il link, collega Phantom, paga, scarica. Fine. ✅' + testNote.it(),
+      '2. Carica il file su <b>Google Drive</b> (max 50 MB), condividilo con «Chiunque abbia il link» e copia il link.\n' +
+      '3. Vai su <a href="' + SITE + '">bx3.space</a>, incolla il link e scegli token, prezzo e durata del link.\n' +
+      '4. Spunta le condizioni e premi <b>Accetta e firma con Phantom</b> (gratis, non sposta soldi).\n' +
+      '5. Condividi il link: quando chi compra conferma, il prezzo pieno arriva sul tuo wallet.\n\n' +
+      'Per comprare: apri il link, blocca il pagamento con Phantom, guarda il file per 60 secondi, conferma e scarica. ✅' + testNote.it(),
     faq: () =>
       '❓ <b>Domande frequenti</b>\n\n' +
-      '<b>Quanto costa?</b>\nSolo 0,01 a scambio (più una minima commissione della rete Solana).\n\n' +
+      '<b>Quanto costa?</b>\nChi vende incassa il prezzo pieno: la commissione di BEEXTREE, 0,01 a scambio, la paga chi compra (più una minima commissione della rete Solana).\n\n' +
       '<b>BEEXTREE può tenersi i miei soldi?</b>\nNo. I soldi passano dal contratto su Solana al venditore: BEEXTREE non li custodisce e non li può spostare.\n\n' +
-      '<b>E se il file non è quello promesso?</b>\nIl compratore ha 90 secondi per annullare e riavere l\'importo (meno la commissione). Per questo c\'è l\'anteprima.\n\n' +
-      '<b>Il compratore può avere il file senza pagare?</b>\nNo: il link del file è cifrato e si apre solo dopo il pagamento.\n\n' +
+      '<b>E se il file non è quello promesso?</b>\nChi compra ha 60 secondi per guardarlo prima di confermare. Se non va, chiede il rimborso e riavrà il prezzo (la commissione di 0,01 resta).\n\n' +
+      '<b>Chi compra può avere il file senza pagare?</b>\nNo: nei 60 secondi il file si vede soltanto, non si scarica. Il download si sblocca solo dopo la conferma del pagamento.\n\n' +
       '<b>Serve registrarsi?</b>\nNo, basta un wallet Phantom.\n\n' +
       '<b>Chi è responsabile di ciò che si vende?</b>\nChi crea il link. BEEXTREE è un software che rende lo scambio sicuro.',
     lang: '🌍 Language: English',
@@ -60,16 +60,16 @@ export const T = {
       '🐝 <b>Welcome to BEEXTREE</b>\n\n' +
       'Sell your digital files with a <b>link</b> and get paid <b>safely</b> — no platform taking 30%.\n\n' +
       '• The buyer pays → the file unlocks <b>only after payment</b>\n' +
-      '• Flat fee: <b>0.01</b> per trade\n' +
+      '• Flat <b>0.01</b> fee, paid by the buyer\n' +
       '• No account, no sign-up: just a wallet\n\n' +
       'Pick what you want to know 👇' + testNote.en(),
     how: () =>
       '⚙️ <b>How it works</b>\n\n' +
-      '1️⃣ The seller creates a link: file on Google Drive, price in <b>EURC or USDC</b>, preview.\n' +
-      '2️⃣ They share the link anywhere: chats, socials, website.\n' +
-      '3️⃣ The buyer opens the link and pays with <b>Phantom</b>. The money goes into an <b>automatic safe</b> (a smart contract on Solana), not to us.\n' +
-      '4️⃣ The file unlocks right away and the buyer downloads it.\n' +
-      '5️⃣ The buyer has <b>90 seconds</b> to cancel. After that the payment goes to the seller when the buyer confirms, or anyway after <b>15 minutes</b>.\n\n' +
+      '1️⃣ The seller pastes the Google Drive link of the file, picks <b>EURC or USDC</b>, the price and how long the link lasts, accepts the terms and signs with <b>Phantom</b>. The link is ready.\n' +
+      '2️⃣ They share it anywhere: chats, socials, website.\n' +
+      '3️⃣ The buyer opens the link and, with Phantom, locks the payment (price + 0.01 fee) in an <b>automatic safe</b>: a smart contract on Solana, not us.\n' +
+      '4️⃣ For <b>60 seconds</b> they view the file without being able to download it: PDF pages, an audio excerpt, the file list of a ZIP. If it\'s not right, they ask for a refund and get the price back (the 0.01 fee is kept).\n' +
+      '5️⃣ If it\'s fine, they confirm: the seller gets the full price and the buyer downloads the file. Without a confirmation, after <b>15 minutes</b> the seller can still collect the payment from the site.\n\n' +
       '🔐 BEEXTREE never touches the money: the rules are written in the contract and nobody can change them mid-trade.' + testNote.en(),
     who: () =>
       '🎯 <b>Who it\'s for</b>\n\n' +
@@ -79,17 +79,17 @@ export const T = {
     guide: () =>
       '🧭 <b>5-step guide</b>\n\n' +
       '1. Install <b>Phantom</b> (app or extension) and create a wallet.\n' +
-      '2. Upload your file to <b>Google Drive</b> and copy the share link.\n' +
-      '3. Go to <a href="' + SITE + '">bx3.space</a>, enter the file link, price and description.\n' +
-      '4. Tap <b>Generate link</b>, read and accept the terms, sign with Phantom (free, moves no money).\n' +
-      '5. Share the link: when someone pays, the money lands in your wallet.\n\n' +
-      'To buy: open the link, connect Phantom, pay, download. Done. ✅' + testNote.en(),
+      '2. Upload your file to <b>Google Drive</b> (max 50 MB), share it with «Anyone with the link» and copy the link.\n' +
+      '3. Go to <a href="' + SITE + '">bx3.space</a>, paste the link and pick token, price and link duration.\n' +
+      '4. Tick the terms and tap <b>Accept and sign with Phantom</b> (free, moves no money).\n' +
+      '5. Share the link: when the buyer confirms, the full price lands in your wallet.\n\n' +
+      'To buy: open the link, lock the payment with Phantom, view the file for 60 seconds, confirm and download. ✅' + testNote.en(),
     faq: () =>
       '❓ <b>FAQ</b>\n\n' +
-      '<b>How much does it cost?</b>\nJust 0.01 per trade (plus a tiny Solana network fee).\n\n' +
+      '<b>How much does it cost?</b>\nSellers get the full price: BEEXTREE\'s 0.01 fee per trade is paid by the buyer (plus a tiny Solana network fee).\n\n' +
       '<b>Can BEEXTREE keep my money?</b>\nNo. Money goes from the Solana contract to the seller: BEEXTREE doesn\'t hold it and can\'t move it.\n\n' +
-      '<b>What if the file isn\'t what was promised?</b>\nThe buyer has 90 seconds to cancel and get the amount back (minus the fee). That\'s what the preview is for.\n\n' +
-      '<b>Can the buyer get the file without paying?</b>\nNo: the file link is encrypted and opens only after payment.\n\n' +
+      '<b>What if the file isn\'t what was promised?</b>\nThe buyer has 60 seconds to view it before confirming. If it\'s not right, they ask for a refund and get the price back (the 0.01 fee is kept).\n\n' +
+      '<b>Can the buyer get the file without paying?</b>\nNo: during the 60 seconds the file can only be viewed, not downloaded. The download unlocks only after the payment is confirmed.\n\n' +
       '<b>Do I need to sign up?</b>\nNo, a Phantom wallet is enough.\n\n' +
       '<b>Who is responsible for what is sold?</b>\nWhoever creates the link. BEEXTREE is software that makes the trade safe.',
     lang: '🌍 Lingua: italiano',
@@ -107,8 +107,8 @@ export const POSTS = [
    '💸 <b>Fee: 0.01. That\'s it.</b>\nSellers get the full price: the buyer pays a flat 0.01 fee on top. Whether the file costs 2 or 20, it stays 0.01.'],
   ['🎵 <b>Producer?</b>\nVendi beat e campioni direttamente nei tuoi gruppi: un link, un pagamento, il file consegnato. Senza intermediari.',
    '🎵 <b>Producer?</b>\nSell beats and samples straight in your groups: one link, one payment, file delivered. No middlemen.'],
-  ['🔐 <b>Nessuno tocca i tuoi soldi</b>\nNemmeno noi. Il pagamento passa da uno smart contract su Solana con regole fisse: 90 secondi per annullare, poi il venditore incassa.',
-   '🔐 <b>Nobody touches your money</b>\nNot even us. Payment goes through a Solana smart contract with fixed rules: 90 seconds to cancel, then the seller gets paid.'],
+  ['🔐 <b>Nessuno tocca i tuoi soldi</b>\nNemmeno noi. Il pagamento passa da uno smart contract su Solana con regole fisse: chi compra ha 60 secondi per controllare il file e chiedere il rimborso, poi il venditore incassa.',
+   '🔐 <b>Nobody touches your money</b>\nNot even us. Payment goes through a Solana smart contract with fixed rules: the buyer has 60 seconds to check the file and ask for a refund, then the seller gets paid.'],
   ['🎮 <b>Mod e asset per videogiochi</b>\nHai creato una mod? Mettila su Drive, crea il link BEEXTREE e condividilo su Discord. Chi paga scarica subito.',
    '🎮 <b>Game mods and assets</b>\nMade a mod? Put it on Drive, create a BEEXTREE link and share it on Discord. Whoever pays downloads right away.'],
   ['⏱️ <b>Un link in meno di un minuto</b>\nFile, prezzo, descrizione, firma con Phantom. Fatto: il tuo negozio è un link.',
@@ -117,8 +117,8 @@ export const POSTS = [
    '📚 <b>Ebooks and PDF guides</b>\nSell your guides without platforms taking a cut: the buyer pays, the PDF unlocks.'],
   ['🙅 <b>Niente account</b>\nNé per chi vende né per chi compra. Basta un wallet Phantom.',
    '🙅 <b>No accounts</b>\nNot for sellers, not for buyers. A Phantom wallet is all you need.'],
-  ['👀 <b>Anteprima prima di pagare</b>\nOgni link può avere un\'anteprima: il compratore vede cosa compra, il file vero resta chiuso fino al pagamento.',
-   '👀 <b>Preview before paying</b>\nEvery link can have a preview: the buyer sees what they\'re buying, the real file stays locked until payment.'],
+  ['👀 <b>Anteprima prima di pagare</b>\nChi compra guarda il file per 60 secondi prima di confermare (pagine del PDF, estratto audio, elenco dei file): il download resta chiuso fino al pagamento.',
+   '👀 <b>Preview before paying</b>\nThe buyer views the file for 60 seconds before confirming (PDF pages, audio excerpt, file list): the download stays locked until payment.'],
   ['🌍 <b>Vendi a chiunque, ovunque</b>\nPagamenti in EURC o USDC su Solana: niente bonifici esteri, niente attese di giorni.',
    '🌍 <b>Sell to anyone, anywhere</b>\nPayments in EURC or USDC on Solana: no international transfers, no waiting days.'],
   ['🎨 <b>Grafici e fotografi</b>\nPreset, template, foto ad alta risoluzione: condividi il link dove sono i tuoi clienti e lascia che il file si consegni da solo.',
