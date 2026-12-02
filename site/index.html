@@ -140,8 +140,7 @@
       setTimeout(finish, MAX);
     })();
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js" defer></script>
+  <script src="/vendor/solana-web3-1.95.3.min.js" defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     body { background:#000; color:#fff; font-family:'Inter',sans-serif; }
@@ -166,6 +165,7 @@
     @keyframes bx3-run { from { transform:translateX(-100%); } to { transform:translateX(230%); } }
     @media (prefers-reduced-motion: reduce) { .bx3-logo, .bx3-bar::after { animation:none; } .bx3-logo i { animation:none; opacity:1; transform:none; } }
   </style>
+  <link rel="stylesheet" href="/assets/tw-v32.css">
 </head>
 <body class="selection:bg-emerald-400 selection:text-black">
 <div id="bx3-splash" role="status" aria-label="BEEXTREE">
@@ -524,7 +524,7 @@
   </main>
 
   <footer class="text-center text-[11px] mono text-zinc-600 py-3 border-t border-zinc-900">
-    <span id="footer-ver">BEEXTREE • v31 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
+    <span id="footer-ver">BEEXTREE • v32 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
     <div class="mt-2 flex items-center justify-center gap-4">
       <a href="https://t.me/BeextreeBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a>
       <a href="https://x.com/beextree" target="_blank" rel="noopener noreferrer" aria-label="BEEXTREE on X" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>X</a>
@@ -570,7 +570,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v31";
+  const APP_VERSION = "v32";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
