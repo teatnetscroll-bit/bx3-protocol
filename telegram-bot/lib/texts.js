@@ -103,8 +103,8 @@ export const T = {
 export const POSTS = [
   ['🤝 <b>«Prima paghi tu» / «No, prima mandi tu»</b>\nCon BEEXTREE la discussione finisce: il compratore paga in una cassaforte automatica e il file si sblocca solo dopo il pagamento.',
    '🤝 <b>«You pay first» / «No, you send first»</b>\nWith BEEXTREE that argument is over: the buyer pays into an automatic safe and the file unlocks only after payment.'],
-  ['💸 <b>Commissione: 0,01. Punto.</b>\nVendi un file a 5 o a 500: la commissione di BEEXTREE resta 0,01. Il resto è tuo.',
-   '💸 <b>Fee: 0.01. That\'s it.</b>\nSell a file for 5 or 500: BEEXTREE\'s fee stays 0.01. The rest is yours.'],
+  ['💸 <b>Commissione: 0,01. Punto.</b>\nChi vende incassa il prezzo pieno: la commissione fissa di 0,01 la paga chi compra. Che il file costi 2 o 20, resta 0,01.',
+   '💸 <b>Fee: 0.01. That\'s it.</b>\nSellers get the full price: the buyer pays a flat 0.01 fee on top. Whether the file costs 2 or 20, it stays 0.01.'],
   ['🎵 <b>Producer?</b>\nVendi beat e campioni direttamente nei tuoi gruppi: un link, un pagamento, il file consegnato. Senza intermediari.',
    '🎵 <b>Producer?</b>\nSell beats and samples straight in your groups: one link, one payment, file delivered. No middlemen.'],
   ['🔐 <b>Nessuno tocca i tuoi soldi</b>\nNemmeno noi. Il pagamento passa da uno smart contract su Solana con regole fisse: 90 secondi per annullare, poi il venditore incassa.',
