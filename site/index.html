@@ -141,7 +141,7 @@
     })();
   </script>
   <script src="/vendor/solana-web3-1.95.3.min.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/fonts-v33.css">
   <style>
     body { background:#000; color:#fff; font-family:'Inter',sans-serif; }
     .logo-font { font-family:'Archivo Black',sans-serif; letter-spacing:0.06em; }
@@ -3263,7 +3263,20 @@
         // ("già in uso"). Si completa la rent, poi si alloca l'account e lo si assegna al nostro programma.
         const missing = Math.max(0, rentState - acc.lamports);
         if (missing > 0) {
-          tx.add(solanaWeb3.SystemProgram.transfer({ fromPubkey: payerPubkey, toPubkey: escrowStateKey, lamports: missing }));
+          // Trasferimento dei SOL mancanti scritto a mano (istruzione 2 del System Program, come fa SystemProgram.transfer):
+          // nel browser SystemProgram.transfer di web3.js cerca "Buffer", che qui non esiste, e si fermava con un errore.
+          const transferData = new Uint8Array(12);
+          const transferView = new DataView(transferData.buffer);
+          transferView.setUint32(0, 2, true);
+          transferView.setBigUint64(4, BigInt(missing), true);
+          tx.add(new solanaWeb3.TransactionInstruction({
+            programId: solanaWeb3.SystemProgram.programId,
+            keys: [
+              { pubkey: payerPubkey, isSigner: true, isWritable: true },
+              { pubkey: escrowStateKey, isSigner: false, isWritable: true }
+            ],
+            data: transferData
+          }));
         }
         tx.add(solanaWeb3.SystemProgram.allocate({
           accountPubkey: escrowStateKey, basePubkey: payerPubkey, seed: currentDealSeed, space: 113, programId: programPubkey

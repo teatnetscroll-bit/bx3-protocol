@@ -54,8 +54,9 @@ The same Program ID is also deployed on devnet for testing.
 
 No secrets are stored in this repository: keys and passwords live only in the hosting provider's protected settings.
 
-The pages load no third-party scripts: the Tailwind CSS file ([`site/assets/tw-v32.css`](site/assets/tw-v32.css)) and `@solana/web3.js` 1.95.3
-(taken from npm when the site is built, checked against fixed hashes) are served from bx3.space itself.
+The pages load no third-party scripts or fonts: the Tailwind CSS file ([`site/assets/tw-v32.css`](site/assets/tw-v32.css)), the fonts
+([`site/assets/fonts/`](site/assets/fonts), SIL Open Font License) and `@solana/web3.js` 1.95.3 (taken from npm when the site is built,
+checked against fixed hashes) are served from bx3.space itself.
 
 ## Security
 
