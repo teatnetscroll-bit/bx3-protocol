@@ -130,7 +130,16 @@
     /* Splash del logo: chi apre un link (?bx3=...) vede subito il logo animato e mai la pagina del venditore. */
     (function () {
       var root = document.documentElement, t0 = Date.now(), MIN = 900, MAX = 12000, done = false;
-      try { if (location.search.length > 1 || location.pathname.indexOf("/p/") === 0) root.classList.add("bx3-boot"); } catch (e) {}
+      // v35: i parametri che aggiungono social e campagne (utm_*, fbclid, gclid...) non contano: con solo quelli si apre la pagina normale
+      window.bx3Track = /^(utm_[a-z0-9_]+|fbclid|gclid|gbraid|wbraid|dclid|gad_source|gad_campaignid|srsltid|_gl|msclkid|igshid|igsh|ttclid|twclid|li_fat_id|mc_cid|mc_eid|_hsenc|_hsmi|mkt_tok|yclid|rdt_cid|epik|sc_cid|ref|ref_src)$/i;
+      try {
+        var extra = location.search.slice(1).split("&").filter(function (kv) {
+          var k = kv.split("=")[0];
+          try { k = decodeURIComponent(k.replace(/\+/g, " ")); } catch (e) {}
+          return k !== "" && !window.bx3Track.test(k);
+        });
+        if (extra.length || location.pathname.indexOf("/p/") === 0) root.classList.add("bx3-boot");
+      } catch (e) {}
       function finish() {
         if (done) return;
         done = true;
@@ -527,7 +536,7 @@
   </main>
 
   <footer class="text-center text-[11px] mono text-zinc-600 py-3 border-t border-zinc-900">
-    <span id="footer-ver">BEEXTREE • v34 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
+    <span id="footer-ver">BEEXTREE • v35 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
     <div class="mt-2 flex items-center justify-center gap-4">
       <a href="https://t.me/BeextreeBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a>
       <a href="https://x.com/beextree" target="_blank" rel="noopener noreferrer" aria-label="BEEXTREE on X" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>X</a>
@@ -573,7 +582,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v34";
+  const APP_VERSION = "v35";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
@@ -2399,12 +2408,16 @@
   async function checkUrlParamsCore() {
     const rawSearch = window.location.search;
     const pathCode = shortCodeFromPath();
-    if (pathCode === null && (!rawSearch || rawSearch === "?")) return;
+    // v35: i parametri aggiunti da social e campagne (utm_*, fbclid, gclid...) si ignorano; contano solo gli altri
+    const TRACK = window.bx3Track || /^utm_[a-z0-9_]+$/i;
+    const params = new URLSearchParams(rawSearch);
+    const extra = Array.from(params.keys()).filter((k) => k !== "bx3" && !TRACK.test(k));
+    if (pathCode === null && !params.has("bx3") && !extra.length) return;
 
     let bx3Cipher = "";
     if (pathCode !== null) {
-      // Link corto /p/CODICE: nessun parametro in piu' ammesso; il pacchetto cifrato si ritrova dal codice.
-      if (rawSearch || !/^[1-9A-HJ-NP-Za-km-z]{12}$/.test(pathCode)) {
+      // Link corto /p/CODICE: nessun altro parametro ammesso (tranne quelli dei social); il pacchetto cifrato si ritrova dal codice.
+      if (params.has("bx3") || extra.length || !/^[1-9A-HJ-NP-Za-km-z]{12}$/.test(pathCode)) {
         showTamperAlertScreen();
         return;
       }
@@ -2415,9 +2428,8 @@
       }
       bx3Cipher = found.bx3;
     } else {
-      const params = new URLSearchParams(rawSearch);
       bx3Cipher = params.get("bx3");
-      if (!bx3Cipher || Array.from(params.keys()).some(k => k !== "bx3")) {
+      if (!bx3Cipher || extra.length) {
         showTamperAlertScreen();
         return;
       }
