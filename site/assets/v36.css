@@ -1,0 +1,21 @@
+/* BEEXTREE v36: spiegazioni a 13 px, icone dei 4 passi, link alle pagine per uso. Si carica dopo v34.css. */
+
+/* spiegazioni sotto i campi, punti delle condizioni, risposte: almeno 13 px su telefono */
+.text-\[10px\] { font-size: 12.5px !important; }
+.text-\[11px\] { font-size: 13px !important; }
+
+/* "Come funziona": icona + titolo, testo in carattere normale (non da terminale) */
+.v36-step-row { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.v36-step-row svg { width: 18px; height: 18px; flex: 0 0 auto; color: #fff; }
+.v36-step-row > div { margin-bottom: 0 !important; }
+.v34-step, .v34-more > p { font-family: 'Inter', sans-serif; }
+
+/* "Per chi è": link alla pagina dedicata */
+.v36-learn {
+  display: inline-flex; align-items: center; min-height: 40px; margin-top: 4px;
+  color: #fff; text-decoration: underline; text-underline-offset: 3px;
+  font: 600 12.5px/1.3 'JetBrains Mono', ui-monospace, monospace;
+}
+.v36-learn::after { content: " \2192"; text-decoration: none; padding-inline-start: 4px; }
+[dir="rtl"] .v36-learn::after { content: " \2190"; }
+.v36-learn:hover { color: #d4d4d8; }

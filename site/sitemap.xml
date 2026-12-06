@@ -1,7 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.bx3.space/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bx3.space/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.bx3.space/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bx3.space/"/>
+  </url>
+  <url>
+    <loc>https://www.bx3.space/it/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.bx3.space/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.bx3.space/it/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bx3.space/"/>
+  </url>
+  <url>
+    <loc>https://www.bx3.space/producer/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bx3.space/freelance/</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://www.bx3.space/pdf/</loc>
+    <lastmod>2026-12-06</lastmod>
   </url>
 </urlset>

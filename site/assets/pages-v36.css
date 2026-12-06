@@ -1,0 +1,34 @@
+/* BEEXTREE v36: pagine per uso (/producer/, /freelance/, /pdf/), in bianco e nero come il sito. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #000; color: #d4d4d8; font: 400 16px/1.65 'Inter', system-ui, sans-serif; }
+a { color: #fff; }
+.top { max-width: 720px; margin: 0 auto; padding: 18px 16px 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #18181b; }
+.logo { display: inline-block; border: 2px solid #fff; padding: 4px 14px; color: #fff; text-decoration: none; font: 400 20px/1.2 'Archivo Black', sans-serif; letter-spacing: .06em; }
+.top-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid #3f3f46; color: #e4e4e7; text-decoration: none; font: 600 12px/1.2 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .04em; text-transform: uppercase; }
+.top-cta:hover { border-color: #fff; color: #fff; }
+.page { max-width: 720px; margin: 0 auto; padding: 28px 16px 40px; }
+.kicker { margin: 0 0 10px; color: #a1a1aa; font: 600 12px/1.4 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+h1 { margin: 0 0 14px; color: #fff; font: 700 30px/1.15 'Inter', sans-serif; letter-spacing: -.02em; }
+@media (min-width: 640px) { h1 { font-size: 40px; } }
+.lead { margin: 0 0 22px; color: #e4e4e7; font-size: 18px; line-height: 1.6; }
+h2 { margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #27272a; color: #fff; font: 700 13px/1.4 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+p { margin: 0 0 14px; }
+strong { color: #fff; font-weight: 600; }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: #fff; color: #000; text-decoration: none; font: 700 13px/1.2 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.cta:hover { background: #e4e4e7; }
+.note { color: #a1a1aa; font-size: 14px; }
+.cards { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cards li { border: 1px solid #27272a; background: #090909; padding: 14px 16px; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { position: relative; margin: 0 0 14px; padding-inline-start: 44px; counter-increment: s; }
+.steps li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border: 1px solid #fff; color: #fff; font: 700 13px/1 'JetBrains Mono', ui-monospace, monospace; }
+.list { margin: 0; padding: 0; list-style: none; }
+.list li { position: relative; margin: 0 0 12px; padding-inline-start: 18px; }
+.list li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .7em; width: 6px; height: 6px; background: #fff; }
+.final { margin-top: 44px; padding: 22px 18px; border: 1px solid #27272a; background: #090909; }
+.final h2 { margin-top: 0; }
+footer { max-width: 720px; margin: 0 auto; padding: 18px 16px 32px; border-top: 1px solid #18181b; color: #a1a1aa; font: 400 13px/1.5 'JetBrains Mono', ui-monospace, monospace; text-align: center; }
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; margin-top: 8px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: #a1a1aa; }
+footer a:hover { color: #fff; }
