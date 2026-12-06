@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BEEXTREE (B*3) — Decentralized P2P File Escrow Protocol on Solana</title>
+  <title>BEEXTREE — Sell digital files with a protected payment link (USDC, EURC)</title>
   <link rel="canonical" href="https://www.bx3.space/">
   <meta name="description" content="Sell digital files with a payment link. Buyers pay EURC or USDC into a Solana escrow smart contract and the file unlocks. 0.01 fee, no KYC.">
   <meta name="keywords" content="beextree, bx3, bx3.space, p2p file escrow solana, sell digital files usdc no kyc, crypto payment link generator, sell game mods crypto, p2p 3d assets escrow, sell ebooks pdf epub solana, non custodial escrow eurc usdc, solana smart contract escrow">
@@ -12,25 +12,27 @@
 
   <!-- Favicon ufficiale B*3 per Browser e finestra di connessione Phantom Wallet -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000000' stroke='%23ffffff' stroke-width='8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='900' font-size='38'%3EB*3%3C/text%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23000000' stroke='%23ffffff' stroke-width='8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='900' font-size='38'%3EB*3%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
 
   <!-- OpenGraph / Social Preview (Telegram, Discord, X, WhatsApp) -->
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://www.bx3.space/og-home.png">
+  <meta property="og:image" content="https://www.bx3.space/og-home-v34.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="BEEXTREE — P2P file escrow on Solana">
+  <meta property="og:image:alt" content="BEEXTREE — Get paid for your files. Nobody has to go first.">
   <meta property="og:url" content="https://www.bx3.space/">
   <meta property="og:site_name" content="BEEXTREE (B*3)">
-  <meta property="og:title" content="BEEXTREE — Decentralized P2P Protocol for Digital Files on Solana">
-  <meta property="og:description" content="Generate, share, collect. Direct P2P escrow for e-books, game mods, audio, and 3D assets with 60-second Armored Glass read-only streaming verification. 0.01 EURC/USDC flat fee.">
+  <meta property="og:title" content="BEEXTREE — Get paid for your files. Nobody has to go first.">
+  <meta property="og:description" content="Create a payment link for your digital file. The buyer's money waits in a smart contract on Solana while they check the file. USDC or EURC, flat 0.01 fee.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@beextree">
-  <meta name="twitter:image" content="https://www.bx3.space/og-home.png">
+  <meta name="twitter:image" content="https://www.bx3.space/og-home-v34.png">
   <meta name="twitter:url" content="https://www.bx3.space/">
-  <meta name="twitter:title" content="BEEXTREE (B*3) — P2P File Escrow Protocol on Solana">
-  <meta name="twitter:description" content="Non-custodial P2P payment links for digital files on Solana. 60s read-only Armored Glass inspection + 0.01 EURC/USDC flat fee.">
+  <meta name="twitter:title" content="BEEXTREE — Get paid for your files. Nobody has to go first.">
+  <meta name="twitter:description" content="Create a payment link for your digital file. The buyer's money waits in a smart contract on Solana while they check the file. USDC or EURC, flat 0.01 fee.">
 
   <!-- Vercel Web Analytics (Configurazione Ufficiale HTML) -->
   <script>
@@ -166,6 +168,7 @@
     @media (prefers-reduced-motion: reduce) { .bx3-logo, .bx3-bar::after { animation:none; } .bx3-logo i { animation:none; opacity:1; transform:none; } }
   </style>
   <link rel="stylesheet" href="/assets/tw-v32.css">
+<link rel="stylesheet" href="/assets/v34.css">
 </head>
 <body class="selection:bg-emerald-400 selection:text-black">
 <div id="bx3-splash" role="status" aria-label="BEEXTREE">
@@ -210,10 +213,10 @@
           SECURITY ALERT • CRYPTOGRAPHIC SEAL BROKEN
         </div>
         <h2 id="tamper-title-el" data-t="tamper_title" class="text-lg md:text-xl font-bold text-red-400 mono">
-          CORRUPTED OR TAMPERED ESCROW LINK
+          THIS LINK LOOKS INCOMPLETE
         </h2>
         <p id="tamper-desc-el" data-t="tamper_desc" class="text-xs mono text-zinc-300 leading-relaxed">
-          One or more characters in this encrypted B*3 link were deleted or modified. For your security, the protocol has blocked this transaction because the cryptographic integrity seal does not match.
+          Some characters are missing or changed, so this link can't be used and no payment can go through it. Ask the seller to send it again, copied in full.
         </p>
         <div class="p-3 bg-black border border-red-900/60 text-[11px] mono text-red-300">
           STATUS: <span data-t="tamper_status">TRANSACTION BLOCKED BY PROTOCOL</span>
@@ -227,17 +230,17 @@
     <!-- VISTA 1: GENERATORE (VENDITORE) -->
     <div id="creator-view">
       <div class="text-center mb-6">
-        <h1 data-t="hero_title" class="text-xl md:text-2xl font-bold mb-2">Decentralized P2P Protocol for Digital Files.</h1>
+        <h1 data-t="hero_title" class="text-xl md:text-2xl font-bold mb-2">Get paid for your files. Nobody has to go first.</h1>
         <p class="text-xs md:text-sm text-zinc-300 mb-2">
-          <span data-t="hero_motto" class="text-white font-semibold">Generate, share, collect.</span>
-          <span data-t="hero_sub1">Direct P2P escrow for e-books, game mods, 3D assets, audio, and digital files.</span>
+          <span data-t="hero_motto" class="text-white font-semibold">Create a link, share it, get paid.</span>
+          <span data-t="hero_sub1">The buyer's money waits in a smart contract on Solana while they check the file.</span>
         </p>
-        <p data-t="hero_sub2" class="text-[11px] text-zinc-500">Non-custodial escrow infrastructure powered by Solana Smart Contracts with optional public preview and 60-second Armored Glass verification.</p>
+        <p data-t="hero_sub2" class="text-[11px] text-zinc-500">Beats, ebooks, PDFs, design files, mods and more. USDC or EURC, flat 0.01 fee paid by the buyer.</p>
       </div>
 
       <div class="box p-5">
         <div class="flex justify-between border-b border-zinc-800 pb-2 mb-4 text-xs mono">
-          <span data-t="gen_header" class="text-zinc-300 font-semibold">P2P EXCHANGE LINK GENERATOR</span>
+          <span data-t="gen_header" class="text-zinc-300 font-semibold">CREATE YOUR PAYMENT LINK</span>
           <span class="text-emerald-400">EURC / USDC</span>
         </div>
         <div class="space-y-3">
@@ -251,7 +254,7 @@
 
           <!-- SCELTA DEL TOKEN DA PARTE DEL VENDITORE (BLOCCATA PER L'ACQUIRENTE) -->
           <div>
-            <label data-t="lbl_sel_token" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">SELECT PAYOUT TOKEN (LOCKED FOR BUYER)</label>
+            <label data-t="lbl_sel_token" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">CURRENCY YOU RECEIVE</label>
             <div class="grid grid-cols-2 gap-3">
               <button id="btn-eurc" type="button" class="tok-on h-[38px] border border-zinc-700 mono text-xs font-bold cursor-pointer transition">EURC</button>
               <button id="btn-usdc" type="button" class="bg-black text-zinc-300 h-[38px] border border-zinc-700 mono text-xs font-bold cursor-pointer transition">USDC</button>
@@ -261,7 +264,7 @@
           <!-- CAMPI 2 E 3 ALLINEATI AL MILLIMETRO -->
           <div class="grid grid-cols-2 gap-3 items-end">
             <div>
-              <label for="net-amount" data-t="lbl_amount" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">2. NET VALUE</label>
+              <label for="net-amount" data-t="lbl_amount" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">PRICE YOU RECEIVE</label>
               <input id="net-amount" type="number" step="0.01" min="0.10" placeholder="0.00" class="w-full h-[38px] bg-black border border-zinc-700 px-3 py-2 text-xs mono text-white outline-none focus:border-white">
             </div>
             <div>
@@ -277,9 +280,9 @@
           </div>
 
           <div>
-            <label for="secret-link" data-t="lbl_secret" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">5. ORIGINAL FILE LINK (Streamed in 60s & unlocked after)</label>
+            <label for="secret-link" data-t="lbl_secret" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">FILE LINK (GOOGLE DRIVE)</label>
             <input id="secret-link" data-p="ph_secret" type="text" placeholder="Ex. https://drive.google.com/file/d/.../view" class="w-full h-[38px] bg-black border border-zinc-700 px-3 py-2 text-xs mono text-emerald-400 outline-none focus:border-emerald-400">
-            <span data-t="hint_secret" class="text-[10px] text-zinc-500 mt-1 block">Automatically encrypted via AES-256-GCM. Shown in read-only streaming mode during the 60s check; download unlocks after confirmation. Upload as .PDF, audio (.MP3/.WAV), or .ZIP archive on Google Drive ('Anyone with the link').</span>
+            <span data-t="hint_secret" class="text-[10px] text-zinc-500 mt-1 block">PDF, MP3/WAV or ZIP up to 50 MB, shared as 'Anyone with the link'. The link stays encrypted: the buyer can download only after the payment is released.</span>
           </div>
 
           <label class="flex items-start gap-2 text-[10px] mono text-zinc-400 cursor-pointer">
@@ -288,7 +291,7 @@
           </label>
 
           <div>
-            <label for="link-ttl" data-t="lbl_ttl" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">LINK VALIDITY (after that, no one can pay through it)</label>
+            <label for="link-ttl" data-t="lbl_ttl" class="block text-xs mono text-zinc-400 mb-1 truncate whitespace-nowrap">LINK VALID FOR</label>
             <select id="link-ttl" class="w-full h-[38px] bg-black border border-zinc-700 px-3 text-xs mono text-zinc-200 outline-none focus:border-zinc-400 cursor-pointer"></select>
           </div>
 
@@ -314,25 +317,25 @@
       <!-- GUIDA OPERATIVA PROFESSIONALE E FAQ A TENDINA -->
       <div class="mt-8 space-y-4 text-xs mono text-zinc-400">
         <div class="box p-5 space-y-3.5">
-          <h2 data-t="how_title" class="text-white font-bold text-xs tracking-wider border-b border-zinc-800 pb-2">PROTOCOL ARCHITECTURE & OPERATIONAL GUIDE</h2>
+          <h2 data-t="how_title" class="text-white font-bold text-xs tracking-wider border-b border-zinc-800 pb-2">HOW IT WORKS</h2>
           
           <div>
-            <div data-t="how_s1_t" class="text-white font-semibold mb-0.5">01. One Step for the Seller: File Link, Price, Signature</div>
+            <div data-t="how_s1_t" class="text-white font-semibold mb-0.5">1. You create the link</div>
             <p data-t="how_s1_d" class="text-zinc-400 text-[11px] leading-relaxed">Paste the Google Drive link of the file, choose the token (EURC or USDC), the net price you want to receive and how long the link stays valid, tick the terms and press “Accept and sign with Phantom”. The money goes to the wallet you sign with: no address to copy. Description and public preview are optional. The server encrypts the file link with AES-256-GCM. On a phone, your details reach the Phantom app encrypted, where you just approve (it is free and moves no funds). Then share the link, on WhatsApp too.</p>
           </div>
 
           <div>
-            <div data-t="how_s2_t" class="text-white font-semibold mb-0.5">02. Buyer: Check the Link and Lock the Funds (15-Minute Escrow)</div>
+            <div data-t="how_s2_t" class="text-white font-semibold mb-0.5">2. The buyer locks the payment</div>
             <p data-t="how_s2_d" class="text-zinc-400 text-[11px] leading-relaxed">The buyer opens the link: the tamper check is automatic and, if the seller added one, the public preview can be viewed. The pay button locks exactly the token and amount set by the seller in the Smart Contract for 15 minutes. On a phone, one tap opens Phantom and the payment starts on its own: the buyer only confirms it.</p>
           </div>
 
           <div>
-            <div data-t="how_s3_t" class="text-white font-semibold mb-0.5">03. 60-Second Armored Glass Streaming Inspection</div>
+            <div data-t="how_s3_t" class="text-white font-semibold mb-0.5">3. 60 seconds to check the file</div>
             <p data-t="how_s3_d" class="text-zinc-400 text-[11px] leading-relaxed">Once the server verifies the token lock on Solana, a 60-second verification window starts. The server shows the file without ever sending it: PDFs as watermarked page images (first pages only), audio as a 30-second low-quality excerpt (or in full, if the seller allows it), ZIP files and mods as the list of files inside. If the file is incomplete or does not match, the buyer can cancel for an immediate refund (the 0.01 fee is not refunded).</p>
           </div>
 
           <div>
-            <div data-t="how_s4_t" class="text-white font-semibold mb-0.5">04. Final Settlement & Direct Download Unlock</div>
+            <div data-t="how_s4_t" class="text-white font-semibold mb-0.5">4. Confirmed: you get paid</div>
             <p data-t="how_s4_d" class="text-zinc-400 text-[11px] leading-relaxed">When the buyer clicks Confirm (or automatically once the 60-second verification window expires), the refund function is permanently disabled, the direct download link is unlocked, and the locked tokens are assigned to the seller's wallet.</p>
           </div>
         </div>
@@ -352,7 +355,7 @@
 
           <div class="border-b border-zinc-800 pb-2 faq-item">
             <button type="button" class="w-full flex justify-between items-center text-left text-white font-semibold py-1.5 cursor-pointer faq-trigger">
-              <span data-t="faq_q2">How does Armored Glass prevent fraud for both parties?</span>
+              <span data-t="faq_q2">How does the 60-second check protect both sides?</span>
               <span class="text-emerald-400 text-sm font-bold ml-2">+</span>
             </button>
             <div class="faq-content pt-1">
@@ -397,16 +400,16 @@
     <div id="buyer-view" class="hidden">
       <div class="box p-5">
         <div class="flex justify-between border-b border-zinc-800 pb-2 mb-4 text-xs mono">
-          <span data-t="b_header" class="text-emerald-400 font-semibold">SMART CONTRACT ESCROW P2P</span>
+          <span data-t="b_header" class="text-emerald-400 font-semibold">PROTECTED PAYMENT</span>
           <span class="text-zinc-400">ID #<span id="b-id">849201</span></span>
         </div>
         
         <div class="bg-black border border-zinc-800 p-3.5 mb-4 space-y-2 text-xs mono">
           <div class="flex justify-between gap-2"><span data-t="b_lbl_ref" class="text-zinc-500">REFERENCE:</span><span id="b-desc" class="text-white font-bold text-right">—</span></div>
-          <div class="flex justify-between gap-2"><span data-t="b_lbl_seller" class="text-zinc-500">RECIPIENT:</span><span id="b-seller" class="text-zinc-300">—</span></div>
-          <div class="flex justify-between gap-2"><span data-t="b_lbl_token" class="text-zinc-500">REQUIRED TOKEN:</span><span id="b-token" class="text-white font-bold">EURC (SOLANA SPL)</span></div>
-          <div class="flex justify-between"><span data-t="b_lbl_net" class="text-zinc-500">NET VALUE:</span><span id="b-net">—</span></div>
-          <div class="flex justify-between"><span data-t="b_lbl_fee" class="text-zinc-500">TECH FEE:</span><span id="b-fee">+ 0.01 EURC</span></div>
+          <div class="flex justify-between gap-2"><span data-t="b_lbl_seller" class="text-zinc-500">SELLER:</span><span id="b-seller" class="text-zinc-300">—</span></div>
+          <div class="flex justify-between gap-2"><span data-t="b_lbl_token" class="text-zinc-500">CURRENCY:</span><span id="b-token" class="text-white font-bold">EURC (SOLANA SPL)</span></div>
+          <div class="flex justify-between"><span data-t="b_lbl_net" class="text-zinc-500">PRICE:</span><span id="b-net">—</span></div>
+          <div class="flex justify-between"><span data-t="b_lbl_fee" class="text-zinc-500">FEE:</span><span id="b-fee">+ 0.01 EURC</span></div>
           <div class="border-t border-zinc-800 pt-2 flex justify-between text-sm font-bold"><span data-t="b_lbl_tot" class="text-white">TOTAL:</span><span id="b-tot" class="text-emerald-400">—</span></div>
         </div>
 
@@ -447,7 +450,7 @@
           <!-- VETRO BLINDATO: VISUALIZZATORE IN STREAMING CON TASTO DOWNLOAD BLOCCATO -->
           <div id="protected-file-container" class="mb-4 p-3 bg-zinc-950 border border-amber-500/50 text-left space-y-2" oncontextmenu="return false;">
             <div class="flex justify-between items-center">
-              <span data-t="b_armored_title" class="text-[10px] mono text-amber-400 font-bold">ARMORED GLASS STREAMING (60s):</span>
+              <span data-t="b_armored_title" class="text-[10px] mono text-amber-400 font-bold">60-SECOND CHECK (STREAMING):</span>
               <span data-t="b_dl_locked" class="text-[10px] mono bg-amber-500/20 text-amber-300 border border-amber-500/40 px-1.5 py-0.5">DOWNLOAD LOCKED</span>
             </div>
             <p data-t="b_armored_desc" class="text-[11px] mono text-zinc-300 leading-relaxed">Scroll below to verify all pages of the original file. Direct download is disabled until you confirm or the 60s timer ends.</p>
@@ -524,7 +527,7 @@
   </main>
 
   <footer class="text-center text-[11px] mono text-zinc-600 py-3 border-t border-zinc-900">
-    <span id="footer-ver">BEEXTREE • v32 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
+    <span id="footer-ver">BEEXTREE • v34 • MAINNET</span> <span class="text-zinc-700">•</span> <a href="/legal/" target="_blank" rel="noopener noreferrer" data-t="footer_legal" class="underline hover:text-zinc-400">Terms &amp; privacy</a>
     <div class="mt-2 flex items-center justify-center gap-4">
       <a href="https://t.me/BeextreeBot" target="_blank" rel="noopener noreferrer" aria-label="Telegram bot" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Telegram</a>
       <a href="https://x.com/beextree" target="_blank" rel="noopener noreferrer" aria-label="BEEXTREE on X" class="inline-flex items-center gap-1 hover:text-zinc-300"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>X</a>
@@ -570,7 +573,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v32";
+  const APP_VERSION = "v34";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
@@ -4418,6 +4421,240 @@
     applyLanguage = function (lang) {
       prevApply3(lang);
       renderOutside();
+    };
+  })();
+  // ===========================================================================
+  // v34: testi più semplici in 10 lingue; "Cosa ti serve", "Per chi è", "Sicurezza", 4 nuove domande frequenti;
+  //      video di una vendita (si carica solo se lo apri); pulsante "I miei incassi" in alto;
+  //      avviso più calmo per i link incompleti o scaduti. Stili nuovi in /assets/v34.css.
+  //      Le condizioni, le regole del pagamento e la privacy NON cambiano.
+  // ===========================================================================
+  const V34 = {"en":{"hero_title":"Get paid for your files. Nobody has to go first.","hero_motto":"Create a link, share it, get paid.","hero_sub1":"The buyer's money waits in a smart contract on Solana while they check the file.","hero_sub2":"Beats, ebooks, PDFs, design files, mods and more. USDC or EURC, flat 0.01 fee paid by the buyer.","gen_header":"CREATE YOUR PAYMENT LINK","lbl_sel_token":"CURRENCY YOU RECEIVE","lbl_amount":"PRICE YOU RECEIVE","lbl_secret":"FILE LINK (GOOGLE DRIVE)","hint_secret":"PDF, MP3/WAV or ZIP up to 50 MB, shared as 'Anyone with the link'. The link stays encrypted: the buyer can download only after the payment is released.","lbl_ttl":"LINK VALID FOR","how_title":"HOW IT WORKS","how_s1_t":"1. You create the link","how_s2_t":"2. The buyer locks the payment","how_s3_t":"3. 60 seconds to check the file","how_s4_t":"4. Confirmed: you get paid","faq_q2":"How does the 60-second check protect both sides?","b_header":"PROTECTED PAYMENT","b_lbl_seller":"SELLER:","b_lbl_token":"CURRENCY:","b_lbl_net":"PRICE:","b_lbl_fee":"FEE:","b_armored_title":"60-SECOND CHECK (STREAMING):","tamper_title":"THIS LINK LOOKS INCOMPLETE","tamper_desc":"Some characters are missing or changed, so this link can't be used and no payment can go through it. Ask the seller to send it again, copied in full.","v34_ban_tamper":"LINK CHECK","v34_ban_expired":"LINK EXPIRED","v34_ban_unavail":"TEMPORARILY UNAVAILABLE","v34_ban_blocked":"CONTENT BLOCKED","v34_payouts":"My payouts","v34_need_t":"WHAT YOU NEED","v34_need1":"Phantom, the Solana wallet (free app).","v34_need2":"Your file on Google Drive, shared as 'Anyone with the link'.","v34_need3":"Your buyer pays with USDC or EURC plus a little SOL for network fees.","v34_need_link":"Get Phantom","v34_video_t":"Watch a sale in 30 seconds","v34_for_t":"WHO IT'S FOR","v34_for1_t":"Music producers","v34_for1_d":"Sell beats in DMs without sending the file first.","v34_for2_t":"Freelancers","v34_for2_d":"Deliver the final files and get paid at delivery.","v34_for3_t":"PDF sellers","v34_for3_d":"Guides, ebooks, sheet music: the buyer sees the first pages before the payment is final.","v34_h1":"Paste the Drive link, set the price and sign with Phantom: free, no funds move.","v34_h2":"They open your link and lock the exact amount in the smart contract for 15 minutes.","v34_h3":"They see the first PDF pages with a watermark, 30 seconds of audio or the list of files in the ZIP. Wrong file? They cancel and get the price back.","v34_h4":"When they confirm, you get paid and their download unlocks. If they go quiet, you collect after 15 minutes.","v34_more":"Details","v34_sec_t":"SECURITY","v34_sec1":"The money is held by a smart contract on Solana, not by BEEXTREE.","v34_sec2":"Your file stays in your Google Drive and the link to it is encrypted.","v34_sec3":"We will never ask for your wallet's secret recovery phrase. Only use bx3.space.","v34_sec4":"The code of the site and of the smart contract is public on GitHub.","v34_sec_contract":"Contract on Solana:","v34_help":"Questions? Guide and FAQ on our Telegram bot","v34_bneed_t":"BEFORE YOU PAY","v34_bneed1":"Phantom, the Solana wallet (free app).","v34_bneed2":"The currency shown above, plus a little SOL for network fees.","v34_bneed3":"You can check the file before the payment is final.","v34_fq1":"Do I need to know crypto?","v34_fa1":"No. You need Phantom, a free app, to sign. The buyer pays with USDC or EURC (stablecoins tied to the dollar and the euro) plus a little SOL for network fees.","v34_fq2":"How much does it cost?","v34_fa2":"Creating a link is free. Each payment has a flat 0.01 fee in USDC or EURC, paid by the buyer: you receive the full price you set.","v34_fq3":"What if the buyer disappears after paying?","v34_fa3":"The payment stays locked in the smart contract. If they don't confirm, you can collect it after 15 minutes from “My payouts” (you need a little SOL for the network fee).","v34_fq4":"Can the buyer copy my file during the check?","v34_fa4":"They see a protected preview: the first PDF pages as watermarked images, a 30-second low-quality audio excerpt (unless you allow the full audio) or the list of files in a ZIP. The download unlocks only after the payment is released."},"it":{"hero_title":"Vendi file digitali senza farti fregare. Nessuno va per primo.","hero_motto":"Crei un link, lo condividi, incassi.","hero_sub1":"I soldi di chi compra aspettano in uno smart contract su Solana mentre controlla il file.","hero_sub2":"Beat, ebook, PDF, file grafici, mod e altro. USDC o EURC, commissione fissa di 0,01 pagata da chi compra.","gen_header":"CREA IL TUO LINK DI PAGAMENTO","lbl_sel_token":"MONETA CHE RICEVI","lbl_amount":"PREZZO CHE RICEVI","lbl_secret":"LINK DEL FILE (GOOGLE DRIVE)","hint_secret":"PDF, MP3/WAV o ZIP fino a 50 MB, condiviso con 'Chiunque abbia il link'. Il link resta criptato: chi compra può scaricare solo dopo il rilascio del pagamento.","lbl_ttl":"LINK VALIDO PER","how_title":"COME FUNZIONA","how_s1_t":"1. Crei il link","how_s2_t":"2. Chi compra blocca il pagamento","how_s3_t":"3. 60 secondi per controllare il file","how_s4_t":"4. Confermato: sei pagato","faq_q2":"Come protegge entrambi il controllo di 60 secondi?","b_header":"PAGAMENTO PROTETTO","b_lbl_seller":"VENDITORE:","b_lbl_token":"MONETA:","b_lbl_net":"PREZZO:","b_lbl_fee":"COMMISSIONE:","b_armored_title":"CONTROLLO DI 60 SECONDI (STREAMING):","tamper_title":"QUESTO LINK SEMBRA INCOMPLETO","tamper_desc":"Mancano o sono cambiati dei caratteri: questo link non si può usare e non permette pagamenti. Chiedi al venditore di rimandartelo, copiato per intero.","v34_ban_tamper":"CONTROLLO DEL LINK","v34_ban_expired":"LINK SCADUTO","v34_ban_unavail":"MOMENTANEAMENTE NON DISPONIBILE","v34_ban_blocked":"CONTENUTO BLOCCATO","v34_payouts":"I miei incassi","v34_need_t":"COSA TI SERVE","v34_need1":"Phantom, il portafoglio di Solana (app gratuita).","v34_need2":"Il file su Google Drive, condiviso con 'Chiunque abbia il link'.","v34_need3":"Chi compra paga con USDC o EURC più un po' di SOL per le commissioni di rete.","v34_need_link":"Scarica Phantom","v34_video_t":"Guarda una vendita in 30 secondi","v34_for_t":"PER CHI È","v34_for1_t":"Producer musicali","v34_for1_d":"Vendi beat in DM senza mandare il file per primo.","v34_for2_t":"Freelance","v34_for2_d":"Consegni i file finali e incassi alla consegna.","v34_for3_t":"Chi vende PDF","v34_for3_d":"Guide, ebook, spartiti: chi compra vede le prime pagine prima che il pagamento sia definitivo.","v34_h1":"Incolli il link di Drive, scegli il prezzo e firmi con Phantom: gratis, senza muovere soldi.","v34_h2":"Apre il tuo link e blocca l'importo esatto nello smart contract per 15 minuti.","v34_h3":"Vede le prime pagine del PDF con filigrana, 30 secondi di audio o l'elenco dei file nello ZIP. File sbagliato? Annulla e riavrà il prezzo.","v34_h4":"Quando conferma, vieni pagato e il suo download si sblocca. Se sparisce, incassi tu dopo 15 minuti.","v34_more":"Dettagli","v34_sec_t":"SICUREZZA","v34_sec1":"I soldi li tiene uno smart contract su Solana, non BEEXTREE.","v34_sec2":"Il file resta nel tuo Google Drive e il link è criptato.","v34_sec3":"Non ti chiederemo mai la frase segreta del portafoglio. Usa solo bx3.space.","v34_sec4":"Il codice del sito e dello smart contract è pubblico su GitHub.","v34_sec_contract":"Contratto su Solana:","v34_help":"Dubbi? Guida e domande frequenti sul nostro bot Telegram","v34_bneed_t":"PRIMA DI PAGARE","v34_bneed1":"Phantom, il portafoglio di Solana (app gratuita).","v34_bneed2":"La moneta indicata sopra, più un po' di SOL per le commissioni di rete.","v34_bneed3":"Puoi controllare il file prima che il pagamento sia definitivo.","v34_fq1":"Devo capire di crypto?","v34_fa1":"No. Ti serve Phantom, un'app gratuita, per firmare. Chi compra paga con USDC o EURC (stablecoin legate a dollaro ed euro) più un po' di SOL per le commissioni di rete.","v34_fq2":"Quanto costa?","v34_fa2":"Creare un link è gratis. Ogni pagamento ha una commissione fissa di 0,01 in USDC o EURC, pagata da chi compra: tu ricevi il prezzo pieno che hai scelto.","v34_fq3":"E se chi compra sparisce dopo aver pagato?","v34_fa3":"Il pagamento resta bloccato nello smart contract. Se non conferma, puoi incassarlo dopo 15 minuti da “I miei incassi” (serve un po' di SOL per la commissione di rete).","v34_fq4":"Chi compra può copiare il file durante il controllo?","v34_fa4":"Vede un'anteprima protetta: le prime pagine del PDF come immagini con filigrana, un estratto audio di 30 secondi a bassa qualità (a meno che tu non permetta l'audio completo) o l'elenco dei file dello ZIP. Il download si sblocca solo dopo il rilascio del pagamento."},"es":{"hero_title":"Cobra por tus archivos. Nadie tiene que ir primero.","hero_motto":"Crea un enlace, compártelo, cobra.","hero_sub1":"El dinero del comprador espera en un smart contract de Solana mientras revisa el archivo.","hero_sub2":"Beats, ebooks, PDF, archivos de diseño, mods y más. USDC o EURC, comisión fija de 0,01 que paga el comprador.","gen_header":"CREA TU ENLACE DE PAGO","lbl_sel_token":"MONEDA QUE RECIBES","lbl_amount":"PRECIO QUE RECIBES","lbl_secret":"ENLACE DEL ARCHIVO (GOOGLE DRIVE)","hint_secret":"PDF, MP3/WAV o ZIP de hasta 50 MB, compartido como 'Cualquiera con el enlace'. El enlace queda cifrado: el comprador solo puede descargar cuando se libera el pago.","lbl_ttl":"ENLACE VÁLIDO DURANTE","how_title":"CÓMO FUNCIONA","how_s1_t":"1. Creas el enlace","how_s2_t":"2. El comprador bloquea el pago","how_s3_t":"3. 60 segundos para revisar el archivo","how_s4_t":"4. Confirmado: cobras","faq_q2":"¿Cómo protege a ambos la revisión de 60 segundos?","b_header":"PAGO PROTEGIDO","b_lbl_seller":"VENDEDOR:","b_lbl_token":"MONEDA:","b_lbl_net":"PRECIO:","b_lbl_fee":"COMISIÓN:","b_armored_title":"REVISIÓN DE 60 SEGUNDOS (STREAMING):","tamper_title":"ESTE ENLACE PARECE INCOMPLETO","tamper_desc":"Faltan o cambiaron algunos caracteres: este enlace no se puede usar y no permite pagos. Pide al vendedor que te lo envíe de nuevo, copiado completo.","v34_ban_tamper":"REVISIÓN DEL ENLACE","v34_ban_expired":"ENLACE CADUCADO","v34_ban_unavail":"NO DISPONIBLE TEMPORALMENTE","v34_ban_blocked":"CONTENIDO BLOQUEADO","v34_payouts":"Mis cobros","v34_need_t":"QUÉ NECESITAS","v34_need1":"Phantom, la billetera de Solana (app gratuita).","v34_need2":"Tu archivo en Google Drive, compartido como 'Cualquiera con el enlace'.","v34_need3":"Tu comprador paga con USDC o EURC y un poco de SOL para las comisiones de red.","v34_need_link":"Descargar Phantom","v34_video_t":"Mira una venta en 30 segundos","v34_for_t":"PARA QUIÉN ES","v34_for1_t":"Productores musicales","v34_for1_d":"Vende beats por mensaje sin enviar el archivo primero.","v34_for2_t":"Freelancers","v34_for2_d":"Entrega los archivos finales y cobra al entregar.","v34_for3_t":"Quien vende PDF","v34_for3_d":"Guías, ebooks, partituras: el comprador ve las primeras páginas antes de que el pago sea definitivo.","v34_h1":"Pegas el enlace de Drive, eliges el precio y firmas con Phantom: gratis, sin mover dinero.","v34_h2":"Abre tu enlace y bloquea el importe exacto en el smart contract durante 15 minutos.","v34_h3":"Ve las primeras páginas del PDF con marca de agua, 30 segundos de audio o la lista de archivos del ZIP. ¿Archivo equivocado? Cancela y recupera el precio.","v34_h4":"Cuando confirma, cobras y se desbloquea su descarga. Si desaparece, cobras tú tras 15 minutos.","v34_more":"Detalles","v34_sec_t":"SEGURIDAD","v34_sec1":"El dinero lo guarda un smart contract de Solana, no BEEXTREE.","v34_sec2":"Tu archivo se queda en tu Google Drive y el enlace está cifrado.","v34_sec3":"Nunca te pediremos la frase secreta de tu billetera. Usa solo bx3.space.","v34_sec4":"El código del sitio y del smart contract es público en GitHub.","v34_sec_contract":"Contrato en Solana:","v34_help":"¿Dudas? Guía y preguntas frecuentes en nuestro bot de Telegram","v34_bneed_t":"ANTES DE PAGAR","v34_bneed1":"Phantom, la billetera de Solana (app gratuita).","v34_bneed2":"La moneda indicada arriba y un poco de SOL para las comisiones de red.","v34_bneed3":"Puedes revisar el archivo antes de que el pago sea definitivo.","v34_fq1":"¿Necesito saber de cripto?","v34_fa1":"No. Necesitas Phantom, una app gratuita, para firmar. El comprador paga con USDC o EURC (stablecoins ligadas al dólar y al euro) y un poco de SOL para las comisiones de red.","v34_fq2":"¿Cuánto cuesta?","v34_fa2":"Crear un enlace es gratis. Cada pago tiene una comisión fija de 0,01 en USDC o EURC, que paga el comprador: tú recibes el precio completo que fijaste.","v34_fq3":"¿Y si el comprador desaparece después de pagar?","v34_fa3":"El pago queda bloqueado en el smart contract. Si no confirma, puedes cobrarlo tras 15 minutos desde «Mis cobros» (necesitas un poco de SOL para la comisión de red).","v34_fq4":"¿Puede el comprador copiar mi archivo durante la revisión?","v34_fa4":"Ve una vista previa protegida: las primeras páginas del PDF como imágenes con marca de agua, un fragmento de audio de 30 segundos en baja calidad (salvo que permitas el audio completo) o la lista de archivos de un ZIP. La descarga se desbloquea solo cuando se libera el pago."},"fr":{"hero_title":"Faites-vous payer pour vos fichiers. Personne ne doit passer en premier.","hero_motto":"Créez un lien, partagez-le, encaissez.","hero_sub1":"L'argent de l'acheteur attend dans un smart contract sur Solana pendant qu'il vérifie le fichier.","hero_sub2":"Beats, ebooks, PDF, fichiers graphiques, mods et plus. USDC ou EURC, frais fixes de 0,01 payés par l'acheteur.","gen_header":"CRÉEZ VOTRE LIEN DE PAIEMENT","lbl_sel_token":"MONNAIE REÇUE","lbl_amount":"PRIX QUE VOUS RECEVEZ","lbl_secret":"LIEN DU FICHIER (GOOGLE DRIVE)","hint_secret":"PDF, MP3/WAV ou ZIP jusqu'à 50 Mo, partagé avec 'Toute personne avec le lien'. Le lien reste chiffré : l'acheteur ne peut télécharger qu'après la libération du paiement.","lbl_ttl":"LIEN VALABLE PENDANT","how_title":"COMMENT ÇA MARCHE","how_s1_t":"1. Vous créez le lien","how_s2_t":"2. L'acheteur bloque le paiement","how_s3_t":"3. 60 secondes pour vérifier le fichier","how_s4_t":"4. Confirmé : vous êtes payé","faq_q2":"Comment la vérification de 60 secondes protège-t-elle les deux parties ?","b_header":"PAIEMENT PROTÉGÉ","b_lbl_seller":"VENDEUR :","b_lbl_token":"MONNAIE :","b_lbl_net":"PRIX :","b_lbl_fee":"FRAIS :","b_armored_title":"VÉRIFICATION DE 60 SECONDES (STREAMING) :","tamper_title":"CE LIEN SEMBLE INCOMPLET","tamper_desc":"Des caractères manquent ou ont changé : ce lien est inutilisable et ne permet aucun paiement. Demandez au vendeur de vous le renvoyer, copié en entier.","v34_ban_tamper":"VÉRIFICATION DU LIEN","v34_ban_expired":"LIEN EXPIRÉ","v34_ban_unavail":"TEMPORAIREMENT INDISPONIBLE","v34_ban_blocked":"CONTENU BLOQUÉ","v34_payouts":"Mes encaissements","v34_need_t":"CE QU'IL VOUS FAUT","v34_need1":"Phantom, le portefeuille Solana (app gratuite).","v34_need2":"Votre fichier sur Google Drive, partagé avec 'Toute personne avec le lien'.","v34_need3":"Votre acheteur paie en USDC ou EURC, avec un peu de SOL pour les frais de réseau.","v34_need_link":"Installer Phantom","v34_video_t":"Voir une vente en 30 secondes","v34_for_t":"POUR QUI","v34_for1_t":"Producteurs de musique","v34_for1_d":"Vendez vos beats en message privé sans envoyer le fichier d'abord.","v34_for2_t":"Freelances","v34_for2_d":"Livrez les fichiers finaux et soyez payé à la livraison.","v34_for3_t":"Vendeurs de PDF","v34_for3_d":"Guides, ebooks, partitions : l'acheteur voit les premières pages avant que le paiement soit définitif.","v34_h1":"Collez le lien Drive, fixez le prix et signez avec Phantom : gratuit, aucun mouvement d'argent.","v34_h2":"Il ouvre votre lien et bloque le montant exact dans le smart contract pendant 15 minutes.","v34_h3":"Il voit les premières pages du PDF avec filigrane, 30 secondes d'audio ou la liste des fichiers du ZIP. Mauvais fichier ? Il annule et récupère le prix.","v34_h4":"Quand il confirme, vous êtes payé et son téléchargement se débloque. S'il disparaît, vous encaissez après 15 minutes.","v34_more":"Détails","v34_sec_t":"SÉCURITÉ","v34_sec1":"L'argent est conservé par un smart contract sur Solana, pas par BEEXTREE.","v34_sec2":"Votre fichier reste dans votre Google Drive et son lien est chiffré.","v34_sec3":"Nous ne vous demanderons jamais la phrase secrète de votre portefeuille. Utilisez uniquement bx3.space.","v34_sec4":"Le code du site et du smart contract est public sur GitHub.","v34_sec_contract":"Contrat sur Solana :","v34_help":"Des questions ? Guide et FAQ sur notre bot Telegram","v34_bneed_t":"AVANT DE PAYER","v34_bneed1":"Phantom, le portefeuille Solana (app gratuite).","v34_bneed2":"La monnaie indiquée ci-dessus, plus un peu de SOL pour les frais de réseau.","v34_bneed3":"Vous pouvez vérifier le fichier avant que le paiement soit définitif.","v34_fq1":"Faut-il s'y connaître en crypto ?","v34_fa1":"Non. Il vous faut Phantom, une app gratuite, pour signer. L'acheteur paie en USDC ou EURC (des stablecoins liés au dollar et à l'euro) avec un peu de SOL pour les frais de réseau.","v34_fq2":"Combien ça coûte ?","v34_fa2":"Créer un lien est gratuit. Chaque paiement comporte des frais fixes de 0,01 en USDC ou EURC, payés par l'acheteur : vous recevez le prix complet que vous avez fixé.","v34_fq3":"Et si l'acheteur disparaît après avoir payé ?","v34_fa3":"Le paiement reste bloqué dans le smart contract. S'il ne confirme pas, vous pouvez l'encaisser après 15 minutes depuis « Mes encaissements » (il faut un peu de SOL pour les frais de réseau).","v34_fq4":"L'acheteur peut-il copier mon fichier pendant la vérification ?","v34_fa4":"Il voit un aperçu protégé : les premières pages du PDF en images avec filigrane, un extrait audio de 30 secondes en basse qualité (sauf si vous autorisez l'audio complet) ou la liste des fichiers d'un ZIP. Le téléchargement ne se débloque qu'après la libération du paiement."},"de":{"hero_title":"Lass dich für deine Dateien bezahlen. Niemand muss in Vorleistung gehen.","hero_motto":"Link erstellen, teilen, kassieren.","hero_sub1":"Das Geld des Käufers wartet in einem Smart Contract auf Solana, während er die Datei prüft.","hero_sub2":"Beats, E-Books, PDFs, Designdateien, Mods und mehr. USDC oder EURC, feste Gebühr von 0,01, die der Käufer zahlt.","gen_header":"ERSTELLE DEINEN ZAHLUNGSLINK","lbl_sel_token":"WÄHRUNG, DIE DU ERHÄLTST","lbl_amount":"PREIS, DEN DU ERHÄLTST","lbl_secret":"DATEI-LINK (GOOGLE DRIVE)","hint_secret":"PDF, MP3/WAV oder ZIP bis 50 MB, freigegeben für 'Jeder mit dem Link'. Der Link bleibt verschlüsselt: Der Käufer kann erst herunterladen, wenn die Zahlung freigegeben ist.","lbl_ttl":"LINK GÜLTIG FÜR","how_title":"SO FUNKTIONIERT ES","how_s1_t":"1. Du erstellst den Link","how_s2_t":"2. Der Käufer sperrt die Zahlung","how_s3_t":"3. 60 Sekunden, um die Datei zu prüfen","how_s4_t":"4. Bestätigt: Du wirst bezahlt","faq_q2":"Wie schützt die 60-Sekunden-Prüfung beide Seiten?","b_header":"GESCHÜTZTE ZAHLUNG","b_lbl_seller":"VERKÄUFER:","b_lbl_token":"WÄHRUNG:","b_lbl_net":"PREIS:","b_lbl_fee":"GEBÜHR:","b_armored_title":"60-SEKUNDEN-PRÜFUNG (STREAMING):","tamper_title":"DIESER LINK SCHEINT UNVOLLSTÄNDIG","tamper_desc":"Einige Zeichen fehlen oder wurden geändert: Dieser Link ist nicht nutzbar, über ihn ist keine Zahlung möglich. Bitte den Verkäufer, ihn dir noch einmal vollständig zu schicken.","v34_ban_tamper":"LINK-PRÜFUNG","v34_ban_expired":"LINK ABGELAUFEN","v34_ban_unavail":"VORÜBERGEHEND NICHT VERFÜGBAR","v34_ban_blocked":"INHALT GESPERRT","v34_payouts":"Meine Auszahlungen","v34_need_t":"WAS DU BRAUCHST","v34_need1":"Phantom, die Solana-Wallet (kostenlose App).","v34_need2":"Deine Datei auf Google Drive, freigegeben für 'Jeder mit dem Link'.","v34_need3":"Dein Käufer zahlt mit USDC oder EURC und etwas SOL für die Netzwerkgebühren.","v34_need_link":"Phantom holen","v34_video_t":"Sieh dir einen Verkauf in 30 Sekunden an","v34_for_t":"FÜR WEN","v34_for1_t":"Musikproduzenten","v34_for1_d":"Verkaufe Beats per DM, ohne die Datei zuerst zu schicken.","v34_for2_t":"Freelancer","v34_for2_d":"Liefere die finalen Dateien und werde bei Lieferung bezahlt.","v34_for3_t":"PDF-Verkäufer","v34_for3_d":"Guides, E-Books, Noten: Der Käufer sieht die ersten Seiten, bevor die Zahlung endgültig ist.","v34_h1":"Drive-Link einfügen, Preis festlegen und mit Phantom signieren: kostenlos, ohne Geldbewegung.","v34_h2":"Er öffnet deinen Link und sperrt den genauen Betrag 15 Minuten lang im Smart Contract.","v34_h3":"Er sieht die ersten PDF-Seiten mit Wasserzeichen, 30 Sekunden Audio oder die Dateiliste des ZIP. Falsche Datei? Er bricht ab und bekommt den Preis zurück.","v34_h4":"Bestätigt er, wirst du bezahlt und sein Download wird freigeschaltet. Meldet er sich nicht, kassierst du nach 15 Minuten.","v34_more":"Details","v34_sec_t":"SICHERHEIT","v34_sec1":"Das Geld verwahrt ein Smart Contract auf Solana, nicht BEEXTREE.","v34_sec2":"Deine Datei bleibt in deinem Google Drive und der Link ist verschlüsselt.","v34_sec3":"Wir fragen niemals nach der geheimen Wiederherstellungsphrase deiner Wallet. Nutze nur bx3.space.","v34_sec4":"Der Code der Website und des Smart Contracts ist öffentlich auf GitHub.","v34_sec_contract":"Vertrag auf Solana:","v34_help":"Fragen? Anleitung und FAQ in unserem Telegram-Bot","v34_bneed_t":"VOR DEM BEZAHLEN","v34_bneed1":"Phantom, die Solana-Wallet (kostenlose App).","v34_bneed2":"Die oben angezeigte Währung und etwas SOL für die Netzwerkgebühren.","v34_bneed3":"Du kannst die Datei prüfen, bevor die Zahlung endgültig ist.","v34_fq1":"Muss ich mich mit Krypto auskennen?","v34_fa1":"Nein. Du brauchst Phantom, eine kostenlose App, zum Signieren. Der Käufer zahlt mit USDC oder EURC (an Dollar und Euro gekoppelte Stablecoins) und etwas SOL für die Netzwerkgebühren.","v34_fq2":"Was kostet es?","v34_fa2":"Einen Link zu erstellen ist kostenlos. Für jede Zahlung fällt eine feste Gebühr von 0,01 in USDC oder EURC an, die der Käufer zahlt: Du erhältst den vollen Preis, den du festgelegt hast.","v34_fq3":"Was ist, wenn der Käufer nach dem Bezahlen verschwindet?","v34_fa3":"Die Zahlung bleibt im Smart Contract gesperrt. Bestätigt er nicht, kannst du sie nach 15 Minuten unter „Meine Auszahlungen“ einziehen (du brauchst etwas SOL für die Netzwerkgebühr).","v34_fq4":"Kann der Käufer meine Datei während der Prüfung kopieren?","v34_fa4":"Er sieht eine geschützte Vorschau: die ersten PDF-Seiten als Bilder mit Wasserzeichen, einen 30-sekündigen Audioausschnitt in niedriger Qualität (außer du erlaubst das komplette Audio) oder die Dateiliste eines ZIP. Der Download wird erst freigeschaltet, wenn die Zahlung freigegeben ist."},"pt":{"hero_title":"Receba pelos seus arquivos. Ninguém precisa ir primeiro.","hero_motto":"Crie um link, compartilhe, receba.","hero_sub1":"O dinheiro do comprador espera num smart contract na Solana enquanto ele verifica o arquivo.","hero_sub2":"Beats, ebooks, PDFs, arquivos de design, mods e mais. USDC ou EURC, taxa fixa de 0,01 paga pelo comprador.","gen_header":"CRIE SEU LINK DE PAGAMENTO","lbl_sel_token":"MOEDA QUE VOCÊ RECEBE","lbl_amount":"PREÇO QUE VOCÊ RECEBE","lbl_secret":"LINK DO ARQUIVO (GOOGLE DRIVE)","hint_secret":"PDF, MP3/WAV ou ZIP de até 50 MB, compartilhado como 'Qualquer pessoa com o link'. O link fica criptografado: o comprador só pode baixar depois que o pagamento é liberado.","lbl_ttl":"LINK VÁLIDO POR","how_title":"COMO FUNCIONA","how_s1_t":"1. Você cria o link","how_s2_t":"2. O comprador bloqueia o pagamento","how_s3_t":"3. 60 segundos para verificar o arquivo","how_s4_t":"4. Confirmado: você recebe","faq_q2":"Como a verificação de 60 segundos protege os dois lados?","b_header":"PAGAMENTO PROTEGIDO","b_lbl_seller":"VENDEDOR:","b_lbl_token":"MOEDA:","b_lbl_net":"PREÇO:","b_lbl_fee":"TAXA:","b_armored_title":"VERIFICAÇÃO DE 60 SEGUNDOS (STREAMING):","tamper_title":"ESTE LINK PARECE INCOMPLETO","tamper_desc":"Faltam ou mudaram alguns caracteres: este link não pode ser usado e não permite pagamentos. Peça ao vendedor que o envie de novo, copiado por inteiro.","v34_ban_tamper":"VERIFICAÇÃO DO LINK","v34_ban_expired":"LINK EXPIRADO","v34_ban_unavail":"TEMPORARIAMENTE INDISPONÍVEL","v34_ban_blocked":"CONTEÚDO BLOQUEADO","v34_payouts":"Meus recebimentos","v34_need_t":"DO QUE VOCÊ PRECISA","v34_need1":"Phantom, a carteira da Solana (app gratuito).","v34_need2":"Seu arquivo no Google Drive, compartilhado como 'Qualquer pessoa com o link'.","v34_need3":"Seu comprador paga com USDC ou EURC e um pouco de SOL para as taxas de rede.","v34_need_link":"Baixar o Phantom","v34_video_t":"Veja uma venda em 30 segundos","v34_for_t":"PARA QUEM É","v34_for1_t":"Produtores musicais","v34_for1_d":"Venda beats por DM sem mandar o arquivo primeiro.","v34_for2_t":"Freelancers","v34_for2_d":"Entregue os arquivos finais e receba na entrega.","v34_for3_t":"Quem vende PDF","v34_for3_d":"Guias, ebooks, partituras: o comprador vê as primeiras páginas antes de o pagamento ser definitivo.","v34_h1":"Cole o link do Drive, defina o preço e assine com o Phantom: grátis, sem mover dinheiro.","v34_h2":"Ele abre seu link e bloqueia o valor exato no smart contract por 15 minutos.","v34_h3":"Ele vê as primeiras páginas do PDF com marca d'água, 30 segundos de áudio ou a lista de arquivos do ZIP. Arquivo errado? Ele cancela e recebe o preço de volta.","v34_h4":"Quando ele confirma, você recebe e o download dele é liberado. Se ele sumir, você recebe depois de 15 minutos.","v34_more":"Detalhes","v34_sec_t":"SEGURANÇA","v34_sec1":"O dinheiro fica num smart contract na Solana, não com a BEEXTREE.","v34_sec2":"Seu arquivo fica no seu Google Drive e o link é criptografado.","v34_sec3":"Nunca vamos pedir a frase secreta da sua carteira. Use apenas bx3.space.","v34_sec4":"O código do site e do smart contract é público no GitHub.","v34_sec_contract":"Contrato na Solana:","v34_help":"Dúvidas? Guia e perguntas frequentes no nosso bot do Telegram","v34_bneed_t":"ANTES DE PAGAR","v34_bneed1":"Phantom, a carteira da Solana (app gratuito).","v34_bneed2":"A moeda indicada acima, mais um pouco de SOL para as taxas de rede.","v34_bneed3":"Você pode verificar o arquivo antes de o pagamento ser definitivo.","v34_fq1":"Preciso entender de cripto?","v34_fa1":"Não. Você precisa do Phantom, um app gratuito, para assinar. O comprador paga com USDC ou EURC (stablecoins atreladas ao dólar e ao euro) e um pouco de SOL para as taxas de rede.","v34_fq2":"Quanto custa?","v34_fa2":"Criar um link é grátis. Cada pagamento tem uma taxa fixa de 0,01 em USDC ou EURC, paga pelo comprador: você recebe o preço cheio que definiu.","v34_fq3":"E se o comprador sumir depois de pagar?","v34_fa3":"O pagamento fica bloqueado no smart contract. Se ele não confirmar, você pode receber depois de 15 minutos em “Meus recebimentos” (é preciso um pouco de SOL para a taxa de rede).","v34_fq4":"O comprador pode copiar meu arquivo durante a verificação?","v34_fa4":"Ele vê uma prévia protegida: as primeiras páginas do PDF como imagens com marca d'água, um trecho de áudio de 30 segundos em baixa qualidade (a menos que você permita o áudio completo) ou a lista de arquivos de um ZIP. O download só é liberado depois que o pagamento é liberado."},"ru":{"hero_title":"Получайте оплату за свои файлы. Никому не нужно рисковать первым.","hero_motto":"Создайте ссылку, поделитесь, получите оплату.","hero_sub1":"Деньги покупателя ждут в смарт-контракте Solana, пока он проверяет файл.","hero_sub2":"Биты, электронные книги, PDF, дизайн-файлы, моды и многое другое. USDC или EURC, фиксированная комиссия 0,01, которую платит покупатель.","gen_header":"СОЗДАЙТЕ ССЫЛКУ НА ОПЛАТУ","lbl_sel_token":"ВАЛЮТА, КОТОРУЮ ВЫ ПОЛУЧАЕТЕ","lbl_amount":"ЦЕНА, КОТОРУЮ ВЫ ПОЛУЧАЕТЕ","lbl_secret":"ССЫЛКА НА ФАЙЛ (GOOGLE DRIVE)","hint_secret":"PDF, MP3/WAV или ZIP до 50 МБ с доступом «Все, у кого есть ссылка». Ссылка остаётся зашифрованной: покупатель сможет скачать файл только после выпуска платежа.","lbl_ttl":"ССЫЛКА ДЕЙСТВУЕТ","how_title":"КАК ЭТО РАБОТАЕТ","how_s1_t":"1. Вы создаёте ссылку","how_s2_t":"2. Покупатель блокирует оплату","how_s3_t":"3. 60 секунд на проверку файла","how_s4_t":"4. Подтверждено: вы получаете оплату","faq_q2":"Как 60-секундная проверка защищает обе стороны?","b_header":"ЗАЩИЩЁННЫЙ ПЛАТЁЖ","b_lbl_seller":"ПРОДАВЕЦ:","b_lbl_token":"ВАЛЮТА:","b_lbl_net":"ЦЕНА:","b_lbl_fee":"КОМИССИЯ:","b_armored_title":"60-СЕКУНДНАЯ ПРОВЕРКА (ПОТОК):","tamper_title":"ПОХОЖЕ, ССЫЛКА НЕПОЛНАЯ","tamper_desc":"Некоторые символы отсутствуют или изменены: этой ссылкой нельзя воспользоваться, оплата через неё невозможна. Попросите продавца прислать её ещё раз целиком.","v34_ban_tamper":"ПРОВЕРКА ССЫЛКИ","v34_ban_expired":"СРОК ССЫЛКИ ИСТЁК","v34_ban_unavail":"ВРЕМЕННО НЕДОСТУПНО","v34_ban_blocked":"КОНТЕНТ ЗАБЛОКИРОВАН","v34_payouts":"Мои выплаты","v34_need_t":"ЧТО ПОНАДОБИТСЯ","v34_need1":"Phantom — кошелёк Solana (бесплатное приложение).","v34_need2":"Ваш файл на Google Drive с доступом «Все, у кого есть ссылка».","v34_need3":"Покупатель платит в USDC или EURC и немного SOL на комиссии сети.","v34_need_link":"Установить Phantom","v34_video_t":"Посмотрите продажу за 30 секунд","v34_for_t":"ДЛЯ КОГО","v34_for1_t":"Музыкальные продюсеры","v34_for1_d":"Продавайте биты в личных сообщениях, не отправляя файл первым.","v34_for2_t":"Фрилансеры","v34_for2_d":"Сдавайте финальные файлы и получайте оплату при сдаче.","v34_for3_t":"Продавцы PDF","v34_for3_d":"Руководства, книги, ноты: покупатель видит первые страницы до того, как платёж станет окончательным.","v34_h1":"Вставьте ссылку на Drive, укажите цену и подпишите в Phantom: бесплатно, без перевода денег.","v34_h2":"Он открывает вашу ссылку и блокирует точную сумму в смарт-контракте на 15 минут.","v34_h3":"Он видит первые страницы PDF с водяным знаком, 30 секунд аудио или список файлов в ZIP. Не тот файл? Он отменяет и получает цену обратно.","v34_h4":"Когда он подтверждает, вы получаете оплату, а его загрузка открывается. Если он пропал, вы забираете оплату через 15 минут.","v34_more":"Подробнее","v34_sec_t":"БЕЗОПАСНОСТЬ","v34_sec1":"Деньги хранит смарт-контракт в Solana, а не BEEXTREE.","v34_sec2":"Ваш файл остаётся в вашем Google Drive, а ссылка на него зашифрована.","v34_sec3":"Мы никогда не попросим секретную фразу вашего кошелька. Пользуйтесь только bx3.space.","v34_sec4":"Код сайта и смарт-контракта опубликован на GitHub.","v34_sec_contract":"Контракт в Solana:","v34_help":"Есть вопросы? Руководство и ответы — в нашем Telegram-боте","v34_bneed_t":"ПЕРЕД ОПЛАТОЙ","v34_bneed1":"Phantom — кошелёк Solana (бесплатное приложение).","v34_bneed2":"Валюта, указанная выше, и немного SOL на комиссии сети.","v34_bneed3":"Вы можете проверить файл до того, как платёж станет окончательным.","v34_fq1":"Нужно ли разбираться в криптовалюте?","v34_fa1":"Нет. Вам нужен Phantom — бесплатное приложение для подписи. Покупатель платит в USDC или EURC (стейблкоины, привязанные к доллару и евро) и немного SOL на комиссии сети.","v34_fq2":"Сколько это стоит?","v34_fa2":"Создать ссылку бесплатно. С каждого платежа берётся фиксированная комиссия 0,01 в USDC или EURC, её платит покупатель: вы получаете полную цену, которую указали.","v34_fq3":"Что если покупатель пропадёт после оплаты?","v34_fa3":"Платёж остаётся заблокированным в смарт-контракте. Если он не подтвердит, вы сможете забрать оплату через 15 минут в разделе «Мои выплаты» (понадобится немного SOL на комиссию сети).","v34_fq4":"Может ли покупатель скопировать мой файл во время проверки?","v34_fa4":"Он видит защищённый предпросмотр: первые страницы PDF в виде изображений с водяным знаком, 30-секундный фрагмент аудио в низком качестве (если вы не разрешили полное аудио) или список файлов в ZIP. Загрузка открывается только после выпуска платежа."},"zh":{"hero_title":"卖文件，安心收款。谁都不用先冒险。","hero_motto":"创建链接，分享，收款。","hero_sub1":"买家检查文件期间，货款存放在 Solana 智能合约中。","hero_sub2":"节拍、电子书、PDF、设计文件、模组等。USDC 或 EURC，固定 0.01 手续费由买家支付。","gen_header":"创建你的付款链接","lbl_sel_token":"你收取的币种","lbl_amount":"你收到的价格","lbl_secret":"文件链接（GOOGLE DRIVE）","hint_secret":"PDF、MP3/WAV 或 ZIP，最大 50 MB，共享方式为“知道链接的任何人”。链接保持加密：付款释放后买家才能下载。","lbl_ttl":"链接有效期","how_title":"如何运作","how_s1_t":"1. 你创建链接","how_s2_t":"2. 买家锁定付款","how_s3_t":"3. 60 秒检查文件","how_s4_t":"4. 确认：你收到款项","faq_q2":"60 秒检查如何保护双方？","b_header":"受保护的付款","b_lbl_seller":"卖家：","b_lbl_token":"币种：","b_lbl_net":"价格：","b_lbl_fee":"手续费：","b_armored_title":"60 秒检查（流式预览）：","tamper_title":"此链接似乎不完整","tamper_desc":"部分字符缺失或被更改：此链接无法使用，也无法通过它付款。请让卖家重新完整地发送链接。","v34_ban_tamper":"链接检查","v34_ban_expired":"链接已过期","v34_ban_unavail":"暂时不可用","v34_ban_blocked":"内容已被屏蔽","v34_payouts":"我的收款","v34_need_t":"你需要准备","v34_need1":"Phantom，Solana 钱包（免费应用）。","v34_need2":"放在 Google Drive 上的文件，共享方式为“知道链接的任何人”。","v34_need3":"买家使用 USDC 或 EURC 付款，并需要少量 SOL 支付网络费用。","v34_need_link":"获取 Phantom","v34_video_t":"30 秒看一次完整交易","v34_for_t":"适合谁","v34_for1_t":"音乐制作人","v34_for1_d":"在私信中卖节拍，无需先发文件。","v34_for2_t":"自由职业者","v34_for2_d":"交付最终文件，交付即收款。","v34_for3_t":"PDF 卖家","v34_for3_d":"指南、电子书、乐谱：在付款最终完成前，买家可以先看前几页。","v34_h1":"粘贴 Drive 链接，设定价格，用 Phantom 签名：免费，不动用资金。","v34_h2":"买家打开你的链接，在智能合约中锁定准确金额 15 分钟。","v34_h3":"买家看到带水印的 PDF 前几页、30 秒音频或 ZIP 内的文件列表。文件不对？取消即可拿回货款。","v34_h4":"买家确认后，你收到款项，买家的下载随即解锁。如果买家没有回应，15 分钟后由你领取款项。","v34_more":"详情","v34_sec_t":"安全","v34_sec1":"资金由 Solana 上的智能合约持有，而不是 BEEXTREE。","v34_sec2":"文件保留在你的 Google Drive 中，链接经过加密。","v34_sec3":"我们绝不会索要你的钱包助记词。请只使用 bx3.space。","v34_sec4":"网站和智能合约的代码公开在 GitHub 上。","v34_sec_contract":"Solana 上的合约：","v34_help":"有疑问？查看我们 Telegram 机器人里的指南和常见问题","v34_bneed_t":"付款前","v34_bneed1":"Phantom，Solana 钱包（免费应用）。","v34_bneed2":"上方显示的币种，以及少量用于网络费用的 SOL。","v34_bneed3":"在付款最终完成前，你可以先检查文件。","v34_fq1":"需要懂加密货币吗？","v34_fa1":"不需要。你只需用免费应用 Phantom 签名。买家使用 USDC 或 EURC（与美元和欧元挂钩的稳定币）付款，并需少量 SOL 支付网络费用。","v34_fq2":"费用是多少？","v34_fa2":"创建链接免费。每笔付款收取 0.01 USDC 或 EURC 的固定手续费，由买家支付：你收到自己设定的全额价格。","v34_fq3":"买家付款后消失怎么办？","v34_fa3":"付款会一直锁定在智能合约中。如果买家不确认，15 分钟后你可以在“我的收款”中领取（需要少量 SOL 支付网络费用）。","v34_fq4":"检查期间买家能复制我的文件吗？","v34_fa4":"买家只能看到受保护的预览：PDF 前几页的带水印图片、30 秒低音质音频片段（除非你允许完整音频）或 ZIP 内的文件列表。只有付款释放后才会解锁下载。"},"ja":{"hero_title":"ファイルの代金を安心して受け取る。誰も先に動く必要はありません。","hero_motto":"リンクを作って、共有して、受け取る。","hero_sub1":"購入者がファイルを確認する間、代金は Solana のスマートコントラクトで待機します。","hero_sub2":"ビート、電子書籍、PDF、デザインファイル、MOD など。USDC または EURC、固定手数料 0.01 は購入者が負担します。","gen_header":"支払いリンクを作成","lbl_sel_token":"受け取る通貨","lbl_amount":"受け取る金額","lbl_secret":"ファイルのリンク（GOOGLE ドライブ）","hint_secret":"PDF、MP3/WAV、ZIP（最大 50 MB）。共有設定は「リンクを知っている全員」。リンクは暗号化されたままで、支払いが解放されてから購入者はダウンロードできます。","lbl_ttl":"リンクの有効期間","how_title":"仕組み","how_s1_t":"1. リンクを作成","how_s2_t":"2. 購入者が支払いをロック","how_s3_t":"3. 60 秒でファイルを確認","how_s4_t":"4. 確認完了：代金を受け取り","faq_q2":"60 秒の確認はどのように双方を守りますか？","b_header":"保護された支払い","b_lbl_seller":"販売者：","b_lbl_token":"通貨：","b_lbl_net":"価格：","b_lbl_fee":"手数料：","b_armored_title":"60 秒の確認（ストリーミング）：","tamper_title":"このリンクは不完全なようです","tamper_desc":"一部の文字が欠けているか変更されています。このリンクは使えず、支払いもできません。販売者にリンクをもう一度、全部コピーして送ってもらってください。","v34_ban_tamper":"リンクの確認","v34_ban_expired":"リンクの期限切れ","v34_ban_unavail":"一時的に利用できません","v34_ban_blocked":"コンテンツはブロックされています","v34_payouts":"受け取り","v34_need_t":"必要なもの","v34_need1":"Phantom（Solana のウォレット、無料アプリ）。","v34_need2":"Google ドライブ上のファイル（共有設定は「リンクを知っている全員」）。","v34_need3":"購入者は USDC または EURC と、ネットワーク手数料用の少額の SOL で支払います。","v34_need_link":"Phantom を入手","v34_video_t":"30 秒で取引を見る","v34_for_t":"こんな方に","v34_for1_t":"音楽プロデューサー","v34_for1_d":"先にファイルを送らずに、DM でビートを販売。","v34_for2_t":"フリーランス","v34_for2_d":"最終ファイルを納品して、納品と同時に受け取り。","v34_for3_t":"PDF の販売者","v34_for3_d":"ガイド、電子書籍、楽譜：支払いが確定する前に、購入者は最初のページを確認できます。","v34_h1":"Drive のリンクを貼り、価格を決めて Phantom で署名：無料で、資金は動きません。","v34_h2":"購入者がリンクを開き、正確な金額をスマートコントラクトに 15 分間ロックします。","v34_h3":"透かし入りの PDF の最初のページ、30 秒の音声、または ZIP 内のファイル一覧を確認。違うファイルならキャンセルして代金を取り戻せます。","v34_h4":"購入者が確認すると代金が支払われ、ダウンロードが解除されます。応答がなければ、15 分後にあなたが受け取れます。","v34_more":"詳細","v34_sec_t":"セキュリティ","v34_sec1":"代金は BEEXTREE ではなく、Solana のスマートコントラクトが保持します。","v34_sec2":"ファイルはあなたの Google ドライブに残り、リンクは暗号化されます。","v34_sec3":"ウォレットのシークレットリカバリーフレーズを求めることは決してありません。bx3.space だけを使ってください。","v34_sec4":"サイトとスマートコントラクトのコードは GitHub で公開されています。","v34_sec_contract":"Solana 上のコントラクト：","v34_help":"ご不明な点は？Telegram ボットでガイドとよくある質問を確認できます","v34_bneed_t":"支払いの前に","v34_bneed1":"Phantom（Solana のウォレット、無料アプリ）。","v34_bneed2":"上に表示された通貨と、ネットワーク手数料用の少額の SOL。","v34_bneed3":"支払いが確定する前にファイルを確認できます。","v34_fq1":"暗号資産の知識は必要ですか？","v34_fa1":"いいえ。署名には無料アプリの Phantom が必要です。購入者は USDC または EURC（ドルとユーロに連動するステーブルコイン）と、ネットワーク手数料用の少額の SOL で支払います。","v34_fq2":"費用はいくらですか？","v34_fa2":"リンクの作成は無料です。各支払いには USDC または EURC で 0.01 の固定手数料がかかり、購入者が負担します。あなたは設定した価格を全額受け取ります。","v34_fq3":"購入者が支払い後にいなくなったら？","v34_fa3":"支払いはスマートコントラクトにロックされたままです。確認がなければ、15 分後に「受け取り」から受け取れます（ネットワーク手数料用に少額の SOL が必要です）。","v34_fq4":"確認中に購入者がファイルをコピーできますか？","v34_fa4":"購入者に表示されるのは保護されたプレビューです：PDF の最初のページの透かし入り画像、30 秒の低音質の音声（音声全体を許可した場合を除く）、または ZIP 内のファイル一覧。ダウンロードは支払いが解放されてから解除されます。"},"ar":{"hero_title":"احصل على ثمن ملفاتك. لا أحد مضطر أن يبدأ أولاً.","hero_motto":"أنشئ رابطاً، شاركه، واستلم المال.","hero_sub1":"تبقى أموال المشتري في عقد ذكي على Solana بينما يتحقق من الملف.","hero_sub2":"إيقاعات موسيقية، كتب إلكترونية، ملفات PDF، ملفات تصميم، مودات والمزيد. USDC أو EURC، ورسوم ثابتة 0.01 يدفعها المشتري.","gen_header":"أنشئ رابط الدفع الخاص بك","lbl_sel_token":"العملة التي تستلمها","lbl_amount":"السعر الذي تستلمه","lbl_secret":"رابط الملف (GOOGLE DRIVE)","hint_secret":"ملف PDF أو MP3/WAV أو ZIP حتى 50 ميغابايت، مع مشاركة «أي شخص لديه الرابط». يبقى الرابط مشفراً: لا يمكن للمشتري التحميل إلا بعد تحرير الدفع.","lbl_ttl":"مدة صلاحية الرابط","how_title":"كيف يعمل","how_s1_t":"1. تنشئ الرابط","how_s2_t":"2. يقفل المشتري الدفع","how_s3_t":"3. 60 ثانية للتحقق من الملف","how_s4_t":"4. تم التأكيد: تستلم المال","faq_q2":"كيف يحمي التحقق لمدة 60 ثانية الطرفين؟","b_header":"دفع محمي","b_lbl_seller":"البائع:","b_lbl_token":"العملة:","b_lbl_net":"السعر:","b_lbl_fee":"الرسوم:","b_armored_title":"التحقق لمدة 60 ثانية (بث):","tamper_title":"يبدو أن هذا الرابط غير مكتمل","tamper_desc":"بعض الأحرف ناقصة أو تغيّرت: لا يمكن استخدام هذا الرابط ولا الدفع من خلاله. اطلب من البائع أن يرسله مرة أخرى منسوخاً بالكامل.","v34_ban_tamper":"فحص الرابط","v34_ban_expired":"انتهت صلاحية الرابط","v34_ban_unavail":"غير متاح مؤقتاً","v34_ban_blocked":"محتوى محظور","v34_payouts":"مدفوعاتي","v34_need_t":"ما تحتاجه","v34_need1":"Phantom، محفظة Solana (تطبيق مجاني).","v34_need2":"ملفك على Google Drive مع مشاركة «أي شخص لديه الرابط».","v34_need3":"يدفع المشتري بعملة USDC أو EURC مع قليل من SOL لرسوم الشبكة.","v34_need_link":"احصل على Phantom","v34_video_t":"شاهد عملية بيع في 30 ثانية","v34_for_t":"لمن هذا","v34_for1_t":"منتجو الموسيقى","v34_for1_d":"بع إيقاعاتك في الرسائل دون أن ترسل الملف أولاً.","v34_for2_t":"المستقلون","v34_for2_d":"سلّم الملفات النهائية واستلم المال عند التسليم.","v34_for3_t":"بائعو ملفات PDF","v34_for3_d":"أدلة وكتب إلكترونية ونوتات موسيقية: يرى المشتري الصفحات الأولى قبل أن يصبح الدفع نهائياً.","v34_h1":"الصق رابط Drive، حدد السعر ووقّع عبر Phantom: مجاناً ودون تحريك أي أموال.","v34_h2":"يفتح المشتري رابطك ويقفل المبلغ المحدد في العقد الذكي لمدة 15 دقيقة.","v34_h3":"يرى الصفحات الأولى من PDF بعلامة مائية أو 30 ثانية من الصوت أو قائمة الملفات داخل ZIP. ملف خاطئ؟ يلغي ويسترد السعر.","v34_h4":"عندما يؤكد، تستلم المال ويُفتح تحميله. وإذا اختفى، تستلم أنت المبلغ بعد 15 دقيقة.","v34_more":"التفاصيل","v34_sec_t":"الأمان","v34_sec1":"الأموال يحتفظ بها عقد ذكي على Solana، وليس BEEXTREE.","v34_sec2":"يبقى ملفك في Google Drive الخاص بك والرابط مشفّر.","v34_sec3":"لن نطلب منك أبداً عبارة الاسترداد السرية لمحفظتك. استخدم bx3.space فقط.","v34_sec4":"شيفرة الموقع والعقد الذكي منشورة على GitHub.","v34_sec_contract":"العقد على Solana:","v34_help":"لديك أسئلة؟ تجد الدليل والأسئلة الشائعة في بوت Telegram الخاص بنا","v34_bneed_t":"قبل الدفع","v34_bneed1":"Phantom، محفظة Solana (تطبيق مجاني).","v34_bneed2":"العملة الموضحة أعلاه، مع قليل من SOL لرسوم الشبكة.","v34_bneed3":"يمكنك التحقق من الملف قبل أن يصبح الدفع نهائياً.","v34_fq1":"هل أحتاج إلى فهم العملات المشفرة؟","v34_fa1":"لا. تحتاج إلى Phantom، وهو تطبيق مجاني، للتوقيع. يدفع المشتري بعملة USDC أو EURC (عملات مستقرة مرتبطة بالدولار واليورو) مع قليل من SOL لرسوم الشبكة.","v34_fq2":"كم التكلفة؟","v34_fa2":"إنشاء الرابط مجاني. لكل دفعة رسوم ثابتة قدرها 0.01 بعملة USDC أو EURC يدفعها المشتري: وتستلم أنت السعر الكامل الذي حددته.","v34_fq3":"ماذا لو اختفى المشتري بعد الدفع؟","v34_fa3":"يبقى الدفع مقفلاً في العقد الذكي. إذا لم يؤكد، يمكنك استلامه بعد 15 دقيقة من «مدفوعاتي» (تحتاج إلى قليل من SOL لرسوم الشبكة).","v34_fq4":"هل يستطيع المشتري نسخ ملفي أثناء التحقق؟","v34_fa4":"يرى معاينة محمية: الصفحات الأولى من PDF كصور بعلامة مائية، أو مقطعاً صوتياً مدته 30 ثانية بجودة منخفضة (ما لم تسمح بالصوت الكامل)، أو قائمة الملفات داخل ZIP. لا يُفتح التحميل إلا بعد تحرير الدفع."}};
+  Object.keys(T).forEach((L) => Object.assign(T[L], V34.en, V34[L] || {}));
+
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const say = (key) => (T[currentLang] && T[currentLang][key]) || T.en[key] || "";
+    const mk = (tag, cls, key) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (key) {
+        e.setAttribute("data-t", key);
+        e.textContent = say(key);
+      }
+      return e;
+    };
+    const out = (a, href) => {
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    };
+    const list = (keys) => {
+      const ul = mk("ul", "v34-list");
+      keys.forEach((k) => ul.appendChild(mk("li", "", k)));
+      return ul;
+    };
+    const PHANTOM = "https://phantom.com/download";
+    const BOT = "https://t.me/BeextreeBot";
+    const REPO = "https://github.com/teatnetscroll-bit/bx3-protocol";
+
+    const creator = $("creator-view");
+    const hero = creator && creator.firstElementChild;
+    const genBox = $("gen-btn") && $("gen-btn").closest(".box");
+    const howTitle = document.querySelector('[data-t="how_title"]');
+    const howBox = howTitle && howTitle.closest(".box");
+    const faqTitle = document.querySelector('[data-t="faq_title"]');
+    const faqBox = faqTitle && faqTitle.closest(".box");
+
+    // "I miei incassi" in alto: apre il riquadro in fondo alla pagina e ci porta lì
+    if (creator && hero) {
+      const top = mk("div", "v34-top");
+      const btn = mk("button", "v34-payouts", "v34_payouts");
+      btn.type = "button";
+      btn.addEventListener("click", () => {
+        const d = document.querySelector("#claim-panel details");
+        if (!d) return;
+        d.open = true;
+        d.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      top.appendChild(btn);
+      creator.insertBefore(top, hero);
+    }
+
+    // video di 30 secondi: niente da scaricare finché non lo apri; italiano o inglese secondo la lingua
+    let refreshVideo = () => {};
+    if (hero) {
+      const det = mk("details", "v34-video");
+      det.appendChild(mk("summary", "", "v34_video_t"));
+      const box = mk("div", "v34-video-box");
+      det.appendChild(box);
+      hero.after(det);
+      let video = null;
+      const vl = () => (currentLang === "it" ? "it" : "en");
+      const load = () => {
+        if (!video) {
+          video = document.createElement("video");
+          video.controls = true;
+          video.muted = true;
+          video.playsInline = true;
+          video.setAttribute("playsinline", "");
+          video.preload = "auto";
+          box.appendChild(video);
+        }
+        if (video.dataset.l !== vl()) {
+          video.dataset.l = vl();
+          video.poster = "/media/demo-" + vl() + ".jpg";
+          video.src = "/media/demo-" + vl() + ".mp4";
+        }
+        video.setAttribute("aria-label", say("v34_video_t"));
+      };
+      const play = () => {
+        const p = video && video.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      det.addEventListener("toggle", () => {
+        if (det.open) {
+          load();
+          play();
+        } else if (video) {
+          video.pause();
+        }
+      });
+      refreshVideo = () => {
+        if (!video || video.dataset.l === vl()) return;
+        if (det.open) {
+          load();
+          play();
+        } else {
+          video.remove();
+          video = null;
+        }
+      };
+    }
+
+    // venditore: cosa serve, prima del modulo
+    if (genBox && genBox.firstElementChild) {
+      const need = mk("div", "v34-need");
+      need.appendChild(mk("div", "v34-h", "v34_need_t"));
+      need.appendChild(list(["v34_need1", "v34_need2", "v34_need3"]));
+      need.appendChild(out(mk("a", "v34-link", "v34_need_link"), PHANTOM));
+      genBox.firstElementChild.after(need);
+      const help = mk("p", "v34-help");
+      help.appendChild(out(mk("a", "", "v34_help"), BOT));
+      genBox.after(help);
+    }
+
+    // "Per chi è" prima della guida; per ogni passo una riga breve e il resto in "Dettagli"; poi "Sicurezza"
+    if (howBox && howBox.parentElement) {
+      const who = mk("div", "box p-5 v34-who");
+      who.appendChild(mk("h2", "v34-title", "v34_for_t"));
+      const cards = mk("div", "v34-cards");
+      [1, 2, 3].forEach((n) => {
+        const c = mk("div", "v34-card");
+        c.appendChild(mk("div", "v34-card-t", "v34_for" + n + "_t"));
+        c.appendChild(mk("p", "v34-card-d", "v34_for" + n + "_d"));
+        cards.appendChild(c);
+      });
+      who.appendChild(cards);
+      howBox.parentElement.insertBefore(who, howBox);
+
+      [1, 2, 3, 4].forEach((n) => {
+        const t = howBox.querySelector('[data-t="how_s' + n + '_t"]');
+        const d = howBox.querySelector('[data-t="how_s' + n + '_d"]');
+        if (!t || !d) return;
+        const short = mk("p", "v34-step", "v34_h" + n);
+        t.after(short);
+        const more = mk("details", "v34-more");
+        more.appendChild(mk("summary", "", "v34_more"));
+        short.after(more);
+        more.appendChild(d);
+      });
+
+      const sec = mk("div", "box p-5 v34-sec");
+      sec.appendChild(mk("h2", "v34-title", "v34_sec_t"));
+      sec.appendChild(list(["v34_sec1", "v34_sec2", "v34_sec3", "v34_sec4"]));
+      const row = mk("div", "v34-contract");
+      row.appendChild(mk("span", "", "v34_sec_contract"));
+      const ca = out(mk("a", "v34-link mono"), "https://solscan.io/account/" + PROGRAM_ID);
+      ca.textContent = PROGRAM_ID.slice(0, 6) + "…" + PROGRAM_ID.slice(-6);
+      ca.title = PROGRAM_ID;
+      ca.setAttribute("aria-label", "Solscan " + PROGRAM_ID);
+      row.appendChild(ca);
+      sec.appendChild(row);
+      const gh = out(mk("a", "v34-link"), REPO);
+      gh.textContent = "GitHub";
+      sec.appendChild(gh);
+      howBox.after(sec);
+    }
+
+    // 4 domande nuove in cima alle frequenti (stessa struttura: il "+" lo gestisce il codice già esistente)
+    if (faqBox) {
+      const first = faqBox.querySelector(".faq-item");
+      [1, 2, 3, 4].forEach((n) => {
+        const item = mk("div", "border-b border-zinc-800 pb-2 faq-item");
+        const b = mk("button", "w-full flex justify-between items-center text-left text-white font-semibold py-1.5 cursor-pointer faq-trigger");
+        b.type = "button";
+        b.appendChild(mk("span", "", "v34_fq" + n));
+        const plus = mk("span", "text-emerald-400 text-sm font-bold ml-2");
+        plus.textContent = "+";
+        b.appendChild(plus);
+        item.appendChild(b);
+        const c = mk("div", "faq-content pt-1");
+        c.appendChild(mk("p", "text-zinc-400 text-[11px] leading-relaxed", "v34_fa" + n));
+        item.appendChild(c);
+        faqBox.insertBefore(item, first);
+      });
+    }
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".faq-trigger").forEach((b) => {
+        const item = b.closest(".faq-item");
+        b.setAttribute("aria-expanded", "false");
+        b.addEventListener("click", () => b.setAttribute("aria-expanded", String(!!item && item.classList.contains("faq-open"))));
+      });
+    });
+
+    // acquirente: cosa serve prima di pagare, e l'aiuto sotto il pulsante
+    const avPre = $("av-warning-pre") || $("buyer-rules");
+    if (avPre) {
+      const bneed = mk("div", "v34-need v34-bneed");
+      bneed.appendChild(mk("div", "v34-h", "v34_bneed_t"));
+      bneed.appendChild(list(["v34_bneed1", "v34_bneed2", "v34_bneed3"]));
+      bneed.appendChild(out(mk("a", "v34-link", "v34_need_link"), PHANTOM));
+      avPre.before(bneed);
+    }
+    const status = $("chain-status");
+    if (status) {
+      const help = mk("p", "v34-help");
+      help.appendChild(out(mk("a", "", "v34_help"), BOT));
+      status.after(help);
+    }
+
+    // link incompleto, scaduto o non disponibile: avviso tradotto e più calmo (rosso solo se il contenuto è bloccato)
+    const tv = $("tamper-view");
+    let tmode = "";
+    const BAN = { tamper: "v34_ban_tamper", expired: "v34_ban_expired", unavailable: "v34_ban_unavail", blocked: "v34_ban_blocked" };
+    const banner = () => {
+      const b = $("tamper-banner");
+      if (tmode && b) b.textContent = say(BAN[tmode]);
+    };
+    if (tv) {
+      const st = tv.querySelector('[data-t="tamper_status"]');
+      if (st && st.parentElement) st.parentElement.classList.add("v34-hide");
+      const showTamper33 = showTamperAlertScreen;
+      showTamperAlertScreen = function (kind) {
+        tmode = kind === "expired" ? "expired" : kind === "unavailable" ? "unavailable" : kind ? "blocked" : "tamper";
+        tv.setAttribute("data-mode", tmode);
+        showTamper33(kind);
+        banner();
+      };
+    }
+
+    const prevApply4 = applyLanguage;
+    applyLanguage = function (lang) {
+      prevApply4(lang);
+      banner();
+      refreshVideo();
     };
   })();
 </script>

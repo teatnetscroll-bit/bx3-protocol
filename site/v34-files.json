@@ -1,0 +1,16 @@
+{
+ "index.html": "0e7569c3304525c10f7db7f15cdef6557b2d270f",
+ "pay/index.html": "d0d080330ffb7cecd63eb5bbebe98455f2a36338",
+ "assets/v34.css": "6fcd91b76088176d9e0592da03e6abbe21f0179a",
+ "favicon.ico": "c4f068ce742b23ccf32aac29c24f627aaf299b21",
+ "icons/favicon-48.png": "f4a2ea7af4d333f8a12ceb8193a379f269545df1",
+ "icons/favicon-192.png": "4f96a10dc878e39886472646002ae0d2cb9c2cfa",
+ "icons/apple-touch-icon.png": "3ef4495145ada8517803afcb2751987a16f6370a",
+ "og-home-v34.png": "4840ea4f4b06ddee95a2ab76308e100ce0e9aeb3",
+ "og-pay-v34.png": "6e3eb09fa459ae167ff4a839c1da94a8cab48548",
+ "media/demo-en.mp4": "9c1232850e0ab18a9f1d6146a9b247605e3e8d45",
+ "media/demo-it.mp4": "773c3f38238ad9e2a17662cd461f5c58b17d435a",
+ "media/demo-en.jpg": "f869055d90363d0c1ccd3252d746bf2a3b84de36",
+ "media/demo-it.jpg": "c622f4f754e09173be9754b625a15a06ba740e4d",
+ ".well-known/security.txt": "f2863a460ea4058b190336fde3a95b6eac4386f7"
+}
