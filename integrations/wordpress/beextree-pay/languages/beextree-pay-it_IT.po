@@ -1,0 +1,137 @@
+# Italian translation of BEEXTREE – Pay with BEEXTREE.
+# This file is distributed under the GPL-2.0-or-later license, like the plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: BEEXTREE – Pay with BEEXTREE 1.0.0\n"
+"Report-Msgid-Bugs-To: https://www.bx3.space/\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
+"PO-Revision-Date: 2026-12-07 00:00+0000\n"
+"Last-Translator: BEEXTREE\n"
+"Language: it_IT\n"
+"Language-Team: BEEXTREE\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "BEEXTREE – Pay with BEEXTREE"
+msgstr "BEEXTREE – Paga con BEEXTREE"
+
+msgid "Add the “Pay with BEEXTREE” button to your digital products. The buyer pays in USDC or EURC: the money waits in a smart contract on Solana while they check the file for 60 seconds, then the file reaches them automatically. You do not need to send anything."
+msgstr "Aggiungi il pulsante «Paga con BEEXTREE» ai tuoi prodotti digitali. Chi compra paga in USDC o EURC: i soldi restano in uno smart contract su Solana mentre controlla il file per 60 secondi, poi il file gli arriva da solo. Tu non devi mandare niente."
+
+msgid "How to add the button to a product"
+msgstr "Come aggiungere il pulsante a un prodotto"
+
+msgid "Create the payment link of the product at bx3.space and choose “No expiry” as link validity. The same link can be paid by all your customers."
+msgstr "Crea il link di pagamento del prodotto su bx3.space e scegli «Nessuna scadenza» come validità del link. Lo stesso link possono pagarlo tutti i tuoi clienti."
+
+msgid "Open the product in WooCommerce, go to the BEEXTREE tab and paste the link."
+msgstr "Apri il prodotto in WooCommerce, vai nella scheda BEEXTREE e incolla il link."
+
+msgid "Update the product: the button appears on the product page."
+msgstr "Aggiorna il prodotto: il pulsante compare nella pagina del prodotto."
+
+msgid "Create a link at bx3.space"
+msgstr "Crea un link su bx3.space"
+
+msgid "Guide for shops"
+msgstr "Guida per i negozi"
+
+msgid "Button language"
+msgstr "Lingua del pulsante"
+
+msgid "Automatic (language of the site)"
+msgstr "Automatica (lingua del sito)"
+
+msgid "Button style"
+msgstr "Stile del pulsante"
+
+msgid "Black (for light sites)"
+msgstr "Nero (per siti chiari)"
+
+msgid "White (for dark sites)"
+msgstr "Bianco (per siti scuri)"
+
+msgid "Note under the button"
+msgstr "Nota sotto il pulsante"
+
+msgid "Show a short note that explains the protected payment"
+msgstr "Mostra una breve nota che spiega il pagamento protetto"
+
+msgid "Only BEEXTREE"
+msgstr "Solo BEEXTREE"
+
+msgid "On products with a BEEXTREE link, hide “Add to cart”"
+msgstr "Nei prodotti con un link BEEXTREE, nascondi «Aggiungi al carrello»"
+
+msgid "The price stays visible: the buyer pays only with the BEEXTREE button."
+msgstr "Il prezzo resta visibile: chi compra paga solo con il pulsante BEEXTREE."
+
+msgid "Needs WooCommerce."
+msgstr "Serve WooCommerce."
+
+msgid "Preview"
+msgstr "Anteprima"
+
+msgid "On any page or post"
+msgstr "In qualsiasi pagina o articolo"
+
+msgid "Use this shortcode, with the link of the product:"
+msgstr "Usa questo shortcode, con il link del prodotto:"
+
+msgid "Short links (bx3.space/p/…) work for up to one year. For a button that never expires, use the long link: “Copy the long link” on bx3.space. In WooCommerce products the plugin switches to the long link by itself."
+msgstr "I link corti (bx3.space/p/…) funzionano fino a un anno. Per un pulsante che non scade mai usa il link lungo: «Copia il link lungo» su bx3.space. Nei prodotti WooCommerce il plugin passa da solo al link lungo."
+
+msgid "Create the payment link of this product at bx3.space, with “No expiry” as validity, then paste it here. The same link can be paid by all your customers, and the file reaches each of them automatically."
+msgstr "Crea il link di pagamento di questo prodotto su bx3.space, con validità «Nessuna scadenza», poi incollalo qui. Lo stesso link possono pagarlo tutti i tuoi clienti, e il file arriva da solo a ognuno di loro."
+
+msgid "Create a link"
+msgstr "Crea un link"
+
+msgid "BEEXTREE link"
+msgstr "Link BEEXTREE"
+
+msgid "Leave empty to remove the button."
+msgstr "Lascia vuoto per togliere il pulsante."
+
+msgid "Button active, with the permanent link."
+msgstr "Pulsante attivo, con il link permanente."
+
+msgid "Button active, with the short link: it works for up to one year. Update the product to switch to the permanent link."
+msgstr "Pulsante attivo, con il link corto: funziona fino a un anno. Aggiorna il prodotto per passare al link permanente."
+
+msgid "Open the payment page"
+msgstr "Apri la pagina di pagamento"
+
+msgid "The saved link is not valid: the button is hidden."
+msgstr "Il link salvato non è valido: il pulsante è nascosto."
+
+msgid "No link: the button is hidden."
+msgstr "Nessun link: il pulsante è nascosto."
+
+msgid "BEEXTREE link removed: the button is hidden."
+msgstr "Link BEEXTREE tolto: il pulsante è nascosto."
+
+msgid "This is not a BEEXTREE payment link, so it was not saved. Paste the link you created at bx3.space, for example https://www.bx3.space/p/…"
+msgstr "Questo non è un link di pagamento BEEXTREE, quindi non è stato salvato. Incolla il link che hai creato su bx3.space, per esempio https://www.bx3.space/p/…"
+
+msgid "This BEEXTREE link does not exist or has expired, so it was not saved. Create a new one at bx3.space, with “No expiry”."
+msgstr "Questo link BEEXTREE non esiste o è scaduto, quindi non è stato salvato. Creane uno nuovo su bx3.space, con «Nessuna scadenza»."
+
+msgid "bx3.space could not be reached, so the short link was saved: it works for up to one year. Update the product again later to switch to the permanent link."
+msgstr "bx3.space non risponde, quindi è stato salvato il link corto: funziona fino a un anno. Aggiorna di nuovo il prodotto più tardi per passare al link permanente."
+
+msgid "BEEXTREE button saved: it now appears on the product page."
+msgstr "Pulsante BEEXTREE salvato: ora compare nella pagina del prodotto."
+
+msgid "BEEXTREE: add a valid payment link, for example [beextree link=\"https://www.bx3.space/p/…\"]. Only editors see this message."
+msgstr "BEEXTREE: aggiungi un link di pagamento valido, per esempio [beextree link=\"https://www.bx3.space/p/…\"]. Questo messaggio lo vedono solo gli editori."
+
+msgid "Adds the “Pay with BEEXTREE” button to your digital products. The buyer pays in USDC or EURC on Solana, checks the file for 60 seconds and then receives it automatically."
+msgstr "Aggiunge il pulsante «Paga con BEEXTREE» ai tuoi prodotti digitali. Chi compra paga in USDC o EURC su Solana, controlla il file per 60 secondi e poi lo riceve in automatico."
+
