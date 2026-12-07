@@ -26,18 +26,4 @@
     <loc>https://www.bx3.space/pdf/</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
-  <url>
-    <loc>https://www.bx3.space/shops/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bx3.space/shops/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.bx3.space/it/negozi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bx3.space/shops/"/>
-  </url>
-  <url>
-    <loc>https://www.bx3.space/it/negozi/</loc>
-    <lastmod>2026-12-07</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.bx3.space/shops/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://www.bx3.space/it/negozi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.bx3.space/shops/"/>
-  </url>
 </urlset>
