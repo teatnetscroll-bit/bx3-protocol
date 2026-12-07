@@ -3,7 +3,7 @@
   // ============================================================================
   const NETWORK_MODE = "mainnet"; // Change to "mainnet" when deploying on Solana Mainnet
   const PROGRAM_ID = "8inswnMZZe8GRJqyaqtS7m85A2SnE6cKWiVoM7p7atHz";
-  const APP_VERSION = "v36";
+  const APP_VERSION = "v37";
   const PROTOCOL_FEE_WALLET = "GsgEoi88RCwViWuWzny7j5DCNLsPv5qwAVroeBKHb2aG";
 
   const NETWORK_CONFIG = {
