@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>BEEXTREE Cassa</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/pos/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/fonts-v33.css">
+  <link rel="stylesheet" href="/pos/pos.css">
+  <script defer src="/pos/qr.js"></script>
+  <script defer src="/pos/pos.js"></script>
+</head>
+<body>
+<div id="app">
+
+  <header class="top">
+    <div class="logo-sm"><b>BEEXTREE</b></div>
+    <div class="top-r"><span id="net-dot" class="dot"></span><span class="mono">CASSA</span></div>
+  </header>
+
+  <!-- 1) IMPORTO -->
+  <section id="s-amount" class="screen on">
+    <div class="cur-row" role="radiogroup" aria-label="Valuta">
+      <button class="cur on" data-cur="EURC" role="radio" aria-checked="true">EURC €</button>
+      <button class="cur" data-cur="USDC" role="radio" aria-checked="false">USDC $</button>
+    </div>
+    <div class="amount-box">
+      <div class="amount-label mono">IMPORTO</div>
+      <div id="amount" class="amount">0,00</div>
+      <div id="amount-cur" class="amount-cur mono">EURC</div>
+    </div>
+    <div class="keypad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button data-k="C" class="k-soft">C</button><button data-k="0">0</button><button data-k="B" class="k-soft" aria-label="Cancella">&#9003;</button>
+    </div>
+    <button id="go" class="btn-main" disabled>INCASSA</button>
+    <div class="foot mono">
+      <button id="open-hist" class="link">Ultimi incassi</button>
+      <span id="wallet-short"></span>
+      <button id="open-set" class="link">Impostazioni</button>
+    </div>
+  </section>
+
+  <!-- 2) LOGO ANIMATO -->
+  <section id="s-splash" class="screen splash" aria-label="BEEXTREE">
+    <div class="bx3-logo"><b><i style="--i:0">B</i><i style="--i:1">E</i><i style="--i:2">E</i><i style="--i:3">X</i><i style="--i:4">T</i><i style="--i:5">R</i><i style="--i:6">E</i><i style="--i:7">E</i></b></div>
+    <div class="bx3-bar"></div>
+  </section>
+
+  <!-- 3) QR -->
+  <section id="s-qr" class="screen">
+    <div class="qr-head">
+      <div class="bx3-logo glow"><b>BEEXTREE</b></div>
+      <div class="qr-amount"><span id="qr-amount">0,00</span> <span id="qr-cur" class="mono">EURC</span></div>
+    </div>
+    <div class="qr-frame"><canvas id="qr" aria-label="QR code di pagamento"></canvas></div>
+    <p class="qr-hint">Inquadra con <b>Phantom</b><br><span class="mono dim">o un altro wallet Solana</span></p>
+    <div class="wait">
+      <div class="bx3-bar wide"></div>
+      <div id="qr-status" class="mono">In attesa del pagamento…</div>
+    </div>
+    <div id="qr-warn" class="warn" hidden></div>
+    <button id="cancel" class="btn-ghost">ANNULLA</button>
+  </section>
+
+  <!-- 4) PAGAMENTO APPROVATO -->
+  <section id="s-paid" class="screen">
+    <div class="ok-circle" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M14 27 l8 8 l16 -18"/></svg></div>
+    <h1 class="ok-title">PAGAMENTO<br>APPROVATO</h1>
+    <div class="ok-amount"><span id="ok-amount">0,00</span> <span id="ok-cur" class="mono">EURC</span></div>
+    <dl class="ok-info mono">
+      <dt>Ora</dt><dd id="ok-time"></dd>
+      <dt>Da</dt><dd id="ok-from"></dd>
+      <dt>Transazione</dt><dd id="ok-sig"></dd>
+    </dl>
+    <button id="print" class="btn-ghost">STAMPA RICEVUTA</button>
+    <button id="again" class="btn-main">NUOVO INCASSO</button>
+  </section>
+
+  <!-- 4b) PAGAMENTO RIFIUTATO -->
+  <section id="s-fail" class="screen">
+    <div class="ko-circle" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M17 17 L35 35 M35 17 L17 35"/></svg></div>
+    <h1 class="ko-title">PAGAMENTO<br>RIFIUTATO</h1>
+    <div class="ok-amount"><span id="ko-amount">0,00</span> <span id="ko-cur" class="mono">EURC</span></div>
+    <p id="ko-reason" class="ko-reason"></p>
+    <button id="retry" class="btn-ghost">MOSTRA DI NUOVO IL QR</button>
+    <button id="again2" class="btn-main">NUOVO INCASSO</button>
+  </section>
+
+  <!-- 6) IMPOSTAZIONI -->
+  <section id="s-set" class="screen">
+    <h2 class="hist-title mono">IMPOSTAZIONI</h2>
+    <label class="set-l mono" for="set-header">Intestazione della ricevuta (nome, indirizzo, P.IVA)</label>
+    <textarea id="set-header" class="set-t" rows="4" maxlength="300" placeholder="Il mio negozio&#10;Via Roma 1, Milano&#10;P.IVA 01234567890"></textarea>
+    <label class="set-c"><input type="checkbox" id="set-auto"> Stampa la ricevuta da sola dopo il pagamento</label>
+    <label class="set-c"><input type="checkbox" id="set-rawbt"> Usa l'app RawBT per stampare (senza app BEEXTREE Cassa)</label>
+    <p id="set-printer" class="mono dim set-p"></p>
+    <button id="test-print" class="btn-ghost set-test">STAMPA DI PROVA</button>
+    <p class="mono dim set-p">Incasso su: <span id="set-wallet"></span></p>
+    <button id="save-set" class="btn-main">SALVA</button>
+  </section>
+
+  <!-- ricevuta per la stampa di Android (solo in stampa) -->
+  <div id="receipt" class="receipt" aria-hidden="true"></div>
+
+  <!-- 5) STORICO -->
+  <section id="s-hist" class="screen">
+    <h2 class="hist-title mono">ULTIMI INCASSI</h2>
+    <ul id="hist" class="hist"></ul>
+    <p id="hist-empty" class="mono dim">Nessun incasso su questo dispositivo.</p>
+    <button id="close-hist" class="btn-ghost">INDIETRO</button>
+  </section>
+
+</div>
+</body>
+</html>

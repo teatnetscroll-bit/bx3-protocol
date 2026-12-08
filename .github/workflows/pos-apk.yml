@@ -1,0 +1,38 @@
+name: BEEXTREE Cassa (app Android)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['pos-android/**', '.github/workflows/pos-apk.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Costruisci l'app
+        run: gradle -p pos-android assembleRelease --no-daemon
+      - name: Rinomina
+        run: cp pos-android/app/build/outputs/apk/release/app-release.apk BEEXTREE-Cassa.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BEEXTREE-Cassa
+          path: BEEXTREE-Cassa.apk
+      - name: Pubblica come release (da scaricare direttamente sul POS)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="cassa-${{ github.run_number }}"
+          gh release create "$TAG" BEEXTREE-Cassa.apk --title "BEEXTREE Cassa ($TAG)" \
+            --notes "App per SUNMI V2s: apre https://bx3.space/pos/ e stampa la ricevuta non fiscale sulla stampante interna." --latest

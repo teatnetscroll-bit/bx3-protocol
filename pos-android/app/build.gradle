@@ -1,0 +1,28 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'space.bx3.cassa'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'space.bx3.cassa'
+        minSdk 24          // SUNMI V2s: Android 7.1
+        targetSdk 34
+        versionCode 40
+        versionName '1.0 (sito v40)'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

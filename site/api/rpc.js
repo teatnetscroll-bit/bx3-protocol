@@ -76,6 +76,15 @@ const RULES = {
       (isObj(p[1]) &&
         Object.keys(p[1]).every((k) => k === 'searchTransactionHistory') &&
         (p[1].searchTransactionHistory === undefined || typeof p[1].searchTransactionHistory === 'boolean'))),
+  // v40 (cassa POS): leggere UNA transazione già fatta, per controllare importo e destinatario dell'incasso.
+  getTransaction: (p) =>
+    p.length === 2 &&
+    typeof p[0] === 'string' && SIG.test(p[0]) &&
+    isObj(p[1]) &&
+    Object.keys(p[1]).every((k) => ['commitment', 'encoding', 'maxSupportedTransactionVersion'].includes(k)) &&
+    p[1].encoding === 'jsonParsed' &&
+    p[1].maxSupportedTransactionVersion === 0 &&
+    (p[1].commitment === undefined || p[1].commitment === 'confirmed' || p[1].commitment === 'finalized'),
   // Solo l'elenco degli escrow di un venditore: nostro programma + dimensione 113 + un filtro sul portafoglio.
   getProgramAccounts: (p) => {
     if (p.length !== 2 || p[0] !== PROGRAM_ID || !isObj(p[1])) return false;
