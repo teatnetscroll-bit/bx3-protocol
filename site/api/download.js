@@ -7,7 +7,7 @@
 // connessione viene interrotta, il browser segna il download come fallito e un file diverso non arriva mai completo.
 import crypto from 'node:crypto';
 import { openToken, httpError } from './_lib/token.js';
-import { openDriveFile, MAX_BYTES } from './_lib/drive.js';
+import { openDriveFile, sanitizeName, MAX_BYTES } from './_lib/drive.js';
 
 // Aspetta che il buffer di scrittura si svuoti (o che la connessione si chiuda).
 function drained(res) {
@@ -31,7 +31,7 @@ export default async function handler(req, res) {
     const x = claims.x || {};
     if (!x.h) throw httpError(401, 'invalid token');
     const upstream = await openDriveFile(claims.u);
-    const name = String(x.fn || 'file');
+    const name = sanitizeName(x.fn || 'file'); // v55: niente caratteri invisibili o che invertono il nome
     res.status(200);
     res.setHeader('Content-Type', 'application/octet-stream');
     const len = upstream.headers.get('content-length');

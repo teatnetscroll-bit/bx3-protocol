@@ -48,18 +48,28 @@ export function listZip(buf, maxEntries = 200) {
 }
 
 // Estensioni di file eseguibili o di script che girano da soli sul computer.
+// v55: in più i formati che su Windows/macOS/Linux eseguono o installano qualcosa con un doppio clic e che si usano
+// per diffondere virus (console MMC, comandi di Esplora risorse, guide .chm, script .jse/.wsc, pacchetti di installazione
+// moderni come .msi già bloccato: .msix/.appx/.appinstaller, ClickOnce, .pkg di macOS, AppImage di Linux).
 export const EXEC_EXTS = new Set([
   'exe', 'dll', 'scr', 'com', 'bat', 'cmd', 'msi', 'msp', 'ps1', 'psm1',
-  'vbs', 'vbe', 'wsf', 'wsh', 'hta', 'pif', 'cpl', 'lnk', 'reg'
+  'vbs', 'vbe', 'wsf', 'wsh', 'hta', 'pif', 'cpl', 'lnk', 'reg',
+  'msc', 'scf', 'chm', 'jse', 'wsc', 'gadget', 'application',
+  'msix', 'msixbundle', 'appx', 'appxbundle', 'appinstaller', 'pkg', 'mpkg', 'appimage'
 ]);
 
+// v55: estensioni fino a 16 caratteri (prima 8: ".appinstaller" o ".msixbundle" sfuggivano al controllo).
 export function extOf(name) {
-  const m = /\.([A-Za-z0-9]{1,8})\s*$/.exec(String(name || ''));
+  const m = /\.([A-Za-z0-9]{1,16})\s*$/.exec(String(name || ''));
   return m ? m[1].toLowerCase() : '';
 }
 
 // Archivi che non sappiamo aprire: se ce n'è uno dentro lo ZIP, diciamo all'acquirente che non è ispezionabile.
-const OPAQUE_ARCHIVES = new Set(['rar', '7z', 'gz', 'tgz', 'tar', 'bz2', 'xz', 'cab', 'iso', 'lzh', 'ace']);
+// v55: anche le immagini disco .vhd, .vhdx e .dmg, usate per far arrivare programmi senza i controlli del sistema
+// (.img no: molte mod di giochi contengono file .img che sono semplici archivi di dati).
+export const OPAQUE_ARCHIVES = new Set([
+  'rar', '7z', 'gz', 'tgz', 'tar', 'bz2', 'xz', 'zst', 'cab', 'iso', 'lzh', 'ace', 'vhd', 'vhdx', 'dmg'
+]);
 const DOS_STUB = Buffer.from('This program cannot be run in DOS mode', 'latin1');
 
 const NEST_MAX_DEPTH = 2;             // ZIP dentro ZIP dentro ZIP: oltre, "non ispezionabile"

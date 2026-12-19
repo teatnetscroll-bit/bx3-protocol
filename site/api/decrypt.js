@@ -5,9 +5,9 @@ import crypto from 'node:crypto';
 import { httpError, issueToken, openToken } from './_lib/token.js';
 import {
   fetchEscrowData, assertEscrowMatchesDeal, assertEscrowBoundToDeal, assertReleaseTx, findRelease,
-  escrowCreatedAt, dealSeed, dealStateAddress, b58decode32, ESCROW_DURATION, PREVIEW_MAX_AGE
+  escrowCreatedAt, dealSeed, dealStateAddress, b58decode32, payTerms, ESCROW_DURATION, PREVIEW_MAX_AGE
 } from './_lib/escrow.js';
-import { fingerprint, sanitizeName } from './_lib/drive.js';
+import { fingerprint, sanitizeName, stripBidi } from './_lib/drive.js';
 import { vaultKeys } from './_lib/keys.js';
 import { isKnownMalware } from './_lib/virus.js';
 import { scanFile, isBlocked } from './_lib/scan.js';
@@ -112,13 +112,24 @@ const PREVIEW_HOSTS = (process.env.PREVIEW_HOSTS ||
   'drive.google.com,docs.google.com,youtube.com,youtu.be,soundcloud.com,vimeo.com,dropbox.com,imgur.com')
   .split(/[\s,;]+/).map((h) => h.trim().toLowerCase()).filter(Boolean);
 
-function previewAllowed(href) {
+// v55: pagine di "reindirizzamento" degli host ammessi, che portano a un sito QUALSIASI
+// (es. docs.google.com/url?q=https://sito-falso, youtube.com/redirect?q=...): mai ammesse.
+function redirectPage(h, pathname) {
+  const first = String(pathname || '').split('/')[1] || '';
+  const f = first.toLowerCase();
+  if ((h === 'google.com' || h.endsWith('.google.com')) && f === 'url') return true;
+  if ((h === 'youtube.com' || h.endsWith('.youtube.com')) && (f === 'redirect' || f === 'attribution_link')) return true;
+  return false;
+}
+
+export function previewAllowed(href) {
   try {
     const u = new URL(href);
     if (u.protocol !== 'https:' || u.username || u.password) return false;
     const h = u.hostname.toLowerCase();
     // Google Forms: moduli interattivi (il modo più comune per fare phishing con un link "di Google"): mai ammessi.
     if (h === 'docs.google.com' && /^\/(a\/[^/]+\/)?forms(\/|$)/i.test(u.pathname)) return false;
+    if (redirectPage(h, u.pathname)) return false;
     return PREVIEW_HOSTS.some((a) => h === a || h.endsWith('.' + a));
   } catch {
     return false;
@@ -150,9 +161,12 @@ function driveFileId(href) {
 }
 
 // `seed`: il client lo usa per creare l'account dell'escrow a un indirizzo legato a questo file.
+// v55: la descrizione arriva senza i caratteri che invertono il testo; un'anteprima che oggi non sarebbe più ammessa
+// (host tolto dall'elenco, pagina di reindirizzamento) non si mostra, anche nei link creati prima.
 function publicDeal(d) {
+  const prev = d.prev === NO_PREVIEW || !previewAllowed(d.prev) ? '' : d.prev;
   return {
-    id: d.id, w: d.w, amt: d.amt, tok: d.tok, desc: d.desc, prev: d.prev === NO_PREVIEW ? '' : d.prev, k: d.k, sz: d.sz, fp: !!d.fp,
+    id: d.id, w: d.w, amt: d.amt, tok: d.tok, desc: stripBidi(d.desc), prev, k: d.k, sz: d.sz, fp: !!d.fp,
     fl: Array.isArray(d.fl) ? d.fl : [], exp: d.exp || 0, seed: dealSeed(d)
   };
 }
@@ -201,8 +215,10 @@ async function assertFileUnchanged(url, hash) {
   if (!ok) throw httpError(409, 'file changed');
 }
 
+// v55: `pay` = venditore, prezzo e token del deal. Sta dentro i codici di sblocco (cifrati: il client non li può
+// cambiare) e serve a controllare che la prova di pagamento abbia pagato PROPRIO questo venditore, almeno questo prezzo.
 function tokenExtra(d) {
-  return { h: d.h, sz: d.sz, k: d.k, mime: d.mime, fp: !!d.fp, fn: d.fn };
+  return { h: d.h, sz: d.sz, k: d.k, mime: d.mime, fp: !!d.fp, fn: sanitizeName(d.fn || 'file'), pay: payTerms(d) };
 }
 
 // Recupero del download senza il codice di sblocco (pagina ricaricata, telefono cambiato...).
@@ -217,7 +233,7 @@ async function recoverPurchase(body) {
   const state = dealStateAddress(buyerBytes, deal);
   const ts = Number(body.ts);
   assertWalletSignature(buyerBytes, `BX3-recover:${state}:${ts}`, ts, body.sig);
-  const rel = await findRelease(state, buyer);
+  const rel = await findRelease(state, buyer, payTerms(deal)); // v55: solo un rilascio che ha pagato il venditore
   if (nowSec() - rel.blockTime > RECOVERY_WINDOW) throw httpError(410, 'recovery window closed');
   // Link con scadenza: conta il momento del PAGAMENTO (come allo sblocco). Se la creazione dell'escrow non si
   // vede nella cronologia si ripiega sul rilascio, che di norma la segue di pochi minuti.
@@ -232,6 +248,7 @@ async function recoverPurchase(body) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-BX3-Version', 'v55'); // per controllare dall'esterno quale versione del server risponde
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
   try {
@@ -338,7 +355,8 @@ export default async function handler(req, res) {
       if (typeof body.dlToken === 'string' && body.dlToken) {
         const claims = openToken(body.dlToken, 'dl');
         if (!(claims.es === 'SANDBOX' && sandboxAllowed())) {
-          await assertReleaseTx(String(body.signature || ''), claims.es);
+          // v55: il rilascio deve aver pagato il venditore di questo deal (dati cifrati nel codice di sblocco).
+          await assertReleaseTx(String(body.signature || ''), claims.es, claims.x && claims.x.pay);
         }
         src = { u: claims.u, es: claims.es, wm: claims.wm, x: claims.x };
       } else {
@@ -351,7 +369,7 @@ export default async function handler(req, res) {
         // v29: 10 minuti, così dal browser di Phantom (che non scarica file) si fa in tempo ad aprirlo in Chrome/Safari
         secretUrl: src.u, escrowState: src.es, label: src.wm, ttlSec: 600, purpose: 'fdl', extra: src.x
       });
-      return res.status(200).json({ ok: true, downloadUrl: '/api/download?t=' + encodeURIComponent(fileToken), fileName: src.x.fn });
+      return res.status(200).json({ ok: true, downloadUrl: '/api/download?t=' + encodeURIComponent(fileToken), fileName: sanitizeName(src.x.fn || 'file') });
     }
 
     throw httpError(400, 'unknown action');

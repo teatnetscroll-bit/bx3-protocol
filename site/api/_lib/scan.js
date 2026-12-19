@@ -10,7 +10,7 @@
 //   BLOCKED_SHA256   impronte (SHA-256) di file da vietare, separate da virgola/spazio/a capo
 //   BLOCKED_WALLETS  wallet venditore da vietare, separati da virgola/spazio/a capo
 //   ALLOW_EXECUTABLES=1  consente gli eseguibili diretti (restano segnalati all'acquirente)
-import { zipSummary, extOf, EXEC_EXTS } from './zipdir.js';
+import { zipSummary, extOf, EXEC_EXTS, OPAQUE_ARCHIVES } from './zipdir.js';
 
 // Stringa di prova standard degli antivirus (innocua). Costruita a pezzi per non farla scambiare
 // per un file infetto mentre si scarica o si carica questo codice.
@@ -67,6 +67,30 @@ function hasPdfName(buf, name) {
   return false;
 }
 
+// v55: file venduti DA SOLI (non dentro uno ZIP).
+// - Scorciatoie e file di installazione che fanno partire altro: bloccati come gli eseguibili.
+const DIRECT_BLOCK_EXTS = new Set(['url', 'website', 'inf']);
+// - Script per il browser o per Windows (.js si apre con un doppio clic): l'acquirente viene avvisato ("contenuti attivi").
+const DIRECT_SCRIPT_EXTS = new Set(['js', 'mjs']);
+// - Pagine web e SVG: avviso solo se dentro ci sono davvero script, eventi o reindirizzamenti.
+const DIRECT_PAGE_EXTS = new Set(['html', 'htm', 'xhtml', 'shtml', 'svg', 'mht', 'mhtml']);
+const ACTIVE_PAGE =
+  /<script|javascript:|<iframe|<object|<embed|http-equiv\s*=\s*["']?refresh|\son(?:load|error|click|dblclick|mouse\w+|pointer\w+|key\w+|focus\w*|blur|submit|change|input|touch\w+|animation\w+|transition\w+|begin|toggle|wheel|drag\w*|drop|copy|paste|beforeunload|unload|pageshow|hashchange|message|resize|scroll|show|play\w*)\s*=/i;
+
+// Archivi e immagini disco che il server non sa aprire, riconosciuti dai primi byte (anche se il nome dice ".pdf").
+function opaqueArchiveMagic(b) {
+  if (b.length >= 6 && b.subarray(0, 6).toString('latin1') === 'Rar!\x1a\x07') return true; // RAR
+  if (b.length >= 6 && b[0] === 0x37 && b[1] === 0x7a && b[2] === 0xbc && b[3] === 0xaf && b[4] === 0x27 && b[5] === 0x1c) return true; // 7z
+  if (b.length >= 2 && b[0] === 0x1f && b[1] === 0x8b) return true; // gzip
+  if (b.length >= 6 && b[0] === 0xfd && b.subarray(1, 6).toString('latin1') === '7zXZ\x00') return true; // xz
+  if (b.length >= 3 && b.subarray(0, 3).toString('latin1') === 'BZh') return true; // bzip2
+  if (b.length >= 4 && b.subarray(0, 4).toString('latin1') === 'MSCF') return true; // cab
+  if (b.length >= 4 && b.readUInt32LE(0) === 0xfd2fb528) return true; // zstd
+  if (b.length >= 0x8006 && b.subarray(0x8001, 0x8006).toString('latin1') === 'CD001') return true; // ISO
+  if (b.length >= 8 && b.subarray(0, 8).toString('latin1') === 'vhdxfile') return true; // VHDX
+  return false;
+}
+
 // Restituisce { block: null | 'malware' | 'executable', flags: ['exe'|'enc'|'bomb'|'act', ...] }
 export function scanFile({ buf, kind, name, sha256 }) {
   if (buf.indexOf(EICAR) !== -1) return { block: 'malware', flags: [] };
@@ -76,10 +100,17 @@ export function scanFile({ buf, kind, name, sha256 }) {
 
   if (kind !== 'zip') {
     // Eseguibile diretto: dal contenuto, dal nome o dal tipico "stub" DOS nascosto dentro altri file.
-    const isExec = execMagic(buf) || EXEC_EXTS.has(extOf(name)) || buf.indexOf(DOS_STUB) !== -1;
+    const ext = extOf(name);
+    const isExec = execMagic(buf) || EXEC_EXTS.has(ext) || DIRECT_BLOCK_EXTS.has(ext) || buf.indexOf(DOS_STUB) !== -1;
     if (isExec) {
       if (process.env.ALLOW_EXECUTABLES !== '1') return { block: 'executable', flags: [] };
       flags.add('exe');
+    }
+    if (kind === 'other') {
+      if (DIRECT_SCRIPT_EXTS.has(ext)) flags.add('act');
+      if (DIRECT_PAGE_EXTS.has(ext) && ACTIVE_PAGE.test(buf.subarray(0, 2 * MIB).toString('latin1'))) flags.add('act');
+      // Archivio o immagine disco venduti da soli: il contenuto non si può vedere, l'acquirente lo sa prima di pagare.
+      if (OPAQUE_ARCHIVES.has(ext) || opaqueArchiveMagic(buf)) flags.add('enc');
     }
   }
 

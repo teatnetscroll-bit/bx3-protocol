@@ -55,8 +55,23 @@ export function fileNameFrom(r) {
   return sanitizeName(name || 'file');
 }
 
+// v55: caratteri che invertono la direzione del testo (es. "fattura" + U+202E + "fdp.exe" si legge "fatturaexe.pdf").
+// Si tolgono dai testi mostrati all'acquirente. Lettere arabe, ebraiche ed emoji restano come sono.
+const BIDI_CONTROLS = /[\u202a-\u202e\u2066-\u2069]/g;
+export function stripBidi(s) {
+  return String(s == null ? '' : s).replace(BIDI_CONTROLS, '');
+}
+
+// Nei nomi dei file via anche i caratteri invisibili (spazi a larghezza zero, segni di direzione, trattino morbido,
+// caratteri "tag"): servono solo a far sembrare un file diverso da quello che è.
+const INVISIBLE_IN_NAMES = /[\u00ad\u061c\u180e\u200b-\u200f\u2060-\u2064\ufeff\u{e0000}-\u{e007f}]/gu;
+
 export function sanitizeName(n) {
-  const s = String(n).replace(/[\u0000-\u001f\u007f"\\/:*?<>|]/g, '_').trim().slice(0, 100);
+  const s = stripBidi(n)
+    .replace(INVISIBLE_IN_NAMES, '')
+    .replace(/[\u0000-\u001f\u007f"\\/:*?<>|]/g, '_')
+    .trim()
+    .slice(0, 100);
   return s || 'file';
 }
 

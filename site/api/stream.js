@@ -8,12 +8,21 @@ import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { Readable } from 'node:stream';
 import { openToken, httpError } from './_lib/token.js';
-import { fetchEscrowData } from './_lib/escrow.js';
+import { fetchEscrowData, assertEscrowMatchesDeal } from './_lib/escrow.js';
 import { openDriveFile, fingerprint, MAX_BYTES } from './_lib/drive.js';
 import { listZip } from './_lib/zipdir.js';
 import { makeExcerpt } from './_lib/audio.js';
 
 const MAX_VIEW = parseInt(process.env.MAX_VIEWABLE_PAGES, 10) || 40;
+// v55: del PDF si mostrano solo le PRIME pagine, come dicono i testi del sito ("solo le prime pagine"): il 30%
+// (almeno 1, al massimo MAX_VIEW). Prima un PDF fino a 40 pagine si vedeva tutto: chi paga, guarda tutto e annulla
+// entro 90 secondi si teneva il contenuto per 0,01. PREVIEW_PAGE_PERCENT su Vercel (1-100) cambia la quota.
+const PAGE_PERCENT = Math.min(100, Math.max(1, parseInt(process.env.PREVIEW_PAGE_PERCENT, 10) || 30));
+export function previewPageLimit(total, max = MAX_VIEW, percent = PAGE_PERCENT) {
+  const n = Math.floor(Number(total) || 0);
+  if (n < 1) return 0;
+  return Math.max(1, Math.min(max, Math.ceil((n * percent) / 100)));
+}
 
 let FONT_DIR;
 try {
@@ -89,7 +98,23 @@ async function openPdf(bytes) {
   return d;
 }
 
-async function renderPage(doc, n, label) {
+// v55: striscia SOTTO la pagina (non copre nulla) con quante pagine ha il PDF: chi vede "1 / 3" deve sapere che
+// il file ne ha 10, e non pensare che sia incompleto. Se non si riesce a disegnarla, la pagina esce comunque.
+function pageNote(ctx, w, y, band, text) {
+  try {
+    ctx.save();
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, y, w, band);
+    ctx.fillStyle = '#fff';
+    ctx.font = `bold ${Math.max(11, Math.round(band * 0.45))}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, w / 2, y + band / 2);
+    ctx.restore();
+  } catch {}
+}
+
+async function renderPage(doc, n, label, note = '') {
   const { createCanvas } = await loadCanvas();
   const page = await doc.getPage(n);
   try {
@@ -99,12 +124,14 @@ async function renderPage(doc, n, label) {
     const vp = page.getViewport({ scale });
     const w = Math.ceil(vp.width);
     const h = Math.ceil(vp.height);
-    const canvas = createCanvas(w, h);
+    const band = note ? Math.max(24, Math.round(w / 28)) : 0;
+    const canvas = createCanvas(w, h + band);
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillRect(0, 0, w, h + band);
     await page.render({ canvasContext: ctx, viewport: vp }).promise;
     watermark(ctx, w, h, label);
+    if (band) pageNote(ctx, w, h, band, note);
     return await canvas.encode('jpeg', 60);
   } finally {
     page.cleanup();
@@ -125,14 +152,17 @@ export default async function handler(req, res) {
     // Escrow ancora aperto e valido on-chain? (si interrompe subito dopo un rimborso)
     // (la modalità sandbox non esiste mai sulla mainnet, anche se ALLOW_SANDBOX fosse attiva per errore)
     if (!(claims.es === 'SANDBOX' && process.env.ALLOW_SANDBOX === '1' && process.env.NETWORK !== 'mainnet')) {
-      await fetchEscrowData(claims.es);
+      const data = await fetchEscrowData(claims.es);
+      // v55: l'escrow deve essere ANCORA quello pagato per questo deal (venditore, importo, token). Chi annulla e
+      // ricrea lo stesso indirizzo con 0.10 verso sé stesso perde subito l'anteprima.
+      if (x.pay) assertEscrowMatchesDeal(data, x.pay);
     }
 
     // ---- descrizione dell'anteprima
     if (req.query.meta) {
       if (x.k === 'pdf') {
         doc = await openPdf(await wholeFile(claims));
-        return res.status(200).json({ kind: 'pdf', pages: Math.min(doc.numPages, MAX_VIEW), total: doc.numPages });
+        return res.status(200).json({ kind: 'pdf', pages: previewPageLimit(doc.numPages), total: doc.numPages });
       }
       if (x.k === 'zip') {
         const l = listZip(await wholeFile(claims));
@@ -148,11 +178,12 @@ export default async function handler(req, res) {
     if (req.query.page) {
       if (x.k !== 'pdf') throw httpError(400, 'not a pdf');
       doc = await openPdf(await wholeFile(claims));
-      const limit = Math.min(doc.numPages, MAX_VIEW);
+      const limit = previewPageLimit(doc.numPages);
       const n = Number.parseInt(req.query.page, 10);
       if (!Number.isInteger(n) || n < 1 || n > limit) throw httpError(400, 'invalid page');
       const label = String(claims.wm || 'BX3').replace(/[^\w.\- ]/g, '').slice(0, 40) || 'BX3';
-      const jpg = await renderPage(doc, n, label);
+      const note = doc.numPages > limit ? `PREVIEW: FIRST ${limit} OF ${doc.numPages} PAGES` : '';
+      const jpg = await renderPage(doc, n, label, note);
       res.setHeader('Content-Type', 'image/jpeg');
       res.setHeader('Content-Length', jpg.length);
       return res.status(200).end(jpg);
