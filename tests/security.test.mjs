@@ -1,6 +1,6 @@
 // Test di sicurezza del sito (v55): attacchi del compratore e del venditore truffatore, simulati IN LOCALE.
 // Nessuna rete e nessuna transazione vera: Solana (RPC) e Google Drive sono finti, in memoria.
-// Si controlla cosa risponde il NOSTRO server. Avvio: node --test tests/
+// Si controlla cosa risponde il NOSTRO server. Avvio: node --test tests/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';

@@ -6,6 +6,9 @@
 // dice che si usa la mainnet con token reali. Questi testi vanno riletti dal legale.
 // Versione 2026-12-01-2: nell'informativa (italiano e inglese) aggiunta la riga sulle statistiche di visita anonime
 // (Vercel Web Analytics, senza cookie), testo comunicato come approvato dal titolare il 1 dicembre 2026.
+// Versione 2026-12-19-1 (v57, copia di garanzia del file): nelle condizioni, in fondo al punto 2, la frase con cui il
+// Venditore autorizza la copia cifrata per al massimo 7 giorni; nell'informativa la copia tra i dati trattati, la sua
+// durata e AWS come fornitore anche delle copie. Testo comunicato come approvato dal titolare il 19 dicembre 2026.
 //
 // Regola d'oro: se cambi anche una sola parola, cambia TERMS_VERSION. La versione e l'impronta (hash) di questi
 // testi finiscono nel messaggio che il venditore firma con il wallet e nel registro delle accettazioni: serve a
@@ -14,7 +17,7 @@
 // Il testo di riferimento è l'italiano; l'inglese è una traduzione di cortesia. L'impronta copre tutti i testi.
 import crypto from 'node:crypto';
 
-export const TERMS_VERSION = '2026-12-01-2';
+export const TERMS_VERSION = '2026-12-19-1';
 export const LEGAL_LANGS = ['it', 'en'];
 
 // Rete in cui gira il sito (scritta anche nel messaggio firmato).
@@ -26,7 +29,7 @@ const IT_TERMS = `CONDIZIONI D'USO PER CHI CREA UN LINK
 BEEXTREE (B*3) è un software che facilita lo scambio sicuro di file digitali tra due persone: chi crea il link («Venditore») e chi paga («Acquirente»). BEEXTREE non è venditore, acquirente, intermediario, agente, depositario o garante dello scambio e non è parte del contratto tra Venditore e Acquirente.
 
 2. Responsabilità di chi crea il link
-Chi crea il link è l'unico responsabile: (a) del file e dei suoi contenuti, della loro liceità e dei diritti necessari per venderli (diritto d'autore, licenze, dati personali di terzi); (b) della descrizione, dell'anteprima e del prezzo; (c) di quanto promette all'Acquirente: consegna, reclami, rimborsi, imposte, fatturazione e obblighi verso i consumatori; (d) dell'esattezza dell'indirizzo del wallet su cui riceve il pagamento. La responsabilità dei beni scambiati ricade interamente su di lui.
+Chi crea il link è l'unico responsabile: (a) del file e dei suoi contenuti, della loro liceità e dei diritti necessari per venderli (diritto d'autore, licenze, dati personali di terzi); (b) della descrizione, dell'anteprima e del prezzo; (c) di quanto promette all'Acquirente: consegna, reclami, rimborsi, imposte, fatturazione e obblighi verso i consumatori; (d) dell'esattezza dell'indirizzo del wallet su cui riceve il pagamento. La responsabilità dei beni scambiati ricade interamente su di lui. Creando il link, il Venditore autorizza BEEXTREE a fare e conservare per al massimo 7 giorni una copia cifrata del file, al solo scopo di consegnarla all'Acquirente che ha pagato.
 
 3. Fondi e regole del pagamento
 I pagamenti avvengono sulla blockchain Solana, tra wallet, tramite un contratto pubblico (smart contract). BEEXTREE non custodisce fondi e non può spostarli, bloccarli, annullarli o restituirli. Il contratto applica queste regole: l'Acquirente blocca nel contratto l'importo più la commissione di protocollo (0,01); può annullare e riavere l'importo, meno la commissione, solo entro 90 secondi; poi il pagamento va al Venditore quando l'Acquirente lo conferma o, comunque, dopo 15 minuti. Non esiste un arbitro né un servizio che possa annullare o rimborsare un pagamento: le operazioni sulla blockchain sono definitive.
@@ -54,6 +57,7 @@ const IT_PRIVACY = `INFORMATIVA PRIVACY (art. 13 GDPR)
 Quali dati trattiamo
 - Indirizzo pubblico del wallet del Venditore e, per ogni link creato, la firma di accettazione, la data e l'ora, la versione e l'impronta (hash) dei testi accettati e l'impronta dei dati del link.
 - Il pacchetto del link (descrizione, importo, wallet, indirizzo del file), conservato in forma cifrata dentro il link e, se si usa il link corto, nel database.
+- Una copia cifrata del file acquistato, fatta poco prima che l'Acquirente confermi il pagamento al Venditore, per consegnargli il file anche se il Venditore lo toglie o lo cambia su Google Drive.
 - Dati tecnici (indirizzo IP, orari, errori) nei registri dei server, per sicurezza e funzionamento.
 - Statistiche di visita anonime (pagine viste, sito di provenienza, paese, tipo di dispositivo), raccolte da Vercel Web Analytics senza cookie, per capire come viene usato il sito (art. 6.1.f GDPR).
 - Le operazioni sulla blockchain Solana sono pubbliche e non dipendono da BEEXTREE.
@@ -69,11 +73,12 @@ Il conferimento dei dati è necessario per creare il link: senza la firma non si
 Per quanto tempo
 - Registro delle accettazioni: 10 anni.
 - Link corto nel database: fino alla scadenza del link più 7 giorni (al massimo un anno per i link senza scadenza).
+- Copia cifrata del file acquistato: al massimo 7 giorni, poi viene cancellata automaticamente.
 - Registri tecnici: per il tempo previsto dal fornitore dell'hosting.
 I dati scritti sulla blockchain sono pubblici e non si possono cancellare.
 
 Chi li riceve
-Fornitori tecnici che trattano i dati per nostro conto: Vercel Inc. (hosting), Amazon Web Services (database), Google (Drive, dove il Venditore conserva il file) e il fornitore del collegamento alla rete Solana. Alcuni hanno sede fuori dall'Unione europea: i trasferimenti avvengono con le garanzie previste dalla legge. Autorità, se la legge lo richiede.
+Fornitori tecnici che trattano i dati per nostro conto: Vercel Inc. (hosting), Amazon Web Services (database e copie temporanee cifrate dei file acquistati), Google (Drive, dove il Venditore conserva il file) e il fornitore del collegamento alla rete Solana. Alcuni hanno sede fuori dall'Unione europea: i trasferimenti avvengono con le garanzie previste dalla legge. Autorità, se la legge lo richiede.
 
 I tuoi diritti
 Puoi chiedere accesso, rettifica, cancellazione, limitazione, opposizione e portabilità. La cancellazione può essere limitata quando i dati servono a far valere o difendere un diritto o per obbligo di legge, e non è possibile per i dati scritti sulla blockchain. Puoi proporre reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).`;
@@ -86,7 +91,7 @@ The Italian text is the reference version; this English text is a courtesy trans
 BEEXTREE (B*3) is software that makes the secure exchange of digital files between two people easier: the person who creates the link (the "Seller") and the person who pays (the "Buyer"). BEEXTREE is not a seller, buyer, broker, agent, custodian or guarantor of the exchange and is not a party to the contract between Seller and Buyer.
 
 2. Responsibility of whoever creates the link
-The person who creates the link is solely responsible for: (a) the file and its contents, their lawfulness and the rights needed to sell them (copyright, licences, third-party personal data); (b) the description, the preview and the price; (c) what is promised to the Buyer: delivery, complaints, refunds, taxes, invoicing and consumer obligations; (d) the accuracy of the wallet address that receives the payment. Responsibility for the goods exchanged rests entirely with the Seller.
+The person who creates the link is solely responsible for: (a) the file and its contents, their lawfulness and the rights needed to sell them (copyright, licences, third-party personal data); (b) the description, the preview and the price; (c) what is promised to the Buyer: delivery, complaints, refunds, taxes, invoicing and consumer obligations; (d) the accuracy of the wallet address that receives the payment. Responsibility for the goods exchanged rests entirely with the Seller. By creating the link, the Seller authorizes BEEXTREE to make and keep, for no more than 7 days, an encrypted copy of the file, for the sole purpose of delivering it to the Buyer who has paid.
 
 3. Funds and payment rules
 Payments take place on the Solana blockchain, wallet to wallet, through a public contract (smart contract). BEEXTREE does not hold funds and cannot move, freeze, cancel or return them. The contract applies these rules: the Buyer locks the amount plus the protocol fee (0.01) in the contract; the Buyer can cancel and get the amount back, minus the fee, only within 90 seconds; after that the payment goes to the Seller when the Buyer confirms it or, in any case, after 15 minutes. There is no arbiter and no service that can cancel or refund a payment: blockchain operations are final.
@@ -116,6 +121,7 @@ The Italian text is the reference version.
 What data we process
 - The public wallet address of the Seller and, for each link created, the acceptance signature, date and time, version and hash of the accepted texts and the hash of the link data.
 - The link package (description, amount, wallet, file address), kept in encrypted form inside the link and, if the short link is used, in the database.
+- An encrypted copy of the purchased file, made shortly before the Buyer confirms the payment to the Seller, so that the file can be delivered even if the Seller removes or changes it on Google Drive.
 - Technical data (IP address, times, errors) in the server logs, for security and operation.
 - Anonymous visit statistics (pages viewed, referring site, country, device type), collected by Vercel Web Analytics without cookies, to understand how the site is used (Art. 6.1.f GDPR).
 - Operations on the Solana blockchain are public and do not depend on BEEXTREE.
@@ -131,11 +137,12 @@ Providing the data is necessary to create the link: without the signature it is 
 For how long
 - Register of acceptances: 10 years.
 - Short link in the database: until the link expires plus 7 days (at most one year for links without an expiry).
+- Encrypted copy of the purchased file: 7 days at most, then it is deleted automatically.
 - Technical logs: for the period set by the hosting provider.
 Data written on the blockchain is public and cannot be deleted.
 
 Who receives it
-Technical providers that process data on our behalf: Vercel Inc. (hosting), Amazon Web Services (database), Google (Drive, where the Seller keeps the file) and the provider of the connection to the Solana network. Some are based outside the European Union: transfers take place with the safeguards required by law. Authorities, where the law requires it.
+Technical providers that process data on our behalf: Vercel Inc. (hosting), Amazon Web Services (database and temporary encrypted copies of purchased files), Google (Drive, where the Seller keeps the file) and the provider of the connection to the Solana network. Some are based outside the European Union: transfers take place with the safeguards required by law. Authorities, where the law requires it.
 
 Your rights
 You may request access, rectification, erasure, restriction, objection and portability. Erasure may be limited where the data is needed to establish or defend a legal claim or to meet a legal obligation, and it is not possible for data written on the blockchain. You may lodge a complaint with the Italian data protection authority (www.garanteprivacy.it).`;

@@ -12,6 +12,7 @@ import { vaultKeys } from './_lib/keys.js';
 import { isKnownMalware } from './_lib/virus.js';
 import { scanFile, isBlocked } from './_lib/scan.js';
 import { verifyAcceptance, recordAcceptance } from './_lib/terms.js';
+import { copiesEnabled, hasCopy, saveCopy } from './_lib/copies.js';
 
 const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
 
@@ -194,25 +195,45 @@ async function isIntact(deal) {
 // ricontrolla comunque l'impronta mentre scarica, vedi download.js.)
 const FRESH_TTL = 15000;
 const freshCache = new Map(); // `${hash}|${url}` -> { t, ok }
-async function assertFileUnchanged(url, hash) {
-  if (!hash) throw httpError(401, 'invalid token');
-  const key = hash + '|' + url;
-  const hit = freshCache.get(key);
-  if (hit && Date.now() - hit.t < FRESH_TTL) {
-    if (!hit.ok) throw httpError(409, 'file changed');
-    return;
-  }
+function remember(url, hash, ok) {
+  freshCache.set(hash + '|' + url, { t: Date.now(), ok });
+  if (freshCache.size > 100) freshCache.clear();
+}
+// v57: legge il file FRESCO da Drive e ne controlla l'impronta. `keep` = restituisce anche i byte (per la copia).
+async function freshRead(url, hash, keep) {
   let f;
   try {
-    f = await fingerprint(url);
+    f = await fingerprint(url, keep);
   } catch (e) {
     if (e && e.status === 413) f = { sha256: '' }; // ora è molto più grande: non è più quello
     else throw httpError(502, 'file unavailable'); // errore passeggero: non si ricorda
   }
   const ok = f.sha256 === hash;
-  freshCache.set(key, { t: Date.now(), ok });
-  if (freshCache.size > 100) freshCache.clear();
+  remember(url, hash, ok);
   if (!ok) throw httpError(409, 'file changed');
+  return f.buffer;
+}
+async function assertFileUnchanged(url, hash) {
+  if (!hash) throw httpError(401, 'invalid token');
+  const hit = freshCache.get(hash + '|' + url);
+  if (hit && Date.now() - hit.t < FRESH_TTL) {
+    if (!hit.ok) throw httpError(409, 'file changed');
+    return;
+  }
+  await freshRead(url, hash, false);
+}
+
+// v57: COPIA DI GARANZIA (vedi _lib/copies.js). true = per questo pagamento c'è una copia cifrata del file giusto:
+// il download non dipende più da Drive (il venditore non può più togliere o cambiare il file dopo il rilascio).
+// La copia si CREA solo da qui, cioè con il codice di sblocco: pochi minuti dopo il pagamento, mai giorni dopo.
+// Se il file su Drive non è più quello impegnato: 409, come prima. Se AWS non risponde: false, e si va avanti come
+// prima della v57 (controllo su Drive).
+async function ensureCopy(es, url, hash) {
+  if (!hash) throw httpError(401, 'invalid token');
+  if (!copiesEnabled() || !es || es === 'SANDBOX') return false;
+  if (await hasCopy(es, hash)) return true;
+  const bytes = await freshRead(url, hash, true);
+  return saveCopy(es, hash, bytes);
 }
 
 // v55: `pay` = venditore, prezzo e token del deal. Sta dentro i codici di sblocco (cifrati: il client non li può
@@ -248,7 +269,7 @@ async function recoverPurchase(body) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  res.setHeader('X-BX3-Version', 'v55'); // per controllare dall'esterno quale versione del server risponde
+  res.setHeader('X-BX3-Version', 'v57'); // per controllare dall'esterno quale versione del server risponde
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
 
   try {
@@ -346,12 +367,16 @@ export default async function handler(req, res) {
       // Poco prima di rilasciare il pagamento: il file è ancora quello che hai verificato? (controllo fresco)
       // Serve il codice di sblocco: lo ha solo chi ha pagato, quindi non è usabile per martellare Drive.
       const claims = openToken(body.dlToken, 'dl');
-      await assertFileUnchanged(claims.u, claims.x && claims.x.h);
-      return res.status(200).json({ ok: true });
+      const hash = claims.x && claims.x.h;
+      // v57: è l'ultimo momento prima del rilascio: qui si fa la copia di garanzia (una volta sola).
+      const copy = await ensureCopy(claims.es, claims.u, hash);
+      if (!copy) await assertFileUnchanged(claims.u, hash);
+      return res.status(200).json({ ok: true, copy });
     }
 
     if (action === 'download') {
       let src; // { u, es, wm, x }
+      let withToken = false;
       if (typeof body.dlToken === 'string' && body.dlToken) {
         const claims = openToken(body.dlToken, 'dl');
         if (!(claims.es === 'SANDBOX' && sandboxAllowed())) {
@@ -359,15 +384,20 @@ export default async function handler(req, res) {
           await assertReleaseTx(String(body.signature || ''), claims.es, claims.x && claims.x.pay);
         }
         src = { u: claims.u, es: claims.es, wm: claims.wm, x: claims.x };
+        withToken = true;
       } else {
         src = await recoverPurchase(body); // senza codice di sblocco: pagamento on-chain + firma del wallet
       }
-      // Mai consegnare un file diverso da quello verificato (ricontrollato anche mentre scarica, vedi download.js).
-      await assertFileUnchanged(src.u, src.x && src.x.h);
+      const hash = src.x && src.x.h;
+      // v57: se c'è la copia di garanzia il file arriva da lì, anche se su Drive è stato tolto o cambiato.
+      // Con il codice di sblocco (pochi minuti dopo il pagamento) la copia si crea se manca; col recupero si usa solo se c'è.
+      const copy = withToken ? await ensureCopy(src.es, src.u, hash) : await hasCopy(src.es, hash);
+      // Senza copia: mai consegnare un file diverso da quello verificato (ricontrollato anche mentre scarica, vedi download.js).
+      if (!copy) await assertFileUnchanged(src.u, hash);
       // Il file passa dal nostro server: il link di Drive non arriva mai al browser.
       const fileToken = issueToken({
         // v29: 10 minuti, così dal browser di Phantom (che non scarica file) si fa in tempo ad aprirlo in Chrome/Safari
-        secretUrl: src.u, escrowState: src.es, label: src.wm, ttlSec: 600, purpose: 'fdl', extra: src.x
+        secretUrl: src.u, escrowState: src.es, label: src.wm, ttlSec: 600, purpose: 'fdl', extra: copy ? { ...src.x, c: 1 } : src.x
       });
       return res.status(200).json({ ok: true, downloadUrl: '/api/download?t=' + encodeURIComponent(fileToken), fileName: sanitizeName(src.x.fn || 'file') });
     }
