@@ -2,16 +2,18 @@
 // GET /api/stream?token=...&page=N      -> PDF: JPEG della pagina N con watermark
 // GET /api/stream?token=...&excerpt=1   -> audio: estratto breve a bassa qualità con segnale acustico
 // GET /api/stream?token=...&media=1     -> audio completo (SOLO se il venditore ha scelto "anteprima completa")
+// GET /api/stream?token=...&clip=1      -> v58: video: i primi 15 secondi a bassa qualità con filigrana
 // Il client non riceve mai l'URL del file originale.
-import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { Readable } from 'node:stream';
 import { openToken, httpError } from './_lib/token.js';
 import { fetchEscrowData, assertEscrowMatchesDeal } from './_lib/escrow.js';
-import { openDriveFile, fingerprint, MAX_BYTES } from './_lib/drive.js';
+import { openDriveFile, fingerprint, hasVideoTrack, MAX_BYTES } from './_lib/drive.js';
 import { listZip } from './_lib/zipdir.js';
 import { makeExcerpt } from './_lib/audio.js';
+import { loadCanvas, fontFamily, FONT_DIR } from './_lib/canvas.js';
+import { makeVideoExcerpt, CLIP_SECONDS } from './_lib/video.js';
 
 const MAX_VIEW = parseInt(process.env.MAX_VIEWABLE_PAGES, 10) || 40;
 // v55: del PDF si mostrano solo le PRIME pagine, come dicono i testi del sito ("solo le prime pagine"): il 30%
@@ -22,14 +24,6 @@ export function previewPageLimit(total, max = MAX_VIEW, percent = PAGE_PERCENT) 
   const n = Math.floor(Number(total) || 0);
   if (n < 1) return 0;
   return Math.max(1, Math.min(max, Math.ceil((n * percent) / 100)));
-}
-
-let FONT_DIR;
-try {
-  const require = createRequire(import.meta.url);
-  FONT_DIR = path.join(path.dirname(require.resolve('pdfjs-dist/package.json')), 'standard_fonts') + path.sep;
-} catch {
-  FONT_DIR = undefined;
 }
 
 // cache brevi in memoria (per istanza) per non riscaricare a ogni richiesta
@@ -56,27 +50,25 @@ async function wholeFile(claims) {
   return v;
 }
 
+// v58: è un video? Dalla v58 il tipo "video" arriva dal link. Nei link creati prima, gli MP4 erano "audio" (audio/mp4):
+// per quelli si guarda nel file se c'è una traccia video.
+async function isVideo(claims, x) {
+  if (x.k === 'video') return true;
+  if (x.k !== 'audio' || x.mime !== 'audio/mp4') return false;
+  return hasVideoTrack(await wholeFile(claims));
+}
+
 function watermark(ctx, w, h, label) {
   ctx.save();
   ctx.globalAlpha = 0.16;
   ctx.fillStyle = '#000';
-  ctx.font = `bold ${Math.max(14, Math.round(w / 22))}px sans-serif`;
+  ctx.font = `bold ${Math.max(14, Math.round(w / 22))}px ${fontFamily()}`; // v58: carattere registrato (vedi _lib/canvas.js)
   ctx.textAlign = 'center';
   ctx.translate(w / 2, h / 2);
   ctx.rotate(-Math.PI / 6);
   const step = Math.round(w / 4);
   for (let y = -h; y <= h; y += step) ctx.fillText(label, 0, y);
   ctx.restore();
-}
-
-// pdfjs deve usare le STESSE classi canvas con cui disegniamo (Path2D, DOMMatrix, ImageData),
-// altrimenti i caratteri dei font standard falliscono con "Value is none of these types".
-async function loadCanvas() {
-  const cv = await import('@napi-rs/canvas');
-  for (const k of ['Path2D', 'DOMMatrix', 'ImageData']) {
-    if (cv[k]) globalThis[k] = cv[k];
-  }
-  return cv;
 }
 
 async function openPdf(bytes) {
@@ -106,7 +98,7 @@ function pageNote(ctx, w, y, band, text) {
     ctx.fillStyle = '#000';
     ctx.fillRect(0, y, w, band);
     ctx.fillStyle = '#fff';
-    ctx.font = `bold ${Math.max(11, Math.round(band * 0.45))}px sans-serif`;
+    ctx.font = `bold ${Math.max(11, Math.round(band * 0.45))}px ${fontFamily()}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, w / 2, y + band / 2);
@@ -158,6 +150,8 @@ export default async function handler(req, res) {
       if (x.pay) assertEscrowMatchesDeal(data, x.pay);
     }
 
+    const label = String(claims.wm || 'BX3').replace(/[^\w.\- ]/g, '').slice(0, 40) || 'BX3';
+
     // ---- descrizione dell'anteprima
     if (req.query.meta) {
       if (x.k === 'pdf') {
@@ -167,6 +161,9 @@ export default async function handler(req, res) {
       if (x.k === 'zip') {
         const l = listZip(await wholeFile(claims));
         return res.status(200).json({ kind: 'zip', size: x.sz, list: l });
+      }
+      if (await isVideo(claims, x)) {
+        return res.status(200).json({ kind: 'video', seconds: CLIP_SECONDS, size: x.sz });
       }
       if (x.k === 'audio') {
         return res.status(200).json({ kind: 'audio', mode: x.fp ? 'full' : 'excerpt', size: x.sz });
@@ -181,7 +178,6 @@ export default async function handler(req, res) {
       const limit = previewPageLimit(doc.numPages);
       const n = Number.parseInt(req.query.page, 10);
       if (!Number.isInteger(n) || n < 1 || n > limit) throw httpError(400, 'invalid page');
-      const label = String(claims.wm || 'BX3').replace(/[^\w.\- ]/g, '').slice(0, 40) || 'BX3';
       const note = doc.numPages > limit ? `PREVIEW: FIRST ${limit} OF ${doc.numPages} PAGES` : '';
       const jpg = await renderPage(doc, n, label, note);
       res.setHeader('Content-Type', 'image/jpeg');
@@ -202,9 +198,25 @@ export default async function handler(req, res) {
       return res.status(200).end(mp3);
     }
 
+    // ---- v58: video, i primi CLIP_SECONDS secondi a bassa qualità con la filigrana di questo pagamento
+    if (req.query.clip) {
+      if (!(await isVideo(claims, x))) throw httpError(400, 'not a video');
+      const key = 'v:' + x.h + ':' + label;
+      let mp4 = cget(key);
+      if (!mp4) {
+        mp4 = await makeVideoExcerpt(await wholeFile(claims), label);
+        cset(key, mp4);
+      }
+      res.setHeader('Content-Type', 'video/mp4');
+      res.setHeader('Content-Length', mp4.length);
+      return res.status(200).end(mp4);
+    }
+
     // ---- audio completo (scelta esplicita del venditore: il compratore potrebbe copiarlo)
     if (req.query.media) {
       if (x.k !== 'audio' || !x.fp) throw httpError(403, 'full preview not enabled');
+      // v58: mai il file intero di un video (i link creati prima della v58 avevano gli MP4 come "audio")
+      if (await isVideo(claims, x)) throw httpError(403, 'full preview not enabled');
       const upstream = await openDriveFile(claims.u, req.headers.range);
       res.status(upstream.status === 206 ? 206 : 200);
       res.setHeader('Content-Type', x.mime || 'audio/mpeg');

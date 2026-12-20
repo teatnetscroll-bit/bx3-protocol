@@ -88,6 +88,53 @@ export function sniff(b) {
   return { kind: 'other', mime: 'application/octet-stream' };
 }
 
+// v58: MP4, MOV e M4V usano lo stesso contenitore (ISO BMFF, scatola «ftyp»): fino alla v57 erano tutti «audio».
+// È un VIDEO se dentro c'è una traccia video: moov > trak > mdia > hdlr di tipo «vide». Serve il file intero,
+// perché l'indice (moov) può stare in fondo al file.
+function eachBox(buf, start, end, fn) {
+  let p = start;
+  while (p + 8 <= end) {
+    let size = buf.readUInt32BE(p);
+    const type = buf.toString('latin1', p + 4, p + 8);
+    let head = 8;
+    if (size === 1) {
+      if (p + 16 > end) return;
+      const big = buf.readBigUInt64BE(p + 8);
+      if (big > BigInt(end - p)) return;
+      size = Number(big);
+      head = 16;
+    } else if (size === 0) {
+      size = end - p; // fino alla fine del file
+    }
+    if (size < head || p + size > end) return; // scatola rotta: ci si ferma
+    if (fn(type, p + head, p + size) === false) return;
+    p += size;
+  }
+}
+
+export function hasVideoTrack(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 16 || buf.toString('latin1', 4, 8) !== 'ftyp') return false;
+  let video = false;
+  eachBox(buf, 0, buf.length, (type, s, e) => {
+    if (type !== 'moov') return true;
+    eachBox(buf, s, e, (t2, s2, e2) => {
+      if (t2 !== 'trak') return true;
+      eachBox(buf, s2, e2, (t3, s3, e3) => {
+        if (t3 !== 'mdia') return true;
+        eachBox(buf, s3, e3, (t4, s4, e4) => {
+          // hdlr: versione e flag (4 byte), pre_defined (4), tipo del gestore (4)
+          if (t4 === 'hdlr' && e4 - s4 >= 12 && buf.toString('latin1', s4 + 8, s4 + 12) === 'vide') video = true;
+          return !video;
+        });
+        return !video;
+      });
+      return !video;
+    });
+    return false; // c'è un solo moov
+  });
+  return video;
+}
+
 // Scarica (con tetto di dimensione) e restituisce impronta + metadati. Usato per l'hash di impegno.
 export async function fingerprint(secretUrl, keepBuffer = false) {
   const r = await openDriveFile(secretUrl);
@@ -103,13 +150,18 @@ export async function fingerprint(secretUrl, keepBuffer = false) {
     if (keepBuffer) chunks.push(c);
   }
   if (size === 0) throw httpError(502, 'file unavailable');
-  const info = sniff(first);
+  let info = sniff(first);
+  const buffer = keepBuffer ? Buffer.concat(chunks) : undefined;
+  // v58: un MP4/MOV con traccia video è un video, non un audio.
+  if (buffer && info.kind === 'audio' && first.toString('latin1', 4, 8) === 'ftyp' && hasVideoTrack(buffer)) {
+    info = { kind: 'video', mime: first.toString('latin1', 8, 12) === 'qt  ' ? 'video/quicktime' : 'video/mp4' };
+  }
   return {
     sha256: hash.digest('hex'),
     size,
     kind: info.kind,
     mime: info.mime,
     name: fileNameFrom(r),
-    buffer: keepBuffer ? Buffer.concat(chunks) : undefined
+    buffer
   };
 }
